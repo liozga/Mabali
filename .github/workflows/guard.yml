@@ -1,0 +1,22 @@
+# שומר רגרסיה לאבטחת לוח הבקרה (cache deception / דליפת מידע מאומת).
+# רץ על כל push ו-PR שנוגע בשרת או בלוח הבקרה, וב-run ידני. אין גישה לרשת — בדיקת יחידה טהורה.
+name: Security guard
+on:
+  push:
+    paths: [monitor.gs, admin.js, admin_an.js, admin.html, tests/cache_guard.js]
+  pull_request:
+    paths: [monitor.gs, admin.js, admin_an.js, admin.html, tests/cache_guard.js]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Cache / auth-leak regression guard
+        run: node tests/cache_guard.js
