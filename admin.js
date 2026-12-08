@@ -64,7 +64,7 @@ $("#loginForm").addEventListener("submit", async e => {
 });
 function endSession(msg) {
   clearTimeout(S.idleT); try { PL.ov = { ov: {}, hid: [] }; PL.list = null; PL.loading = null; $("#plList").innerHTML = ""; $("#plQ").value = ""; $("#edWrap").hidden = true; } catch (e) {} ses.del(); Object.assign(S, { tok: "", data: null, demo: false });
-  ["#kpis", "#reps", "#events", "#tabs", "#places", "#errors", "#versions", "#envs", "#sugs", "#dailyTbl", "#logins"].forEach(x => { const e = $(x); if (e) e.innerHTML = ""; });
+  ["#kpis", "#reps", "#events", "#tabs", "#places", "#errors", "#versions", "#envs", "#sugs", "#dailyTbl", "#weekdayBars", "#logins"].forEach(x => { const e = $(x); if (e) e.innerHTML = ""; });
   document.querySelectorAll("#dailyWrap svg").forEach(e => e.remove());
   $("#dash").hidden = true; $("#login").hidden = false; $("#loginForm").hidden = false; $("#checking").hidden = true; $("#updated").textContent = "";
   $("#loginErr").textContent = msg || ""; $("#pw").value = ""; $("#pw").focus();
@@ -115,6 +115,7 @@ function hbars(sel, rows) {
   el.innerHTML = rows.slice(0, 12).map(([k, v]) => `<li><span class="lab" title="${esc(k)}">${esc(k)}</span><span class="bar"><span class="fill" style="display:block;width:${Math.max(1, 100 * v / max)}%"></span></span><span class="val">${nf.format(v)}</span></li>`).join("");
 }
 function niceMax(v) { if (v <= 4) return 4; const p = Math.pow(10, Math.floor(Math.log10(v))), n = v / p; return (n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; }
+const WKS = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ש׳"], WKL = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"], wdOf = s => new Date(s + "T12:00").getDay();
 function daily(rows) {
   const wrap = $("#dailyWrap"), W = Math.max(320, wrap.clientWidth || 700), H = 220, L = 34, R = 8, T = 10, B = 26;
   const max = niceMax(Math.max(...rows.map(r => r.u), 1)), n = rows.length, bw = (W - L - R) / n, gap = Math.min(4, bw * 0.25);
@@ -126,8 +127,8 @@ function daily(rows) {
   rows.forEach((r, i) => {
     const w = Math.max(1, Math.min(bw - gap, 44)), x = L + i * bw + (bw - w) / 2, top = y(r.u), h = H - B - top, rad = Math.min(4, w / 2, h);
     const path = h <= 0 ? "" : `M${x},${H - B}V${top + rad}Q${x},${top} ${x + rad},${top}H${x + w - rad}Q${x + w},${top} ${x + w},${top + rad}V${H - B}Z`;
-    g += `<rect class="hit" data-i="${i}" x="${L + i * bw}" y="${T}" width="${bw}" height="${H - T - B}" tabindex="-1"/><path class="b" d="${path}"/>`;
-    if (i % every === (n - 1) % every) g += `<text class="axis" x="${x + w / 2}" y="${H - 8}" text-anchor="middle">${sd(r.d)}</text>`;
+    const we = wdOf(r.d) >= 5; g += `<rect class="hit" data-i="${i}" x="${L + i * bw}" y="${T}" width="${bw}" height="${H - T - B}" tabindex="-1"/><path class="b${we ? " we" : ""}" d="${path}"/>`;
+    if (i % every === (n - 1) % every) g += `<text class="axis" x="${x + w / 2}" y="${H - 8}" text-anchor="middle">${WKS[wdOf(r.d)]} ${sd(r.d)}</text>`;
   });
   wrap.querySelectorAll("svg").forEach(s => s.remove());
   wrap.insertAdjacentHTML("beforeend", g + "</svg>");
@@ -139,7 +140,18 @@ function daily(rows) {
     tip.style.display = "block"; tip.style.left = ((+h.getAttribute("x") + bw / 2) * sx - tip.offsetWidth / 2) + "px"; tip.style.top = (y(r.u) * sx) + "px"; tip.style.transform = "translate(0,-110%)";
   });
   svg.addEventListener("mouseleave", () => { tip.style.display = "none"; });
-  $("#dailyTbl").innerHTML = `<table><thead><tr><th>תאריך</th><th class="num">משתמשים</th><th class="num">ביקורים</th></tr></thead><tbody>${rows.slice().reverse().map(r => `<tr><td>${sd(r.d)}</td><td class="num">${r.u}</td><td class="num">${r.s}</td></tr>`).join("")}</tbody></table>`;
+  $("#dailyTbl").innerHTML = `<table><thead><tr><th>תאריך</th><th>יום</th><th class="num">משתמשים</th><th class="num">ביקורים</th></tr></thead><tbody>${rows.slice().reverse().map(r => `<tr><td>${sd(r.d)}</td><td>${WKL[wdOf(r.d)]}</td><td class="num">${r.u}</td><td class="num">${r.s}</td></tr>`).join("")}</tbody></table>`;
+  weekdayBreakdown(rows);
+}
+/* v1.61.0: ממוצע משתמשים לכל יום בשבוע (א׳–ש׳), כדי לראות אילו ימים עמוסים יותר */
+function weekdayBreakdown(rows) {
+  const box = $("#weekdayBars"); if (!box) return;
+  const sum = [0, 0, 0, 0, 0, 0, 0], cnt = [0, 0, 0, 0, 0, 0, 0];
+  rows.forEach(r => { const d = wdOf(r.d); sum[d] += r.u; cnt[d]++; });
+  const avg = sum.map((s, i) => cnt[i] ? s / cnt[i] : 0), mx = Math.max(...avg, 0.001);
+  const peak = cnt.some(c => c) ? avg.indexOf(Math.max(...avg)) : -1;
+  box.innerHTML = [0, 1, 2, 3, 4, 5, 6].map(i => `<li${i === peak ? " class=\"peak\"" : ""}><span class="lab">${WKL[i]}${i === peak ? ' <span class="pk">השיא</span>' : ""}</span><span class="bar"><span class="fill" style="display:block;width:${Math.max(1, 100 * avg[i] / mx)}%"></span></span><span class="val">${cnt[i] ? avg[i].toFixed(1) : "–"}</span></li>`).join("");
+  const s2 = $("#weekdaySum"); if (s2) s2.textContent = peak >= 0 ? `ממוצע מכשירים ליום, לפי יום בשבוע. היום העמוס ביותר: ${WKL[peak]}.` : "";
 }
 const when = iso => iso ? new Date(iso).toLocaleString("he-IL", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
 function places(rows) {

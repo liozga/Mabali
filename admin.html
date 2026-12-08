@@ -57,6 +57,13 @@ svg.daily .axis{fill:var(--muted);font-size:11px}
 svg.daily .b{fill:var(--bar);pointer-events:none}
 svg.daily .hit{fill:transparent;cursor:crosshair}
 svg.daily .hit:hover+.b,svg.daily .b.on{fill:var(--sea);opacity:.75}
+svg.daily .b.we{fill:var(--warn)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;align-items:center;color:var(--muted);font-size:12.5px;margin:8px 0 0}
+.legend .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+.legend .sw.sea{background:var(--bar)}.legend .sw.warn{background:var(--warn)}
+.wdh{font-size:15px;margin:18px 0 2px}
+.hbars li.peak .lab{font-weight:600}
+.hbars .pk{display:inline-block;background:var(--warn-soft);color:var(--warn);font-size:11px;font-weight:600;border-radius:999px;padding:0 7px;margin-inline-start:6px}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:6px 10px;font-size:12px;white-space:nowrap;transform:translate(50%,-110%);display:none;z-index:3}
 .hbars{list-style:none;margin:0;padding:0}
 .hbars li{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:10px;align-items:center;padding:4px 0}
@@ -136,6 +143,10 @@ details summary{cursor:pointer;color:var(--sea);font-size:13px}
       <h2>משתמשים בכל יום</h2>
       <p class="sub">מכשירים שונים שפתחו את האפליקציה (רק מי שאישר נתוני שימוש). מעבר עם העכבר מראה גם את מספר הביקורים.</p>
       <div class="chartwrap" id="dailyWrap"><div class="tip" id="tip"></div></div>
+      <div class="legend"><span class="sw sea"></span>ימי חול <span class="sw warn"></span>סוף שבוע (ו׳–ש׳)</div>
+      <h3 class="wdh">תנועה לפי יום בשבוע</h3>
+      <p class="sub" id="weekdaySum"></p>
+      <ul class="hbars" id="weekdayBars"></ul>
       <details><summary>טבלה</summary><div class="tbl" id="dailyTbl"></div></details>
     </div>
 
