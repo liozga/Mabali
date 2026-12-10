@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9x9jSXCeZmK9FnWCX+8KjoHHQ5/JpHCOUGnGslRAWjk=' https://maps.googleapis.com https://*.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://nominatim.openstreetmap.org https://he.wikipedia.org https://commons.wikimedia.org https://overpass-api.de https://*.googleapis.com https://cloudflareinsights.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src https://www.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-RGfiaLeCvSJQ+IN2kVNH9LSkjgPeRkQyrko932fLEEE=' https://maps.googleapis.com https://*.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://nominatim.openstreetmap.org https://he.wikipedia.org https://commons.wikimedia.org https://overpass-api.de https://*.googleapis.com https://cloudflareinsights.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src https://www.google.com">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0A6B73">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -708,13 +708,14 @@ dd.park a{white-space:nowrap;color:var(--sea);font-weight:600}
   <!-- CONSENT -->
   <section class="card" id="consent" hidden>
     <h2>לפני שמתחילים</h2>
-    <p class="small">האפליקציה עוזרת לבחור בילוי משפחתי. כדי להתאים את ההמלצות היא שומרת <b>במכשיר שלכם</b>: שם משפחה (כינוי), מספר מבוגרים, גילאי הילדים (בלי שמות), האם יש כלב, צורכי נגישות, יישוב יציאה והיסטוריית ביקורים. המידע לא נמכר ולא מועבר לאטרקציות.</p>
-    <p class="small">מחירים, שעות ותנאי כניסה הם הערכה ועשויים להשתנות. בדקו מול המקום לפני היציאה.</p>
-    <label class="check"><input type="checkbox" id="consentTerms" required aria-required="true" aria-describedby="consentErr"> <span><b>קראתי ואני מסכים/ה למדיניות הפרטיות ולתנאי השימוש, ולשמירת פרטי המשפחה במכשיר</b> (חובה)</span></label>
+    <p class="lead-s">שלוש שאלות קצרות ואנחנו מציעים לכם לאן לצאת. פרטי המשפחה נשמרים <b>במכשיר שלכם</b>.</p>
+    <details class="more consent-more"><summary>מה בדיוק נשמר ולמה</summary><p class="small">האפליקציה עוזרת לבחור בילוי משפחתי. כדי להתאים את ההמלצות היא שומרת <b>במכשיר שלכם</b>: שם משפחה (כינוי), מספר מבוגרים, גילאי הילדים (בלי שמות), האם יש כלב, צורכי נגישות, יישוב יציאה והיסטוריית ביקורים. המידע לא נמכר ולא מועבר לאטרקציות.</p>
+    <p class="small">מחירים, שעות ותנאי כניסה הם הערכה ועשויים להשתנות. בדקו מול המקום לפני היציאה.</p></details>
+    <label class="check"><input type="checkbox" id="consentTerms" required aria-required="true" aria-describedby="consentErr"> <span><b>קראנו ומסכימים למדיניות הפרטיות ולתנאי השימוש, ולשמירת פרטי המשפחה במכשיר</b> (חובה)</span></label>
     <p class="small" id="consentErr" role="alert" style="color:var(--rust);font-weight:600" hidden>כדי להמשיך צריך לסמן את תיבת ההסכמה למדיניות הפרטיות ולתנאי השימוש.</p>
     <label class="check"><input type="checkbox" id="consentAnalytics"> <span>אפשר לאסוף נתוני שימוש אנונימיים (באילו מסכים ומקומות משתמשים, ותקלות טכניות), בלי עוגיות ובלי פרטים אישיים, כדי לשפר אותה (רשות)</span></label>
-    <label class="check" id="consentSegRow"><input type="checkbox" id="consentSeg"> <span>אפשר לצרף לנתוני השימוש פרטים כלליים על המשפחה, לניתוח אנונימי: היישוב הקרוב לנקודת היציאה (בלי כתובת), טווחי גילאי הילדים, כלב, נגישות, אמצעי הגעה וזמן הנסיעה המועדף (רשות)</span></label>
-    <div class="actions"><button class="btn" id="consentOk">מאשר/ת וממשיכים</button><button class="btn ghost" id="consentPolicy">למדיניות המלאה</button></div>
+    <label class="check" id="consentSegRow" hidden><input type="checkbox" id="consentSeg"> <span>אפשר לצרף לנתוני השימוש פרטים כלליים על המשפחה, לניתוח אנונימי: היישוב הקרוב לנקודת היציאה (בלי כתובת), טווחי גילאי הילדים, כלב, נגישות, אמצעי הגעה וזמן הנסיעה המועדף (רשות)</span></label>
+    <div class="actions"><button class="btn" id="consentOk">מאשרים וממשיכים</button><button class="btn ghost" id="consentPolicy">למדיניות המלאה</button></div>
   </section>
 
 
@@ -732,7 +733,7 @@ dd.park a{white-space:nowrap;color:var(--sea);font-weight:600}
       <div class="lp-row"><input type="text" id="famJoinCode" placeholder="fam:…" autocomplete="off" spellcheck="false" dir="ltr" aria-label="קוד הצטרפות למשפחה"><button type="button" class="btn" id="famJoinGo">הצטרפות</button></div>
       <div class="actions"><button type="button" class="btn ghost" id="famPaste">הדבקת הקוד והצטרפות</button></div>
       <p class="small fam-st" id="famJoinMsg" role="status"></p></details>
-    <div class="field"><label class="lbl" for="famName">שם המשפחה (כינוי)</label><input type="text" id="famName" placeholder="למשל: משפחת כהן"></div>
+    <div class="field"><label class="lbl" for="famName">איך לקרוא לכם? <span class="opt">(לא חובה)</span></label><input type="text" id="famName" placeholder="למשל: משפחת כהן"></div>
     <div class="field"><span class="lbl">מאיפה יוצאים בדרך כלל (הבית)</span><div class="lp" id="famLoc"></div></div>
       <div class="field"><label class="lbl" for="famKidsN">כמה ילדים</label><input type="number" id="famKidsN" min="0" max="10" value="0" inputmode="numeric"></div>
     <div class="field" id="famAgesField" hidden><span class="lbl">גיל כל ילד/ה (בשנים; תינוק/ת עד שנה: 0)</span><div class="kid-ages" id="famKidsAges"></div></div>
@@ -818,27 +819,28 @@ dd.park a{white-space:nowrap;color:var(--sea);font-weight:600}
           <div class="seg" data-f="nostop"><button data-v="hide">להסתיר</button><button data-v="show">להציג עם אזהרה</button></div></div>
         <div class="field"><span class="lbl">גינות וגני משחקים שכונתיים</span>
           <div class="seg" data-f="nb"><button data-v="near">רק קרובים (עד 15 דק׳)</button><button data-v="all">בכל הטווח</button><button data-v="none">בלי</button></div></div>
+        <details class="more sec-f"><summary>בזמן מצב ביטחוני: מרחב מוגן וזמן התגוננות</summary>
         <div class="field"><span class="lbl">מרחב מוגן במקום</span>
           <div class="seg" data-f="shelter"><button data-v="any">לא משנה</button><button data-v="in">רק מבנים סגורים (לרוב עם מרחב מוגן)</button></div></div>
         <div class="field"><span class="lbl">זמן התגוננות באזור (פיקוד העורף)</span>
           <div class="seg" data-f="alert"><button data-v="any">לא משנה</button><button data-v="30">30 שניות ומעלה</button><button data-v="60">דקה ומעלה</button><button data-v="90">דקה וחצי</button></div></div>
         </details>
-        <div class="actions"><button type="button" class="btn" id="tuneDone">הצגת התוצאות</button><button type="button" class="btn ghost" id="surprise">הפתיעו אותנו</button></div>
+        </details>
+        <div class="actions"><button type="button" class="btn" id="tuneDone">הצגת התוצאות</button><button type="button" class="btn ghost" id="surprise" hidden>הפתיעו אותנו</button></div>
       </section>
       </details>
       <div class="fbar" id="fbar"><div class="fchips" id="fchips" role="group" aria-label="הסינון הנוכחי. לחיצה פותחת את ההגדרה"></div><div class="seg" id="resView" role="group" aria-label="תצוגה"><button type="button" data-v="list">רשימה</button><button type="button" data-v="map">מפה</button></div></div>
-      <div class="res-head"><h2 id="allRes" tabindex="-1">כל האפשרויות</h2><button type="button" class="btn ghost" id="histOpen">היסטוריית ביקורים</button></div>
+      <div class="res-head"><h2 id="allRes" tabindex="-1">כל האפשרויות</h2><button type="button" class="btn ghost" id="histOpen" hidden>היסטוריית ביקורים</button></div>
       <div class="field"><span class="lbl" id="typesL">סוג המקום (אפשר לבחור כמה)</span><div class="tchips" id="typeChips" role="group" aria-labelledby="typesL"></div></div>
       <div class="field sortf"><label class="lbl" for="sortBy">מיון</label><select id="sortBy"><option value="best">מומלץ עבורכם</option><option value="near">לפי מרחק – הקרוב קודם</option><option value="far">לפי מרחק – הרחוק קודם</option><option value="new">עוד לא ביקרנו – קודם</option><option value="been">ביקרנו – קודם</option><option value="cheap">עלות כוללת – מהזול ליקר</option><option value="dear">עלות כוללת – מהיקר לזול</option></select></div>
       <div class="field freeq"><label class="lbl" for="freeQ">חיפוש חופשי בכל הבילויים</label><input type="search" id="freeQ" placeholder="למשל: מוזיאון, חוף, קטיף, ספארי, חיפה" autocomplete="off"></div>
       <p class="small" id="count" role="status" aria-live="polite"></p>
       <div class="resgrid" id="resGrid"><div id="resMap" hidden></div>
       <div class="list" id="results"></div></div>
-      <section class="card" id="nearCard" aria-labelledby="nearH">
-        <h2 id="nearH">קרוב אליכם: גינות, גני שעשועים, מוזיאונים ועוד</h2>
+      <details class="card near-wrap" id="nearCard"><summary><h2 id="nearH">קרוב אליכם: גינות, גני שעשועים, מוזיאונים ועוד</h2></summary>
         <p class="small">כל הגינות הציבוריות וגני השעשועים, המוזיאונים, גני החיות ופינות הליטוף, האקווריומים, המשחקיות ומקומות הקטיף סביב נקודת המוצא, לפי OpenStreetMap.</p>
         <div id="nearBody" aria-live="polite"></div>
-      </section>
+      </details>
     </div>
   </div>
 
@@ -997,12 +999,11 @@ dd.park a{white-space:nowrap;color:var(--sea);font-weight:600}
         <p class="small">דירוג Google ומספר המדרגים נטענים בזמן אמת מגוגל (ראו "דירוגי Google בכרטיסים"), ולא נשמרים באפליקציה. מזג האוויר: כשהאפליקציה מתארחת באתר עצמאי, התחזית לתאריך שבחרתם (עד 16 יום קדימה) נטענת מ־Open‑Meteo למיקום היציאה. אחרת מוצג ממוצע רב־שנתי.</p>
         <p class="small">מזג האוויר: ממוצע רב־שנתי לחודש ולשעה במפרץ חיפה, עם קישור לתחזית של השירות המטאורולוגי ואפשרות לעדכן ידנית.</p>
       </section>
-      <section class="card">
+      <section class="card dev-only" hidden>
         <h2>דירוגי Google בכרטיסים</h2>
         <p class="small">כדי להציג בכל כרטיס את הדירוג ומספר המדרגים בגוגל מפס, האפליקציה צריכה מפתח Google Maps API. בלי מפתח, הכפתור "דירוג וביקורות בגוגל מפס" פותח את עמוד המקום עם הנתונים העדכניים.</p>
         <details class="more"><summary>הגדרה למתקדמים: מפתח Google Maps</summary>
         <p class="small">יצירת מפתח: ב־Google Cloud Console יוצרים פרויקט, מפעילים את Maps JavaScript API ואת Places API (New), יוצרים מפתח ומגבילים אותו לכתובת האתר שבו האפליקציה מתארחת. כדאי גם להגדיר התראת תקציב בחשבון.</p>
-        <p class="small">שימו לב: הדירוגים נטענים רק כשהאפליקציה מתארחת באתר עצמאי (למשל GitHub Pages). בתוך Claude חסימת אבטחה מונעת את הטעינה.</p>
         <div class="lp-row"><input type="text" id="gkey" placeholder="מפתח Google Maps API" autocomplete="off" spellcheck="false"><button class="btn" id="gkeySave">שמירה</button></div>
         <p class="small lp-status" id="gkeyStatus"></p></details>
       </section>
@@ -1052,7 +1053,7 @@ dd.park a{white-space:nowrap;color:var(--sea);font-weight:600}
   <h3>שאלות נפוצות</h3>
   <dl class="facts">
       <dt>"המיקום שלי" לא עובד</dt><dd>צריך לאשר גישה למיקום בדפדפן (סמל המנעול ליד הכתובת). אפשר גם לחפש יישוב או להדביק קישור מגוגל מפס.</dd>
-      <dt>חיפוש כתובת או תחזית לא עובדים</dt><dd>הם דורשים חיבור לאינטרנט, ופועלים באתר העצמאי. בתוך Claude מוצגים רשימת היישובים וממוצע רב־שנתי.</dd>
+      <dt>חיפוש כתובת או תחזית לא עובדים</dt><dd>הם דורשים חיבור לאינטרנט. בלי חיבור מוצגים רשימת היישובים וממוצע עונתי במקום תחזית.</dd>
       <dt>חברים בקבוצה לא רואים את ההצבעה שלי</dt><dd>באתר העצמאי לוחצים "שליחת עדכון לקבוצה" ושולחים בוואטסאפ. מי שפותח את הקישור רואה את המצב המעודכן.</dd>
       <dt>איך מוחקים את הנתונים?</dt><dd>בלשונית "המשפחה", תחת "גיבוי ושחזור", יש כפתור "מחיקת כל המידע שלי". "יציאה מהקבוצה" מוחקת קבוצה אחת.</dd>
       <dt>מחיר או שעות לא נכונים</dt><dd>בכרטיס המקום לוחצים "פרטים", ואז "עדכון מידע או דיווח על טעות".</dd>
@@ -3308,7 +3309,7 @@ function hoursLine(p){const d=F.date===todayISO()?"היום":F.date===addDays(to
   if(!h||/לבדוק|לא נמצא/.test(h))return `שעות ${d}: כדאי לבדוק לפני היציאה`;if(/פתוח תמיד|שטח ציבורי/.test(h))return `פתוח ${d} כל היום`;const s1=h.split(/[.;,]/)[0].trim();return `${/סגור/.test(s1)?"":"פתוח "+d+" · "}${esc(s1.length>38?s1.slice(0,36)+"…":s1)}`}
 function renderPicks(list){
   const f=prof(), w=weatherFor(F.date,F.slot), vis=new Set(f.visits.map(v=>v.id));
-  $("#greet").textContent=`${greetWord()}, ${f.name}`;
+  $("#greet").textContent=f.name&&f.name!=="המשפחה שלנו"?`${greetWord()}, ${f.name}`:`${greetWord()}!`;
   $("#heroQ").textContent=F.date===todayISO()?"לאן יוצאים היום?":F.date===addDays(todayISO(),1)?"לאן יוצאים מחר?":`לאן יוצאים ב${heDate(F.date)}?`;renderWhen();try{tourOffer()}catch(e){}
   $("#wxPill").innerHTML=`${!w.live?WXICON.cloud:w.rain>=35?WXICON.rain:w.temp<=17?WXICON.cloud:WXICON.sun}<span>${w.live?`${w.temp}° · ${w.rec==="in"?"יום טוב לבילוי בפנים":"יום טוב לצאת החוצה"}`:w.state==="loading"?"טוען תחזית…":`אין תחזית לתאריך · ממוצע עונתי ${w.temp}°`}</span>`;
   const picks=[],kinds=new Set();
@@ -3324,6 +3325,7 @@ function renderPicks(list){
     <a class="navbtn" target="_blank" rel="noopener" href="${navUrl(p)}"${navAttrs(p.n,p.la,p.lo,p.drive&&p.drive.walk?"walk":curMode(),navUrl(p))} aria-haspopup="dialog">ניווט<span class="sr"> אל ${esc(p.n)}</span></a></article>`).join(""):'<div class="picks-empty">אין רעיונות שמתאימים לחיפוש הנוכחי. פתחו את "התאמת החיפוש" והרחיבו את זמן הנסיעה או התקציב.</div>';
   const o=curOrigin();$("#tuneSum").textContent=`מ${originName(o)}, ${F.date===todayISO()?"היום":heDate(F.date)}, ${byRegion()?areaTxt():`עד ${F.drive} דקות ${curMode()==="walk"?"הליכה":"נסיעה"}`}`;renderFbar();
   $("#onbHint").hidden=!(LS.get("fo_onb_hint",0)&&!f.prefs);
+  bannerGate();
 }
 /* ---------- adventures: progress that rewards going out, not screen time ---------- */
 function renderAdventures(){
@@ -3366,7 +3368,7 @@ function render(){
   $("#consent").hidden=true;$("#betaBar").hidden=true;
   if(!active||!profiles[active]){openFamForm(null);return}
   if(!complete(prof())){openFamForm(active);return}
-  $("#famForm").hidden=true;$("#tabs").hidden=false;$("#foot").hidden=false;$("#betaBar").hidden=!!LS.get("fo_beta_off",0);
+  $("#famForm").hidden=true;$("#tabs").hidden=false;$("#foot").hidden=false;$("#betaBar").hidden=!!LS.get("fo_beta_off",0)||usage.days.length<2;
   $("#who").innerHTML=`<b>${esc(prof().name)}</b>`;
   renderWx();syncControls();renderResults();if(!$("#view-hist").hidden)renderHist();LS.set("fo_filters",F);
 }
@@ -3414,7 +3416,7 @@ function famErr(el,msg){   // v1.32 (QA-08): a lasting message by the field, foc
 function famErrClear(){document.querySelectorAll("#famForm .ferr").forEach(p=>p.remove());document.querySelectorAll("#famForm [aria-invalid]").forEach(e=>{e.removeAttribute("aria-invalid");e.removeAttribute("aria-describedby")})}
 $("#famForm").addEventListener("input",e=>{if(e.target.getAttribute("aria-invalid")){e.target.removeAttribute("aria-invalid");const f=e.target.closest(".field");const p=f&&f.querySelector(".ferr");if(p)p.remove()}});
 $("#famSave").addEventListener("click",()=>{famErrClear();
-  const name=$("#famName").value.trim(); if(!name){famErr($("#famName"),"כתבו שם משפחה");return}
+  const name=$("#famName").value.trim()||"המשפחה שלנו";   // v1.61 (F20): the name is optional
   const adults=parseInt($("#famAdults").value,10); if(!(adults>=1&&adults<=10)){famErr($("#famAdults"),"כמה מבוגרים יוצאים? בין 1 ל-10");return}
   const kidInputs=[...document.querySelectorAll("#famKidsAges input")];
   {const bad=kidInputs.find(i=>i.value.trim()===""||isNaN(+i.value)||+i.value<0||+i.value>17);if(bad){famErr(bad,"מלאו גיל לכל ילד/ה, מ-0 עד 17");return}}
@@ -3932,7 +3934,7 @@ function instMobile(){return instIOS()||/Android/.test(navigator.userAgent)}
 function instInApp(){return /FBAN|FBAV|Instagram|Line\/|WhatsApp|GSA\/|LinkedInApp|TikTok/.test(navigator.userAgent)}
 function instAvail(){return !window.claude&&/^https?:$/.test(location.protocol)&&!instStandalone()}
 function instUi(){const ok=instAvail();const hid=(LS.get("fo_inst_x")||0)>Date.now();
-  $("#instCard").hidden=!(ok&&instMobile()&&!hid&&(INST.evt||instIOS()));$("#instGo2").hidden=!ok}
+  $("#instCard").hidden=!(ok&&instMobile()&&!hid&&(INST.evt||instIOS()));$("#instGo2").hidden=!ok;try{bannerGate()}catch(e){}}
 async function instGo(){
   if(INST.evt){const e=INST.evt;INST.evt=null;try{e.prompt();const c=await e.userChoice;if(c&&c.outcome==="accepted"){toast("מעולה! האפליקציה נוספה למסך הבית");LS.set("fo_inst_x",Date.now()+3650*864e5)}}catch(err){}instUi();return}
   const ios=instIOS();$("#instIos").hidden=!ios;$("#instAnd").hidden=ios;$("#instInApp").hidden=!(ios&&instInApp());openSheet("#instSheet");$("#instTitle").focus()}
@@ -4027,13 +4029,13 @@ function monOn(){return !!CONFIG.monitorEndpoint&&!window.claude}
 function monOk(){return monOn()&&!!(consent&&consent.analytics)}
 /* v1.60.0: anonymous family profile for aggregate analysis - only with its own consent (consent.seg) */
 function segOk(){return monOk()&&!!consent.seg}
-function segRowSync(){const a=$("#consentAnalytics"),r=$("#consentSeg");if(!a||!r)return;r.disabled=!a.checked;if(!a.checked)r.checked=false;$("#consentSegRow").classList.toggle("dim",!a.checked)}
+function segRowSync(){const a=$("#consentAnalytics"),r=$("#consentSeg");if(!a||!r)return;r.disabled=!a.checked;if(!a.checked)r.checked=false;$("#consentSegRow").hidden=!a.checked}   // v1.61 (F34): shown only once analytics is allowed
 function nearestTown(o){let best=null,bd=1e9;for(const x of ORIGINS){const d=km(o,x);if(d<bd){bd=d;best=x}}return best&&bd<25?best.label:"אחר"}
 function kidBands(k){const B=[[0,2,"0-2"],[3,5,"3-5"],[6,9,"6-9"],[10,13,"10-13"],[14,17,"14+"]];return [...new Set((k||[]).map(a=>(B.find(b=>a>=b[0]&&a<=b[1])||B[4])[2]))].join(",")}
 function segProfile(){if(!segOk())return null;const f=prof();if(!f)return null;const h=f.homeLoc||KY,pr=f.prefs||{};
   return {c:nearestTown(h),rg:(()=>{try{return regionOf(h)||""}catch(e){return ""}})(),la:Math.round(h.la*20)/20,lo:Math.round(h.lo*20)/20,ad:f.adults||0,nk:(f.kids||[]).length,kb:kidBands(f.kids),
     dog:f.dog?1:0,acc:f.access||"none",md:f.mode||"car",dr:pr.drive||F.drive||0,w:F.where==="region"?"region":"drive"}}
-function segAsk(){const box=$("#segAsk");if(!box)return;box.hidden=!(monOk()&&consent.seg===undefined&&prof()&&complete(prof()))}
+function segAsk(){const box=$("#segAsk");if(!box)return;box.hidden=!(monOk()&&consent.seg===undefined&&prof()&&complete(prof()));try{bannerGate()}catch(e){}}
 function monId(){let v=LS.get("fo_anon");if(!v||typeof v!=="string"){v=rid(12);LS.set("fo_anon",v)}return v}
 function monEnv(){try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)return "pwa"}catch(e){}return "web"}
 function monBlind(o){try{fetch(CONFIG.monitorEndpoint,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).catch(()=>{})}catch(e){}}
@@ -4295,7 +4297,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-kidfree]")
 /* ---------- v1.39: interactive guided tour ---------- */
 const TOUR_FORM=[
  {t:"#famForm h2",h:"ברוכים הבאים! ממלאים פעם אחת",b:"בטופס הזה מספרים לאפליקציה על המשפחה, כדי שההצעות יתאימו לכם: גילאים, כלב ומאיפה יוצאים. אפשר לשנות הכול אחר כך בלשונית \"המשפחה\"."},
- {t:"#famName",h:"שם המשפחה",b:"למשל \"משפחת כהן\". השם מופיע במסכים ובשיתוף עם בני המשפחה.",req:1},
+ {t:"#famName",h:"איך לקרוא לכם",b:"לא חובה. למשל \"משפחת כהן\". השם מופיע במסכים ובשיתוף עם בני המשפחה."},
  {t:"#famKidsN",h:"כמה ילדים?",b:"מספר הילדים שיוצאים איתכם. אחרי שמזינים מספר, מופיעים שדות לגיל של כל ילד/ה.",req:1},
  {t:"#famKidsAges",h:"גילאי הילדים",b:"הגיל קובע אילו מקומות מתאימים ואת המחיר למשפחה (למשל ילדים מתחת לגיל 5 נכנסים חינם לגנים הלאומיים).",req:1,skip:()=>!$("#famKidsAges")||!$("#famKidsAges").children.length},
  {t:"#famDog",h:"יש כלב?",b:"כן או לא. אם יש כלב, האפליקציה מסננת מקומות שאסור להיכנס אליהם עם כלבים ומוסיפה גינות כלבים.",req:1},
@@ -4359,9 +4361,13 @@ document.addEventListener("click",e=>{const t=e.target.closest("#tourOpen,#tourO
   if(t.id==="tourOfferNo"){LS.set("fo_tour_done",1);const o=$("#tourOffer");if(o)o.remove();return}
   if(t.id==="tourOfferGo"){const o=$("#tourOffer");if(o)o.remove()}
   tourStart(t.id==="tourForm"?"form":null)});
-function tourOffer(){if(LS.get("fo_tour_done",0)||$("#tourOffer")||!prof())return;const h=$("#heroQ");if(!h)return;
-  const d=document.createElement("div");d.className="banner tour-offer";d.id="tourOffer";d.innerHTML='<b>חדשים באפליקציה?</b><span class="small">סיור מודרך של דקה עובר על כל הלשוניות ומראה מה למלא ואיפה.</span><div class="actions"><button type="button" class="btn" id="tourOfferGo">לסיור המודרך</button><button type="button" class="btn ghost" id="tourOfferNo">לא עכשיו</button></div>';
-  h.parentNode.insertBefore(d,$("#when")?$("#when").nextSibling:h.nextSibling)}
+function tourOffer(){if(LS.get("fo_tour_done",0)||$("#tourOffer")||!prof())return;const a=$("#picks")&&$("#picks").nextElementSibling;if(!a)return;   // v1.61 (F7): a quiet link, not a banner
+  const d=document.createElement("p");d.className="tour-link";d.id="tourOffer";d.innerHTML='<button type="button" class="linkbtn" id="tourOfferGo">פעם ראשונה כאן? סיור של דקה</button><button type="button" class="linkbtn x" id="tourOfferNo" aria-label="לא צריך סיור">✕</button>';
+  a.after(d)}
+/* v1.61 (F7): at most one secondary banner on the home screen, in this order */
+function bannerGate(){const L=["#onbHint","#segAsk","#instCard","#betaBar"].map(x=>$(x)).filter(Boolean);let shown=false;
+  for(const el of L){if(el.hidden)continue;if(shown){el.hidden=true;continue}shown=true}
+  try{setHdrH()}catch(e){}}
 /* ---------- v1.38: date picker (calendar sheet, quick days, filter chip) ---------- */
 const CAL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
 const isoOf=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
