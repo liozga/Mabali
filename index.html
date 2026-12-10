@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-RGfiaLeCvSJQ+IN2kVNH9LSkjgPeRkQyrko932fLEEE=' https://maps.googleapis.com https://*.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://nominatim.openstreetmap.org https://he.wikipedia.org https://commons.wikimedia.org https://overpass-api.de https://*.googleapis.com https://cloudflareinsights.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src https://www.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cHT9GNfbXXqYeqJv//w3+ezC+9l7+KEx8tS3FleTFCY=' https://maps.googleapis.com https://*.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://nominatim.openstreetmap.org https://he.wikipedia.org https://commons.wikimedia.org https://overpass-api.de https://*.googleapis.com https://cloudflareinsights.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src https://www.google.com">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0A6B73">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -25,8 +25,6 @@
 @font-face{font-family:'Rubik';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/rubik-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Secular One';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/secular-one-hebrew-400-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:'Secular One';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/secular-one-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Varela Round';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/varela-round-hebrew-400-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
-@font-face{font-family:'Varela Round';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/varela-round-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 </style>
 <style>
 /* Layout: single mobile column — sticky family bar, outing setup, filter sheet, ranked result cards; bottom tabs. Palette from the Krayot bay: sea-glass, sand, harbour rust. */
@@ -248,7 +246,7 @@ input[type=search]{width:100%;min-height:42px;border:1px solid var(--line);borde
   --sea:#0a6b73; --sea-soft:#dcefee; --sea-ink:#08525a; --sand:#fff2c9; --rust:#c23b25; --rust-soft:#fde4dd; --rust-ink:#a3301c;
   --sun:#f2b705; --warn:#7a4d00; --sky:#d6edf1;
   --k-nature:#2f8a4f; --k-water:#1f74b8; --k-animals:#b9600f; --k-play:#7a4fc4; --k-culture:#a43a6a; --k-park:#4b8a22; --k-market:#c23b25;
-  --f-display:"Varela Round","Rubik",system-ui,sans-serif; --f-body:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-display:"Secular One","Rubik",system-ui,sans-serif; --f-body:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:18px; --shadow:0 1px 2px rgba(18,51,44,.06),0 6px 18px rgba(18,51,44,.08);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
@@ -297,7 +295,6 @@ input[type=date],select,input[type=text],input[type=number],input[type=search],i
 /* place cards: kind colour band + trail blaze */
 .place,.pick-card,.gcard{position:relative;overflow:hidden;border:0;box-shadow:var(--shadow);border-radius:var(--r)}
 .place{padding:18px 16px 16px}
-.place::before,.pick-card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--kc,var(--sea));z-index:1}
 .place-head{align-items:center}
 .place-head h3{font-size:1.125rem;line-height:1.25}
 .ttl{display:flex;align-items:center;gap:10px;min-width:0}
@@ -363,7 +360,6 @@ nav.tabs button[aria-selected="true"] svg{background:var(--sea-soft)}
 .ph figcaption{position:absolute;inset:auto 0 0 0;padding:14px 10px 5px;font-size:.8125rem;line-height:1.3;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.62));text-align:start}
 .ph figcaption a{color:#fff;text-decoration:underline}
 .ph .logo{position:absolute;inset-block-start:10px;inset-inline-start:10px;width:44px;height:44px;border-radius:12px;background:#fff;object-fit:contain;padding:4px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
-.place::before{z-index:1}
 /* footer */
 .foot{max-width:640px;margin:24px auto 0;padding:8px 16px 0;display:grid;gap:6px;text-align:center;font-size:.875rem;color:var(--muted)}
 .foot a{color:var(--sea-ink);font-weight:500}
@@ -665,23 +661,19 @@ dd.park a{white-space:nowrap;color:var(--sea);font-weight:600}
 #splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
   background:radial-gradient(130% 95% at 50% 38%,#0B5A61 0%,#073F45 55%,#042A2E 100%);color:#fff;text-align:center;
   padding:env(safe-area-inset-top) 24px env(safe-area-inset-bottom);transition:opacity .38s ease,visibility 0s linear .38s}
-#splash .sp-logo{width:120px;height:120px;border-radius:30px;box-shadow:0 22px 50px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.22),0 0 60px rgba(242,183,5,.18);animation:spIn .7s cubic-bezier(.2,.8,.2,1) both}
+#splash .sp-logo{width:120px;height:120px;border-radius:30px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);animation:spIn .7s cubic-bezier(.2,.8,.2,1) both}
 #splash .sp-logo svg{width:100%;height:100%;display:block}
 #splash .sp-name{font:400 2.3rem/1.1 "Secular One",var(--f-display);letter-spacing:.01em;margin:6px 0 0;animation:spUp .7s .12s cubic-bezier(.2,.8,.2,1) both}
 #splash .sp-tag{font:500 1rem var(--f-body);opacity:.88;color:#E8F4F2;margin:0;animation:spUp .7s .2s cubic-bezier(.2,.8,.2,1) both}
 #splash .sp-load{display:flex;gap:7px;margin-top:22px}
-#splash .sp-load i{width:8px;height:8px;border-radius:50%;background:#F2B705;animation:spDot 1.1s ease-in-out infinite}
-#splash .sp-load i:nth-child(2){animation-delay:.15s}#splash .sp-load i:nth-child(3){animation-delay:.3s}
 #splash .sp-foot{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;font-size:.75rem;opacity:.6}
 #splash.out{opacity:0;visibility:hidden;pointer-events:none}
 @keyframes spIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
 @keyframes spUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes spDot{0%,80%,100%{opacity:.3;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){#splash,#splash *{animation:none!important;transition:none!important}}
 #splash .sp-logo{position:relative}
-#splash .sp-logo::before{content:"";position:absolute;inset:-14px;border-radius:40px;border:2px solid rgba(242,183,5,.55);opacity:0;animation:spRing 1.8s .9s ease-out infinite}
 #splash .sp-sun{transform-box:fill-box;transform-origin:center;animation:spSun .9s .15s cubic-bezier(.2,.9,.25,1.2) both}
-#splash .sp-glow{transform-box:fill-box;transform-origin:center;animation:spGlow 2.4s .9s ease-in-out infinite}
+#splash .sp-glow{display:none}
 #splash .sp-road{stroke-dasharray:100;stroke-dashoffset:100;animation:spDraw .75s .35s cubic-bezier(.55,.05,.3,1) forwards}
 #splash .sp-head{transform-box:fill-box;transform-origin:85% 50%;opacity:0;animation:spHead .38s 1s cubic-bezier(.2,.9,.3,1.4) forwards}
 #splash .sp-name,#splash .sp-tag{animation-delay:.55s}#splash .sp-tag{animation-delay:.7s}
@@ -695,12 +687,112 @@ dd.park a{white-space:nowrap;color:var(--sea);font-weight:600}
 .wx-none{margin:6px 0;padding:8px 10px;border-radius:10px;background:var(--sea-soft);color:var(--ink)}
 .day-wx{background:var(--sea-soft);border-radius:10px;padding:8px 10px}
 </style>
+<style id="v4-trail">
+/* v1.61 "trail day, warmer": sun-warmed sand instead of mint, Secular One as the one display voice,
+   the Israel Trail blaze (white–colour–white) as the place-kind mark, one colour per place type. */
+:root{
+  --bg:#eef3e4; --surface:#fffefa; --ink:#1f2f2a; --muted:#4f5848; --line:#d9e0cb;
+  --sand:#fde9b8; --sun-soft:#fff1c4; --sun-ink:#6b4a00; --sky:#f8f0d2;
+  --k-nature:#127a6a; --k-water:#1f6fb0; --k-animals:#b35d00; --k-play:#6a4fc4; --k-culture:#8a2a6a; --k-park:#4b8a22; --k-market:#c23b25;
+  --t-dogpark:#5f6b73; --t-playground:#9a7a00; --t-park:#4b8a22; --t-water:#1f6fb0; --t-nature:#127a6a; --t-animals:#b35d00;
+  --t-pick:#d2457f; --t-play:#6a4fc4; --t-museum:#7a5a3a; --t-culture:#8a2a6a; --t-market:#c23b25;
+  --f-display:"Secular One","Rubik",system-ui,sans-serif;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 8px 20px -6px rgba(60,40,10,.14);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141a17; --surface:#1d2521; --line:#33403a; --sun-soft:#3a3018; --sun-ink:#ffd98a; --sky:#1f2a26;
+  --k-nature:#5cc7b1; --k-water:#6fb0ea; --k-animals:#f0a050; --k-play:#ae98f0; --k-culture:#e386c4; --k-park:#9ad26a; --k-market:#ff8f75;
+  --t-dogpark:#a9b5bd; --t-playground:#e8c44a; --t-park:#9ad26a; --t-water:#6fb0ea; --t-nature:#5cc7b1; --t-animals:#f0a050;
+  --t-pick:#ff8cbd; --t-play:#ae98f0; --t-museum:#c9a27c; --t-culture:#e386c4; --t-market:#ff8f75}}
+:root[data-theme="dark"]{
+  --bg:#141a17; --surface:#1d2521; --line:#33403a; --sun-soft:#3a3018; --sun-ink:#ffd98a; --sky:#1f2a26;
+  --k-nature:#5cc7b1; --k-water:#6fb0ea; --k-animals:#f0a050; --k-play:#ae98f0; --k-culture:#e386c4; --k-park:#9ad26a; --k-market:#ff8f75;
+  --t-dogpark:#a9b5bd; --t-playground:#e8c44a; --t-park:#9ad26a; --t-water:#6fb0ea; --t-nature:#5cc7b1; --t-animals:#f0a050;
+  --t-pick:#ff8cbd; --t-play:#ae98f0; --t-museum:#c9a27c; --t-culture:#e386c4; --t-market:#ff8f75}
+::selection{background:var(--sun);color:#1f2f2a}
+html{accent-color:var(--sea);caret-color:var(--sea)}
+h1,h2,.hero-q,#allRes{font-family:var(--f-display);font-weight:400;letter-spacing:0}
+.hero-q{font-size:clamp(2rem,8.4vw,2.6rem);line-height:1.05}
+.greet{font-size:1rem}
+.hl{font:500 .875rem var(--f-body)}
+.hdr-tools button{padding:0 12px;border-radius:999px;border-color:var(--line)}
+/* the place kind is a trail blaze: a white stone with a coloured band */
+.kicon{width:44px;height:44px;border-radius:12px 14px 11px 15px;background:linear-gradient(#fff 0 27%,var(--kc) 27% 73%,#fff 73%);color:#fff;border:1.5px solid var(--line);box-shadow:0 2px 0 rgba(60,40,10,.08)}
+.kicon svg{width:20px;height:20px;stroke-width:2.4}
+.kicon.big{width:76px;height:76px;border-radius:18px 22px 17px 23px}.kicon.big svg{width:34px;height:34px}
+.place,.pick-card{border:1px solid var(--line);box-shadow:var(--shadow)}
+.pick-card{border-radius:22px}
+.pick-why{display:inline-block;justify-self:start;background:var(--sun-soft);color:var(--sun-ink);border-radius:999px;padding:3px 12px;font-weight:600;font-size:.9rem}
+.pick-hr,.hrline{margin:0;color:var(--muted);font-size:.875rem;line-height:1.35}
+.wxpill{background:var(--surface);border:1px solid var(--line)}
+/* F16: card actions wrap instead of overlapping at large text */
+.card-acts{flex-wrap:wrap}
+.card-acts .navbtn{flex:1 1 100%}
+.card-acts>button{flex:1 1 0}
+.pd-links{display:flex;flex-wrap:wrap;gap:8px}
+.pd-links .chip.glink,.pd-links .onmap{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--sea-ink);font:500 .9rem var(--f-body);text-decoration:none;cursor:pointer}
+.pd-links svg{width:18px;height:18px}
+.pd-links .onmap .t{display:inline}
+.go-acts{margin:0}
+.go-acts button:first-child{background:var(--sea);color:var(--surface);border-color:var(--sea)}
+/* F15: the filter row fades at its end so more chips read as "scroll for more" */
+.fchips{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 28px);mask-image:linear-gradient(to left,transparent 0,#000 28px);padding-inline-end:24px}
+.fchips button[data-go="reset"]{border-color:var(--rust);color:var(--rust-ink);font-weight:600}
+.fchips button[data-go="dog"]{border-style:dashed}
+/* F31: every target at least 44px */
+.btn.sm,.tchips button,.beta button,.beta .x,.meta .glink,#ioShowAll,#closedShow{min-height:44px}
+.tchips button{padding-inline:14px}
+/* F17: the fun-day date and time stack on phones */
+@media (max-width:440px){#view-day .day-top{grid-template-columns:1fr}}
+/* F27: the nearby category buttons are toggles, not ten primary buttons */
+#nearCard .seg button,#nearCard button.btn{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+#nearCard .seg button[aria-pressed="true"]{background:var(--sea-soft);border-color:var(--sea);color:var(--sea-ink)}
+details.near-wrap>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px}
+details.near-wrap>summary::-webkit-details-marker{display:none}
+details.near-wrap>summary h2{margin:0;font-size:1.15rem}
+details.near-wrap>summary::after{content:"▾";color:var(--sea)}details.near-wrap[open]>summary::after{content:"▴"}
+/* home: tour as a quiet link */
+.tour-link{display:flex;justify-content:center;align-items:center;gap:4px;margin:4px 0 0}
+.linkbtn{background:none;border:0;color:var(--sea-ink);font:500 .95rem var(--f-body);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 8px;cursor:pointer}
+.linkbtn.x{text-decoration:none;min-width:44px}
+/* consent and family form */
+.lead-s{font-size:1.05rem;margin:0;text-wrap:pretty}
+.consent-more{margin:0}
+#consent .check span{color:var(--ink)}
+.opt{font-weight:400;color:var(--muted);font-size:.875rem}
+/* F18: the surprise reveal */
+.surp-sheet{border:0;border-radius:28px 28px 0 0;background:var(--sun-soft)}
+.surp-card{display:grid;justify-items:center;text-align:center;gap:6px;padding:18px 8px 4px}
+.surp-card h2{font-size:clamp(1.8rem,7vw,2.4rem);line-height:1.1;margin:8px 0 0;text-wrap:balance}
+.surp-sub{margin:0;color:var(--muted)}
+.surp-why{margin:6px 0 0;font-weight:600;color:var(--sun-ink)}
+.surp-facts{display:flex;gap:10px;align-items:center;margin:4px 0}
+.surp-card .actions{justify-content:center;margin-top:10px}
+.surp-card .navbtn{min-height:52px;padding:8px 28px;font-size:1.1rem}
+@media (prefers-reduced-motion:no-preference){
+  .surp-sheet:not([hidden]) .surp-card>*{animation:surpIn .5s cubic-bezier(.16,1,.3,1) both}
+  .surp-sheet:not([hidden]) .surp-card>:nth-child(2){animation-delay:.06s}.surp-sheet:not([hidden]) .surp-card>:nth-child(n+3){animation-delay:.12s}
+  @keyframes surpIn{from{opacity:0;transform:translateY(10px) scale(.98);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}}
+/* F40: a calm splash: flat brand teal, no halo, no pulsing dots, no overshoot */
+#splash{background:#0a6b73}
+#splash .sp-logo{box-shadow:0 18px 40px -12px rgba(0,0,0,.45)}
+#splash .sp-sun{animation:spSun .7s .15s cubic-bezier(.16,1,.3,1) both}
+#splash .sp-head{animation:spHead .38s 1s cubic-bezier(.16,1,.3,1) forwards}
+#splash .sp-load{width:120px;height:3px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden;gap:0}
+#splash .sp-load::after{content:"";display:block;height:100%;width:100%;background:#f2b705;border-radius:3px;transform-origin:right;animation:spBar 1.3s cubic-bezier(.16,1,.3,1) both}
+@keyframes spBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){#splash .sp-load::after{animation:none;width:100%}}
+/* F41: readable line length on wide screens */
+#consent p,#consent .check{max-width:65ch}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+</style>
+
 <div id="splash" role="status" aria-live="polite"><span class="sr">טוען את האפליקציה</span><div class="sp-logo"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="spClip"><rect x="0" y="0" width="100" height="100" rx="24"/></clipPath></defs><rect x="0" y="0" width="100" height="100" rx="24.0" fill="#0A6B73"/><g clip-path="url(#spClip)"><circle class="sp-glow" cx="70" cy="30" r="22" fill="#F2B705" opacity=".25"/><circle class="sp-sun" cx="70.0" cy="30.0" r="13.0" fill="#F2B705"/></g><path class="sp-road" pathLength="100" d="M78.0,84.0 C60.0,84.0 56.0,58.0 38.0,56.0 L30.0,55.5" fill="none" stroke="#FFFFFF" stroke-width="11.0" stroke-linecap="round"/><path class="sp-head" d="M34.0,42.0 L17.0,55.0 L34.0,68.0 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4.0" stroke-linejoin="round"/></svg></div><p class="sp-name" aria-hidden="true">מה בא לי?</p><p class="sp-tag" aria-hidden="true">לאן יוצאים היום עם המשפחה</p><div class="sp-load" aria-hidden="true"><i></i><i></i><i></i></div><p class="sp-foot" aria-hidden="true" id="splashVer"></p></div>
 <a class="skip" href="#main">דילוג לתוכן</a>
 <div class="wrap" id="main" role="main" tabindex="-1">
   <header>
     <div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="0" y="0" width="100" height="100" rx="24.0" fill="#0A6B73"/><circle cx="70.0" cy="30.0" r="13.0" fill="#F2B705"/><path d="M78.0,84.0 C60.0,84.0 56.0,58.0 38.0,56.0 L30.0,55.5" fill="none" stroke="#FFFFFF" stroke-width="11.0" stroke-linecap="round"/><path d="M34.0,42.0 L17.0,55.0 L34.0,68.0 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4.0" stroke-linejoin="round"/></svg><h1 class="wordmark">מה בא לי?</h1></div>
-    <div class="hdr-tools" role="group" aria-label="נגישות, שיתוף ועזרה"><button type="button" id="dispOpen" aria-label="נגישות: גודל טקסט, ניגודיות, צבעים ועוד"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="6.8" r="1.4" fill="currentColor" stroke="none"/><path d="M7 9.6l5 1.1 5-1.1M12 10.7v3.6M12 14.3l-2.6 4.6M12 14.3l2.6 4.6"/></svg></button><button type="button" id="shareTop" aria-label="שיתוף האפליקציה עם חברים"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg></button><button type="button" id="tourOpen" aria-label="סיור מודרך באפליקציה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span class="t">סיור</span></button><button type="button" id="helpOpen" aria-label="עזרה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6M12 17.5v.1"/></svg></button></div>
+    <div class="hdr-tools" role="group" aria-label="נגישות ועזרה"><button type="button" id="dispOpen" aria-label="נגישות: גודל טקסט, ניגודיות, צבעים ועוד"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="6.8" r="1.4" fill="currentColor" stroke="none"/><path d="M7 9.6l5 1.1 5-1.1M12 10.7v3.6M12 14.3l-2.6 4.6M12 14.3l2.6 4.6"/></svg><span class="hl">נגישות</span></button><button type="button" id="shareTop" aria-label="שיתוף האפליקציה עם חברים" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg></button><button type="button" id="tourOpen" aria-label="סיור מודרך באפליקציה" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span class="t">סיור</span></button><button type="button" id="helpOpen" aria-label="עזרה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6M12 17.5v.1"/></svg><span class="hl">עזרה</span></button></div>
     <div class="who" id="who"></div>
   </header>
   <div class="beta" id="betaBar" hidden><b>גרסת ניסיון — המשוב שלכם קובע מה יתווסף</b><button type="button" id="fbOpen">משוב בדקה</button><button type="button" id="shareApp">שיתוף האפליקציה</button><button type="button" class="x" id="betaClose" aria-label="סגירת הודעת גרסת הניסיון">✕</button></div>
@@ -733,7 +825,7 @@ dd.park a{white-space:nowrap;color:var(--sea);font-weight:600}
       <div class="lp-row"><input type="text" id="famJoinCode" placeholder="fam:…" autocomplete="off" spellcheck="false" dir="ltr" aria-label="קוד הצטרפות למשפחה"><button type="button" class="btn" id="famJoinGo">הצטרפות</button></div>
       <div class="actions"><button type="button" class="btn ghost" id="famPaste">הדבקת הקוד והצטרפות</button></div>
       <p class="small fam-st" id="famJoinMsg" role="status"></p></details>
-    <div class="field"><label class="lbl" for="famName">איך לקרוא לכם? <span class="opt">(לא חובה)</span></label><input type="text" id="famName" placeholder="למשל: משפחת כהן"></div>
+    <div class="field"><label class="lbl" for="famName">איך לקרוא לכם? (לא חובה)</label><input type="text" id="famName" placeholder="למשל: משפחת כהן"></div>
     <div class="field"><span class="lbl">מאיפה יוצאים בדרך כלל (הבית)</span><div class="lp" id="famLoc"></div></div>
       <div class="field"><label class="lbl" for="famKidsN">כמה ילדים</label><input type="number" id="famKidsN" min="0" max="10" value="0" inputmode="numeric"></div>
     <div class="field" id="famAgesField" hidden><span class="lbl">גיל כל ילד/ה (בשנים; תינוק/ת עד שנה: 0)</span><div class="kid-ages" id="famKidsAges"></div></div>
@@ -1156,6 +1248,7 @@ dd.park a{white-space:nowrap;color:var(--sea);font-weight:600}
   <p class="small">מקום מוסתר לא יופיע בהצעות ובחיפוש. אפשר להחזיר אותו בכל רגע ב"מקומות מוסתרים" בלשונית "המשפחה".</p>
   <div class="actions"><button type="button" class="btn ghost" id="likeLater">אחר כך</button><button type="button" class="btn ghost" id="likeFb">לספר לנו איך היה</button></div>
 </div></div>
+<div class="sheet surp-sheet" id="surpSheet" hidden role="dialog" aria-modal="true" aria-labelledby="surpH"><div class="wrap"><div class="surp-card" id="surpCard"></div><div class="actions"><button type="button" class="linkbtn" id="surpClose">סגירה</button></div></div></div>
 <div class="sheet" id="navSheet" hidden role="dialog" aria-modal="true" aria-labelledby="navTitle"><div class="wrap">
   <h2 id="navTitle">ניווט</h2>
   <p class="small">באיזו אפליקציה לנווט?</p>
@@ -2222,7 +2315,7 @@ function ovApply(o){try{
 try{ovApply(JSON.parse(localStorage.getItem("fo_ov")||"null"))}catch(e){}
 
 const SVG=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-const KICON={nature:SVG('<path d="M12 3l6 9h-4l4 6H6l4-6H6z"/><path d="M12 18v3"/>'),water:SVG('<path d="M3 9c2 0 2-2 4.5-2S10 9 12 9s2-2 4.5-2S19 9 21 9"/><path d="M3 15c2 0 2-2 4.5-2s2.5 2 4.5 2 2-2 4.5-2 2.5 2 4.5 2"/>'),animals:SVG('<circle cx="6.5" cy="10" r="1.6"/><circle cx="10" cy="6.5" r="1.6"/><circle cx="14" cy="6.5" r="1.6"/><circle cx="17.5" cy="10" r="1.6"/><path d="M12 12c-3 0-5 3.5-5 5.5 0 1.5 1.5 2 2.5 2s1.5-.6 2.5-.6 1.5.6 2.5.6 2.5-.5 2.5-2c0-2-2-5.5-5-5.5z"/>'),play:SVG('<path d="M14 3l6 6-6 6-6-6z"/><path d="M14 15c-1 3-4 3-5 6"/>'),culture:SVG('<path d="M3 9l9-5 9 5z"/><path d="M5 9v9M10 9v9M14 9v9M19 9v9M3 20h18"/>'),park:SVG('<path d="M6 7h12v4H6zM4 15h16M6 15v4M18 15v4M8 11v4M16 11v4"/>'),market:SVG('<path d="M4 10h16l-2 9H6z"/><path d="M8 10l4-6 4 6"/>')};
+const KICON={nature:SVG('<path d="M12 3l6 9h-4l4 6H6l4-6H6z"/><path d="M12 18v3"/>'),water:SVG('<path d="M3 9c2 0 2-2 4.5-2S10 9 12 9s2-2 4.5-2S19 9 21 9"/><path d="M3 15c2 0 2-2 4.5-2s2.5 2 4.5 2 2-2 4.5-2 2.5 2 4.5 2"/>'),animals:SVG('<circle cx="6.5" cy="10" r="1.6"/><circle cx="10" cy="6.5" r="1.6"/><circle cx="14" cy="6.5" r="1.6"/><circle cx="17.5" cy="10" r="1.6"/><path d="M12 12c-3 0-5 3.5-5 5.5 0 1.5 1.5 2 2.5 2s1.5-.6 2.5-.6 1.5.6 2.5.6 2.5-.5 2.5-2c0-2-2-5.5-5-5.5z"/>'),play:SVG('<path d="M4 20V8a2 2 0 0 1 2-2h1"/><path d="M7 6l8.5 11.5A3 3 0 0 0 18 19h2"/><path d="M4 13h5"/><circle cx="17" cy="7" r="3"/>'),culture:SVG('<path d="M3 9l9-5 9 5z"/><path d="M5 9v9M10 9v9M14 9v9M19 9v9M3 20h18"/>'),park:SVG('<path d="M6 7h12v4H6zM4 15h16M6 15v4M18 15v4M8 11v4M16 11v4"/>'),market:SVG('<path d="M4 10h16l-2 9H6z"/><path d="M8 10l4-6 4 6"/>')};
 const WXICON={sun:SVG('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),rain:SVG('<path d="M7 16a4 4 0 1 1 1-7.9A5 5 0 0 1 18 9a3.5 3.5 0 0 1-1 7z"/><path d="M9 19l-1 2M13 19l-1 2M17 19l-1 2"/>'),cloud:SVG('<path d="M7 18a4 4 0 1 1 1-7.9A5 5 0 0 1 18 11a3.5 3.5 0 0 1-1 7z"/>')};
 const KINDL={play:"משחקיות ואטרקציות",nature:"טבע ומסלולים",animals:"חיות",water:"מים ובריכות",park:"פארקים וגינות",culture:"תרבות ומורשת",market:"שווקים"};
 const KIND={play:"משחקייה/פעילות",nature:"טבע",animals:"חיות",water:"מים/חוף",park:"פארק",culture:"תרבות/מורשת",market:"שוק"};
@@ -2395,7 +2488,7 @@ function resMap(){
     const placed=[];const label=(t,x,y,bold)=>{ctx.font=(bold?"700 13px ":"500 11px ")+"Rubik, system-ui, sans-serif";const w=ctx.measureText(t).width+6;const b=[x-w/2,y-8,x+w/2,y+8];if(b[0]<0||b[2]>st.W||b[1]<0||b[3]>st.H)return false;if(placed.some(q=>!(b[2]<q[0]||b[0]>q[2]||b[3]<q[1]||b[1]>q[3])))return false;placed.push(b);
       ctx.save();ctx.lineWidth=3;ctx.strokeStyle=bg;ctx.strokeText(t,x,y);ctx.fillStyle=ink;ctx.fillText(t,x,y);ctx.restore();return true};
     // points: cluster on a 30px grid unless zoomed far in
-    const vis=rmList.filter(p=>!rmHide.has(p.k)&&p.lo>=vx0-.01&&p.lo<=vx1+.01&&p.la>=vy0-.01&&p.la<=vy1+.01);
+    const vis=rmList.filter(p=>!rmHide.has(ptype(p))&&p.lo>=vx0-.01&&p.lo<=vx1+.01&&p.la>=vy0-.01&&p.la<=vy1+.01);
     const cell=st.s>45000?0:30, cl=new Map();marks=[];
     const order=p=>p.nb?0:p.osm?1:2;
     for(const p of vis){const x=toX(p.lo),y=toY(p.la);if(!cell||p.id===rmSel){marks.push({x,y,p});continue}
@@ -2407,7 +2500,7 @@ function resMap(){
         ctx.beginPath();ctx.arc(m.x,m.y,r,0,7);ctx.fillStyle=cur?sea:css("--k-park");ctx.globalAlpha=.9;ctx.fill();ctx.globalAlpha=1;ctx.lineWidth=2;ctx.strokeStyle=bg;ctx.stroke();
         ctx.fillStyle=bg;ctx.font="700 12px Rubik, system-ui, sans-serif";ctx.fillText(m.n>999?Math.round(m.n/1000)+"K":String(m.n),m.x,m.y+.5);m.r=r;continue}
       const p=m.p,sel=p.id===rmSel,r=sel?10:p.nb?4:p.osm?5.5:7.5;m.r=Math.max(r,9);
-      ctx.beginPath();ctx.arc(m.x,m.y,r,0,7);ctx.fillStyle=css("--k-"+p.k)||sea;ctx.fill();ctx.lineWidth=sel?3.5:p.osm?1.2:2.2;ctx.strokeStyle=sel?ink:bg;ctx.stroke();
+      ctx.beginPath();ctx.arc(m.x,m.y,r,0,7);ctx.fillStyle=css("--t-"+ptype(p))||sea;ctx.fill();ctx.lineWidth=sel?3.5:p.osm?1.2:2.2;ctx.strokeStyle=sel?ink:bg;ctx.stroke();
     }
     const o=curOrigin(),ox=toX(o.lo),oy=toY(o.la);if(ox>-20&&oy>-20&&ox<st.W+20&&oy<st.H+20){house(ox,oy,rust,bg);marks.push({x:ox,y:oy,r:12,home:1})}
     const s=rmSel&&rmList.find(p=>p.id===rmSel);if(s)label(s.n,toX(s.lo),toY(s.la)-20,true);
@@ -2446,9 +2539,9 @@ function resMap(){
   box.querySelector(".mp-ctl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const z=b.dataset.z;
     if(z==="in")st.s=clampS(st.s*1.6);if(z==="out")st.s=clampS(st.s/1.6);if(z==="fit")fit();if(z==="me"){const o=curOrigin();center(o.la,o.lo,1500)}draw()});
   window.addEventListener("resize",()=>{if(!box.hidden&&box.isConnected){size();draw()}});
-  function legend(){const c={};rmList.forEach(p=>c[p.k]=(c[p.k]||0)+1);
-    $("#rmLeg").innerHTML=`<span class="small" style="width:100%">הקישו על סוג כדי להסתיר או להציג אותו במפה:</span>`+Object.keys(KIND).filter(k=>c[k]).map(k=>`<button type="button" class="rm-k" data-rk="${k}" aria-pressed="${!rmHide.has(k)}"><i style="background:var(--k-${k})"></i>${esc(KINDL[k]||KIND[k])} (${c[k].toLocaleString("he-IL")})</button>`).join("")+`<span><i style="background:var(--rust)"></i>נקודת היציאה</span>`}
-  $("#rmLeg").addEventListener("click",e=>{const b=e.target.closest("[data-rk]");if(!b)return;const k=b.dataset.rk;rmHide.has(k)?rmHide.delete(k):rmHide.add(k);b.setAttribute("aria-pressed",String(!rmHide.has(k)));if(rmSel){const s=rmList.find(p=>p.id===rmSel);if(s&&rmHide.has(s.k)){rmSel=null;showSel(false)}}draw()});
+  function legend(){const c={};rmList.forEach(p=>{const t=ptype(p);c[t]=(c[t]||0)+1});   // v1.61 (F12): the map uses the same place types and colours as the list
+    $("#rmLeg").innerHTML=`<span class="small" style="width:100%">הקישו על סוג כדי להסתיר או להציג אותו במפה:</span>`+PTYPES.filter(([k])=>c[k]).map(([k,l])=>`<button type="button" class="rm-k" data-rk="${k}" aria-pressed="${!rmHide.has(k)}"><i style="background:var(--t-${k})"></i>${esc(l)} (${c[k].toLocaleString("he-IL")})</button>`).join("")+`<span><i style="background:var(--rust)"></i>נקודת היציאה</span>`}
+  $("#rmLeg").addEventListener("click",e=>{const b=e.target.closest("[data-rk]");if(!b)return;const k=b.dataset.rk;rmHide.has(k)?rmHide.delete(k):rmHide.add(k);b.setAttribute("aria-pressed",String(!rmHide.has(k)));if(rmSel){const s=rmList.find(p=>p.id===rmSel);if(s&&rmHide.has(ptype(s))){rmSel=null;showSel(false)}}draw()});
   return RM={update(){size();if(rmFit){fit();rmFit=false}const s=rmSel&&rmList.find(p=>p.id===rmSel);if(s&&(s.lo<fromX(0)||s.lo>fromX(st.W)||s.la<fromY(st.H)||s.la>fromY(0)))center(s.la,s.lo);legend();draw()},
     focusOn(p){center(p.la,p.lo,3000);draw()}};
 }
@@ -2592,7 +2685,7 @@ const RESUME=(()=>{try{const r=JSON.parse(localStorage.getItem("fo_resume")||"nu
   if((upd&&age<10*60000)||(nav==="reload"&&age<30*60000)||(pwa&&age<30*60000))return r;return null}catch(e){return null}})();
 if(RESUME){SPLASH.t0=-1e9;try{history.scrollRestoration="manual"}catch(e){}}
 function splashDone(){if(SPLASH.done)return;SPLASH.done=true;const el=document.getElementById("splash");if(!el)return;
-  const wait=Math.max(0,3000-(performance.now()-SPLASH.t0));setTimeout(()=>{el.classList.add("out");el.setAttribute("aria-hidden","true");setTimeout(()=>el.remove(),450)},wait)}
+  const wait=Math.max(0,(usage.days.length>1||Object.keys(profiles||{}).length?350:1400)-(performance.now()-SPLASH.t0));/* v1.61 (F22) */setTimeout(()=>{el.classList.add("out");el.setAttribute("aria-hidden","true");setTimeout(()=>el.remove(),450)},wait)}
 setTimeout(splashDone,4500);
 try{const v=document.getElementById("splashVer");if(v)v.textContent="גרסה "+APP_VERSION}catch(e){}
 /* ---------- cloud backup (db capability, private per signed-in account) ---------- */
@@ -3096,7 +3189,11 @@ function navLinks(d){const la=d.nla,lo=d.nlo,m=d.nm||"car",nm=d.nn||"",o=curOrig
   const last=LS.get("fo_navapp","");const keys=Object.keys(L).sort((a,b)=>(b===last)-(a===last));
   return keys.map(k=>`<a class="btn${k===keys[0]?"":" ghost"}" target="_blank" rel="noopener" data-navapp="${k}" href="${esc(L[k])}">${NAV_APPS[k]}${k===last?'<span class="last">בפעם הקודמת</span>':""}</a>`).join("")}
 function navOpen(d){$("#navTitle").textContent=d.nn?"ניווט אל "+d.nn:"ניווט";$("#navApps").innerHTML=navLinks(d);openSheet("#navSheet");const f=$("#navApps a");if(f)f.focus()}
-document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-nav]");if(!a)return;e.preventDefault();navOpen(a.dataset)});
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-nav]");if(!a)return;e.preventDefault();
+  const last=LS.get("fo_navapp","");if(last&&!a.dataset.pick){const tmp=document.createElement("div");tmp.innerHTML=navLinks(a.dataset);const l=tmp.querySelector(`[data-navapp="${last}"]`);
+    if(l){window.open(l.href,"_blank","noopener");try{mon("nav_app",last)}catch(_){}toast(`נפתח ב־${NAV_APPS[last]}. לחיצה ארוכה על "ניווט" מחליפה אפליקציה`);return}}
+  navOpen(a.dataset)});
+document.addEventListener("contextmenu",e=>{const a=e.target.closest&&e.target.closest("[data-nav]");if(!a)return;e.preventDefault();navOpen(a.dataset)});   // v1.61 (F36)
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-navapp]");if(!a)return;LS.set("fo_navapp",a.dataset.navapp);try{mon("nav_app",a.dataset.navapp)}catch(_){}setTimeout(()=>closeSheet("#navSheet"),300)});
 function navUrl(p){const o=curOrigin(),full=p.anon?p.la+","+p.lo:p.n+(p.c?" "+p.c:"");return "https://www.google.com/maps/dir/?api=1&origin="+numLL(o.la)+","+numLL(o.lo)+"&destination="+q(full)+(p.pid?"&destination_place_id="+p.pid:"")+"&travelmode="+MODES[p.drive&&p.drive.walk?"walk":curMode()].g}
 /* ---------- live Google ratings (needs the viewer's own Maps API key; not stored) ---------- */
@@ -3143,12 +3240,12 @@ function card(p,pick){   // v1.34 (UX-02): name, three chips, warnings in one li
   if(p.drive&&p.drive.walk&&curMode()==="transit")warns.push("קרוב – מהיר יותר ללכת ברגל");
   if(p.approx)warns.push("מיקום משוער (מרכז היישוב)");
   const free=p.price===0||isFree(p), acc=f.access||"none";
-  const chips=[free?'<span class="chip free">כניסה חינם</span>':p.price==null?'<span class="chip unk">מחיר לא ידוע</span>':`<span class="chip n">${money(p.price)} למשפחה</span>`,
+  const chips=[free?'<span class="chip free">כניסה חינם</span>':p.price==null?'':`<span class="chip n">${money(p.price)} למשפחה</span>`,
     `<span class="chip n">${p.io==="in"?"בפנים":"בחוץ"} · ${durTxt(p.h)}</span>`];
   if(vis.length)chips.unshift(`<span class="chip vis"><span aria-hidden="true">✓</span> ביקרנו${opGet(p.id)===1?' <span aria-hidden="true">👍</span><span class="sr"> ונשמח לחזור</span>':""}</span>`);
   {const kf=kidFreeChip(p);if(kf)chips.splice(1,0,kf)}
-  if(dogOn())chips.push(p.dog===1?'<span class="chip n">כלבים: מותר</span>':p.dog===0?'<span class="chip warn">כלבים: אסור</span>':'<span class="chip unk">כלבים: לא ידוע</span>');
-  else if(acc!=="none")chips.push(p.acc==null?'<span class="chip unk">נגישות: לא ידוע</span>':`<span class="chip n">${{2:"נגיש",1:"מתאים לעגלה",0:"לא נגיש"}[p.acc]}</span>`);
+  if(dogOn())chips.push(p.dog===1?'<span class="chip n">כלבים: מותר</span>':p.dog===0?'<span class="chip warn">כלבים: אסור</span>':'');
+  else if(acc!=="none")chips.push(p.acc==null?'':`<span class="chip n">${{2:"נגיש",1:"מתאים לעגלה",0:"לא נגיש"}[p.acc]}</span>`);
   else if(prefScore(p)>=2)chips.push('<span class="chip">מתאים לכם</span>');
   let priceTxt;
   if(p.price==null)priceTxt='<span class="small">מחיר לא ידוע. כדאי לבדוק באתר המקום.</span>';
@@ -3160,11 +3257,13 @@ function card(p,pick){   // v1.34 (UX-02): name, three chips, warnings in one li
   const ver=p.op&&p.cd?`<a href="${p.src}" target="_blank" rel="noopener">מחיר ושעות נבדקו מול ${p.op==="רשות הטבע והגנים"?"אתר רשות הטבע והגנים":"האתר הרשמי של "+esc(p.op)}, ${p.cd}</a>${p.osrc?` · מיקום: <a href="${p.osrc}" target="_blank" rel="noopener">OpenStreetMap</a>`:""}`:p.osm?`מקור: OpenStreetMap (© תורמי OpenStreetMap). מחיר ושעות לא ידועים, כדאי לבדוק. <a href="${p.src}" target="_blank" rel="noopener">המקום במפה הפתוחה</a>`:p.ok?`<a href="${p.src}" target="_blank" rel="noopener">נבדק 27.10.2026</a>`:p.src?`הערכה, כדאי לבדוק. <a href="${p.src}" target="_blank" rel="noopener">מקור המידע</a>`:"הערכה, כדאי לבדוק";
   return `<article class="place${vis.length?" visited":""}${pick?" pick":""}${p.id===rmSel&&resView==="map"?" sel":""}" data-pid="${p.id}" aria-label="${esc(p.n)}" style="--kc:var(--k-${p.k})">
    <div class="place-head"><div class="ttl"><span class="kicon" aria-hidden="true">${KICON[p.k]}</span><div class="tt"><h3>${esc(p.n)}</h3><span class="sub">${esc(p.sub||KIND[p.k])}${p.c?" · "+esc(p.c):""}</span></div></div><span class="mins">${MODE_ICON[p.drive.walk?"walk":curMode()]}${p.drive.est?"~":""}${p.drive.m} דק׳<span class="sr"> ${p.drive.walk?"הליכה":modeWord()}</span></span></div>
-   <div class="meta">${chips.join("")}<a class="chip glink" target="_blank" rel="noopener" href="${mapsUrl(p)}" aria-label="דירוג וביקורות של ${esc(p.n)} בגוגל מפס"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg>דירוג בגוגל</a>${safeUrl(p.web)?`<a class="chip glink" target="_blank" rel="noopener" href="${esc(safeUrl(p.web))}" aria-label="האתר הרשמי של ${esc(p.n)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>אתר רשמי</a>`:""}<button type="button" class="chip glink" data-share="${p.id}" aria-label="שיתוף ${esc(p.n)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>שיתוף</button></div>
+   <div class="meta">${chips.filter(Boolean).join("")}</div>
    <p class="hrline">${hoursLine(p)}</p>
    ${warns.length?`<p class="warnline"><span aria-hidden="true">⚠ </span>${warns.map(esc).join(" · ")}</p>`:""}
-   <div class="card-acts"><a class="navbtn" target="_blank" rel="noopener" href="${navUrl(p)}"${navAttrs(p.n,p.la,p.lo,p.drive&&p.drive.walk?"walk":curMode(),navUrl(p))} aria-haspopup="dialog">ניווט<span class="sr"> אל ${esc(p.n)}</span></a><button type="button" data-fav="${p.id}" aria-pressed="${fav}">${fav?"✓ רוצים לבקר":"+ רוצים לבקר"}<span class="sr"> ${esc(p.n)}${fav?", ברשימה":""}</span></button><button type="button" class="morebtn" data-more="${p.id}" aria-expanded="false" aria-controls="pd-${p.id}">פרטים<span class="sr"> על ${esc(p.n)}</span></button><button type="button" class="onmap" data-onmap="${p.id}" aria-label="${esc(p.n)} על המפה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.4-6-11a6 6 0 0 1 12 0c0 5.6-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg><span class="t">מפה</span></button></div>
+   <div class="card-acts"><a class="navbtn" target="_blank" rel="noopener" href="${navUrl(p)}"${navAttrs(p.n,p.la,p.lo,p.drive&&p.drive.walk?"walk":curMode(),navUrl(p))} aria-haspopup="dialog">ניווט<span class="sr"> אל ${esc(p.n)}</span></a><button type="button" data-fav="${p.id}" aria-pressed="${fav}">${fav?"✓ רוצים לבקר":"+ רוצים לבקר"}<span class="sr"> ${esc(p.n)}${fav?", ברשימה":""}</span></button><button type="button" class="morebtn" data-more="${p.id}" aria-expanded="false" aria-controls="pd-${p.id}">פרטים<span class="sr"> על ${esc(p.n)}</span></button></div>
    <div class="pdet" id="pd-${p.id}" hidden>
+   <div class="pd-links"><button type="button" class="onmap" data-onmap="${p.id}" aria-label="${esc(p.n)} על המפה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.4-6-11a6 6 0 0 1 12 0c0 5.6-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg><span class="t">מפה</span></button><a class="chip glink" target="_blank" rel="noopener" href="${mapsUrl(p)}" aria-label="דירוג וביקורות של ${esc(p.n)} בגוגל מפס"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg>דירוג בגוגל</a>${safeUrl(p.web)?`<a class="chip glink" target="_blank" rel="noopener" href="${esc(safeUrl(p.web))}" aria-label="האתר הרשמי של ${esc(p.n)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>אתר רשמי</a>`:""}<button type="button" class="chip glink" data-share="${p.id}" aria-label="שיתוף ${esc(p.n)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>שיתוף</button></div>
+   <div class="actions go-acts"><button type="button" data-ics="${p.id}" aria-haspopup="dialog">📅 הוספה ליומן<span class="sr"> – ${esc(p.n)}</span></button><button type="button" data-day="${p.id}" aria-pressed="${dayHas(p.id)}">${dayHas(p.id)?"✓ ביום הכיף":"+ ליום כיף"}<span class="sr"> ${esc(p.n)}</span></button>${visitBlock(p,vis)}<button data-gadd="${p.id}">להציע לקבוצה<span class="sr"> את ${esc(p.n)}</span></button><button data-report="${p.id}">עדכון מידע או דיווח על טעות</button><button type="button" data-hide="${p.id}">להסתיר מההצעות<span class="sr"> את ${esc(p.n)}</span></button></div>
    ${p.wp||p.logo?phHTML(p):""}
    ${p.pid&&gKey()&&!gmFailed?`<div class="rating" data-pid="${p.pid}">${ratingHTML(p)}</div>`:""}
    <p class="pline">${priceTxt}<span class="small">${priceRule}</span></p>
@@ -3172,7 +3271,6 @@ function card(p,pick){   // v1.34 (UX-02): name, three chips, warnings in one li
    <dl class="facts"><dt>שעות</dt><dd>${esc(p.hr)}</dd><dt>כלבים</dt><dd>${dogTxt}</dd><dt>נגישות</dt><dd>${accTxt}${p.accN?`. ${esc(p.accN)}`:""}</dd>${p.inpaX?`<dt>באתר</dt><dd>${esc(p.inpaX)}</dd>`:""}<dt>מרחב מוגן</dt><dd>${esc(shelterTxt(p))}</dd><dt>זמן התגוננות</dt><dd>${alertTxt(p.alert)} (לפי אזור ההתרעה של פיקוד העורף)</dd>${curMode()==="car"?`<dt>חניה</dt><dd class="park">${parkHTML(p)}</dd>`:""}${curMode()==="transit"&&p.drive&&p.drive.stop?`<dt>תחנה קרובה</dt><dd>${p.drive.stop.m!=null&&p.drive.stop.m<=1500?`אוטובוס: כ־${walkMinM(p.drive.stop.m)} דק׳ הליכה (${p.drive.stop.m.toLocaleString("he-IL")} מ׳ בקו אווירי)`:"אין תחנת אוטובוס בטווח 1.5 ק״מ"}${p.drive.stop.rail?` · ${p.drive.stop.rail.kind==="tram"?"רכבת קלה":"רכבת"}: ${esc(p.drive.stop.rail.name||"תחנה")}, כ־${walkMinM(p.drive.stop.rail.m)} דק׳ הליכה`:""} (לפי OpenStreetMap; לא כולל קווים ושעות)</dd>`:""}${p.fd?`<dt>אוכל</dt><dd>${esc(p.fd)}</dd>`:""}${p.note?`<dt>הערה</dt><dd>${esc(p.note)}</dd>`:""}<dt>מקור</dt><dd>${ver}</dd></dl>
    <div class="links"><a target="_blank" rel="noopener" href="https://www.google.com/search?q=${q(full+" שעות פתיחה מחיר")}">שעות ומחיר עדכניים</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q("מסעדות ובתי קפה ליד "+full)}">אוכל בסביבה</a></div>
    ${(()=>{const miss=[p.a==null?"מחיר":"",/לבדוק/.test(p.hr||"")?"שעות פתיחה":"",p.dog==null?"כלבים":"",p.acc==null?"נגישות":""].filter(Boolean);return miss.length?`<p class="small missing">חסר לנו מידע על: ${miss.join(", ")}. מכירים את המקום? נשמח לעדכון.</p>`:""})()}
-   <div class="actions"><button type="button" data-ics="${p.id}" aria-haspopup="dialog">📅 הוספה ליומן<span class="sr"> – ${esc(p.n)}</span></button><button type="button" data-day="${p.id}" aria-pressed="${dayHas(p.id)}">${dayHas(p.id)?"✓ ביום הכיף":"+ ליום כיף"}<span class="sr"> ${esc(p.n)}</span></button>${visitBlock(p,vis)}<button data-gadd="${p.id}">להציע לקבוצה<span class="sr"> את ${esc(p.n)}</span></button><button data-report="${p.id}">עדכון מידע או דיווח על טעות</button><button type="button" data-hide="${p.id}">להסתיר מההצעות<span class="sr"> את ${esc(p.n)}</span></button></div>
    </div></article>`;
 }
 let surprisePick=null, resShown=20, resKey="";
@@ -3185,7 +3283,7 @@ function ptype(p){if(p.dogp)return "dogpark";if(p.sub==="גן משחקים")retu
 function renderTypeChips(all){
   const c={};all.forEach(p=>{const t=ptype(p);c[t]=(c[t]||0)+1});const sel=F.types||[];
   $("#typeChips").innerHTML=`<button type="button" data-t="all" aria-pressed="${!sel.length}">הכול <small>${all.length.toLocaleString("he-IL")}</small></button>`+
-    PTYPES.filter(([t])=>c[t]||sel.includes(t)).map(([t,l,k])=>`<button type="button" data-t="${t}" aria-pressed="${sel.includes(t)}"><i style="background:var(--k-${k})" aria-hidden="true"></i>${l} <small>${(c[t]||0).toLocaleString("he-IL")}</small></button>`).join("");
+    PTYPES.filter(([t])=>c[t]||sel.includes(t)).map(([t,l,k])=>`<button type="button" data-t="${t}" aria-pressed="${sel.includes(t)}"><i style="background:var(--t-${t})" aria-hidden="true"></i>${l} <small>${(c[t]||0).toLocaleString("he-IL")}</small></button>`).join("");
 }
 function unkScore(p){return (p.a==null?1:0)+(/לבדוק/.test(p.hr||"")?1:0)+(dogOn()&&p.dog==null?1:0)}   // v1.34 (UX-03): complete places first among equals
 const wideScr=()=>matchMedia("(min-width:1024px)").matches;
@@ -3341,14 +3439,16 @@ function goTo(id){showTab("about");const el=document.getElementById(id);if(el){e
 document.addEventListener("click",e=>{const a=e.target.closest("[data-goto]");if(a){e.preventDefault();goTo(a.dataset.goto)}});
 $("#surprise2").addEventListener("click",()=>$("#surprise").click());
 /* v1.34 (UX-05): the current filters as chips above the list; a tap opens that setting */
+const F_DEF={io:"auto",cost:"any",budget:600,drive:45,dur:"any",visited:"hide",nb:"near",nostop:"hide",closed:"hide",types:[],kidsFree:false,shelter:"any",alert:"any",region:"any",where:"drive"};   // v1.61 (F32)
+function filtersChanged(){return Object.keys(F_DEF).some(k=>JSON.stringify(F[k]??F_DEF[k])!==JSON.stringify(F_DEF[k]))}
 function renderFbar(){const w=weatherFor(F.date,F.slot),o=curOrigin();
   const dr=F.drive>=60?`${Math.floor(F.drive/60)} ש׳${F.drive%60?` ${F.drive%60} דק׳`:""}`:`${F.drive} דק׳`;
   const io={auto:(w.live||F.wxOverride)?`${w.rec==="in"?"בפנים":"בחוץ"} (לפי התחזית)`:"בחוץ ובפנים",out:"בחוץ",in:"בפנים",any:"בחוץ ובפנים"}[F.io]||"בחוץ ובפנים";
   const cost={free:"כניסה חינם",paid:"בתשלום"}[F.cost]||"כל המחירים";try{kfSync()}catch(e){}
   const extra=[F.budget<600,F.dur!=="any",F.visited==="show",F.shelter==="in",F.alert&&F.alert!=="any",F.nb!=="near"].filter(Boolean).length;
-  $("#fchips").innerHTML=`<button type="button" data-go="date" aria-haspopup="dialog" aria-label="תאריך היציאה: ${esc(heDate(F.date))}, ${SLOTN[F.slot]||""}. לחיצה פותחת לוח שנה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>${esc((F.date===todayISO()?"היום":F.date===addDays(todayISO(),1)?"מחר":shortDate(F.date))+" · "+(SLOTN[F.slot]||""))}</button>`+[["origin","מ"+originName(o)],["drive",byRegion()?areaTxt():`עד ${dr} ${curMode()==="walk"?"הליכה":curMode()==="transit"?"בתח״צ":"נסיעה"}`],["cost",cost],["io",io]].concat(prof().dog?[["dog",dogOn()?"הכלב מצטרף":"בלי הכלב"]]:[]).concat([["more",`עוד סינונים${extra?` (${extra})`:""}`]])
+  $("#fchips").innerHTML=`<button type="button" data-go="date" aria-haspopup="dialog" aria-label="תאריך היציאה: ${esc(heDate(F.date))}, ${SLOTN[F.slot]||""}. לחיצה פותחת לוח שנה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>${esc((F.date===todayISO()?"היום":F.date===addDays(todayISO(),1)?"מחר":shortDate(F.date))+" · "+(SLOTN[F.slot]||""))}</button>`+[["origin","מ"+originName(o)],["drive",byRegion()?areaTxt():`עד ${dr} ${curMode()==="walk"?"הליכה":curMode()==="transit"?"בתח״צ":"נסיעה"}`],["cost",cost],["io",io]].concat(prof().dog?[["dog",dogOn()?"הכלב מצטרף":"בלי הכלב"]]:[]).concat([["more",`עוד סינונים${extra?` (${extra})`:""}`]]).concat(filtersChanged()?[["reset","איפוס"]]:[])
     .map(([k,t])=>`<button type="button" data-go="${k}">${esc(t)}</button>`).join("")+(F.kidsFree?`<button type="button" data-go="kidfree" aria-pressed="true" aria-label="מסננים: הילדים נכנסים חינם. לחיצה מבטלת">🎈 ילדים חינם ✕</button>`:"")}
-$("#fchips").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const k=b.dataset.go;if(k==="date"){openOutingCal();return}if(k==="dog"){F.dogJoin=F.dogJoin==="1"?"0":"1";LS.set("fo_filters",F);render();toast(F.dogJoin==="1"?"מציגים רק מקומות שמותר להביא אליהם כלב":"מציגים את כל המקומות, בלי הכלב");return}if(k==="kidfree"){F.kidsFree=false;LS.set("fo_filters",F);render();toast("מציגים את כל המקומות");const d=document.querySelector("#fchips [data-go=date]");if(d)d.focus();return}$("#tune").open=true;let el;
+$("#fchips").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const k=b.dataset.go;if(k==="date"){openOutingCal();return}if(k==="reset"){Object.assign(F,JSON.parse(JSON.stringify(F_DEF)));surprisePick=null;LS.set("fo_filters",F);syncControls();render();toast("הסינון אופס");const d=document.querySelector("#fchips [data-go=date]");if(d)d.focus();return}if(k==="dog"){F.dogJoin=F.dogJoin==="1"?"0":"1";LS.set("fo_filters",F);render();toast(F.dogJoin==="1"?"מציגים רק מקומות שמותר להביא אליהם כלב":"מציגים את כל המקומות, בלי הכלב");return}if(k==="kidfree"){F.kidsFree=false;LS.set("fo_filters",F);render();toast("מציגים את כל המקומות");const d=document.querySelector("#fchips [data-go=date]");if(d)d.focus();return}$("#tune").open=true;let el;
   if(k==="origin")el=$("#originLoc").closest(".field");else if(k==="drive")el=$("#whereRow");else if(k==="more"){$("#moreFilters").open=true;el=$("#moreFilters")}else el=$(`#tune .seg[data-f=${k}]`).closest(".field");
   el.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
   const fo=el.querySelector('input,[aria-pressed="true"],button,select,summary');if(fo)fo.focus({preventScroll:true});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")});
@@ -3464,7 +3564,17 @@ $("#whereSeg").addEventListener("click",e=>{const b=e.target.closest("[data-w]")
 $("#budget").addEventListener("input",e=>{F.budget=+e.target.value;renderSoon()});
 $("#date").addEventListener("change",e=>{F.date=e.target.value||todayISO();F.wxOverride=null;render()});
 $("#slot").addEventListener("change",e=>{F.slot=e.target.value;render()});
-$("#surprise").addEventListener("click",()=>{const all=filtered(),pref=all.filter(p=>!p.anon&&!p.nb&&!p.dogp&&fitRank(p)===0),l=pref.length?pref:all;if(!l.length){toast("אין אפשרויות בסינון הנוכחי");return}surprisePick=l[Math.floor(Math.random()*l.length)].id;renderResults();window.scrollTo({top:$("#count").offsetTop-60,behavior:"smooth"})});
+$("#surprise").addEventListener("click",()=>{const all=filtered(),pref=all.filter(p=>!p.anon&&!p.nb&&!p.dogp&&fitRank(p)===0&&p.id!==surprisePick),l=pref.length?pref:all;if(!l.length){toast("אין אפשרויות בסינון הנוכחי");return}surprisePick=l[Math.floor(Math.random()*l.length)].id;renderResults();surpShow(all.find(p=>p.id===surprisePick))});
+/* v1.61 (F18): the surprise opens as its own moment, with a reason, the hours and one big "go" */
+function surpShow(p){if(!p)return;const why=p.io==="in"?"בילוי בפנים, טוב לכל מזג אוויר":isFree(p)?"כניסה חינם":p.drive.m<=20?"קרוב, בלי נסיעה ארוכה":"משהו שעוד לא ניסיתם";
+  $("#surpCard").style.setProperty("--kc",`var(--k-${p.k})`);
+  $("#surpCard").innerHTML=`<span class="kicon big" aria-hidden="true">${KICON[p.k]}</span><h2 id="surpH">${esc(p.n)}</h2><p class="surp-sub">${esc(p.sub||KIND[p.k])}${p.c?" · "+esc(p.c):""}</p>
+   <p class="surp-why">${esc(why)}</p><p class="surp-facts"><span class="mins">${MODE_ICON[p.drive.walk?"walk":curMode()]}${p.drive.m} דק׳</span>${p.price==null?"":p.price===0||isFree(p)?'<span class="price free">חינם</span>':`<span class="price">${money(p.price)} למשפחה</span>`}</p><p class="small">${hoursLine(p)}</p>
+   <div class="actions"><a class="btn navbtn" target="_blank" rel="noopener" href="${navUrl(p)}"${navAttrs(p.n,p.la,p.lo,p.drive&&p.drive.walk?"walk":curMode(),navUrl(p))}>יוצאים לשם!</a><button type="button" class="btn ghost" id="surpAgain">עוד הפתעה</button><button type="button" class="btn ghost" id="surpList">לפרטים</button></div>`;
+  openSheet("#surpSheet");const g=$("#surpCard .navbtn");if(g)g.focus()}
+document.addEventListener("click",e=>{if(e.target.closest("#surpAgain")){$("#surprise").click();return}
+  if(e.target.closest("#surpList")){closeSheet("#surpSheet");const c=document.querySelector(`#results article[data-pid="${surprisePick}"]`);if(c){c.scrollIntoView({block:"center",behavior:"smooth"});const m=c.querySelector("[data-more]");if(m&&m.getAttribute("aria-expanded")==="false")m.click()}return}
+  if(e.target.closest("#surpClose")){closeSheet("#surpSheet")}});
 $("#typeChips").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;const t=b.dataset.t;let s=[...(F.types||[])];if(t==="all")s=[];else s=s.includes(t)?s.filter(x=>x!==t):[...s,t];F.types=s;surprisePick=null;rmFit=true;LS.set("fo_filters",F);renderResults()});
 $("#resView").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;resView=b.dataset.v;LS.set("fo_res_view",resView);rmFit=true;renderResults();if(!wideScr()){const t=resView==="map"?$("#resMap"):$("#results");if(t&&!t.hidden)requestAnimationFrame(()=>t.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}))}});
 $("#results").addEventListener("click",e=>{
@@ -3619,7 +3729,7 @@ function fbUpdate(){
 let sheetReturn=null;
 let lastTrigger=null,lastTriggerAt=0;document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("button,a,[tabindex]");if(t){lastTrigger=t;lastTriggerAt=Date.now()}},true);
 const opener=()=>lastTrigger&&Date.now()-lastTriggerAt<1500?lastTrigger:(document.activeElement&&document.activeElement!==document.body?document.activeElement:null);
-function openSheet(id){["#instSheet","#fbSheet","#shareSheet","#supSheet","#histSheet","#sugSheet","#policySheet","#helpSheet","#dispSheet","#calSheet","#icsSheet","#navSheet","#likeSheet"].forEach(x=>{if(x!==id)$(x).hidden=true});if(!sheetReturn)sheetReturn=opener();$(id).hidden=false}
+function openSheet(id){["#instSheet","#fbSheet","#shareSheet","#supSheet","#histSheet","#sugSheet","#policySheet","#helpSheet","#dispSheet","#calSheet","#icsSheet","#navSheet","#likeSheet","#surpSheet"].forEach(x=>{if(x!==id)$(x).hidden=true});if(!sheetReturn)sheetReturn=opener();$(id).hidden=false}
 function closeSheet(id){$(id).hidden=true;if(sheetReturn&&sheetReturn.isConnected)sheetReturn.focus();sheetReturn=null}
 function openFeedback(type,place){FB.type=type||"general";FB.place=place||null;FB.found="";$("#fbText").value="";openSheet("#fbSheet");fbUpdate();$("#fbText").focus()}
 $("#fbType").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;FB.type=b.dataset.v;if(FB.type==="general")FB.place=null;fbUpdate()});
@@ -3644,7 +3754,7 @@ $("#shareClose").addEventListener("click",()=>closeSheet("#shareSheet"));$("#nav
 $("#likeUp").addEventListener("click",()=>likeDo(1));$("#likeDown").addEventListener("click",()=>likeDo(-1));$("#likeLater").addEventListener("click",()=>likeDo(0));
 $("#likeFb").addEventListener("click",()=>{const id=likeId;likeDo(0);setTimeout(()=>openFeedback("visit",pById(id)),200)});
 document.addEventListener("keydown",e=>{
-  const open=["#fbSheet","#shareSheet","#supSheet","#histSheet","#sugSheet","#policySheet","#helpSheet","#dispSheet","#calSheet","#icsSheet","#navSheet","#likeSheet"].find(x=>!$(x).hidden);if(!open)return;
+  const open=["#fbSheet","#shareSheet","#supSheet","#histSheet","#sugSheet","#policySheet","#helpSheet","#dispSheet","#calSheet","#icsSheet","#navSheet","#likeSheet","#surpSheet"].find(x=>!$(x).hidden);if(!open)return;
   if(e.key==="Escape"){closeSheet(open);return}
   if(e.key==="Tab"){const els=[...$(open).querySelectorAll("button,a[href],textarea,input,select")].filter(x=>!x.closest("[hidden]"));if(!els.length)return;const first=els[0],last=els.at(-1);
     if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
@@ -4329,6 +4439,7 @@ const TOUR_APP=[
  {tab:"hist",t:"#exportBtn",h:"גיבוי ומחיקה",b:"שומרים גיבוי של הנתונים, או מוחקים את כל המידע."},
  {tab:"about",t:"#tab-about",h:"מידע",b:"פרטיות, תנאי שימוש, הצעת מקום חדש ושליחת משוב."},
  {tab:"find",t:"#dispOpen",h:"נגישות, שיתוף ועזרה",b:"בסמל הנגישות: גודל טקסט, ניגודיות, מצב כהה, הדגשת קישורים ועוד. לידו כפתור לשיתוף האפליקציה, וכפתור הסיור שמפעיל את ההדרכה שוב בכל זמן. בהצלחה!"}];
+{const keep=["#heroQ","#picks","#surprise2","#fbar","#results article.place"];const short=TOUR_APP.filter(x=>keep.includes(x.t));TOUR_APP.length=0;TOUR_APP.push(...short)}   // v1.61 (F33)
 const TOUR={on:false,list:null,i:0,ret:null};
 function tourStart(which){if(TOUR.on)tourEnd();const form=!$("#famForm").hidden;TOUR.list=which==="form"||(!which&&form)?TOUR_FORM:TOUR_APP;if(TOUR.list===TOUR_APP&&form){toast("קודם ממלאים את פרטי המשפחה. הנה סיור בטופס.");TOUR.list=TOUR_FORM}
   TOUR.on=true;TOUR.i=0;TOUR.ret=document.activeElement;["#helpSheet","#dispSheet"].forEach(x=>{if(!$(x).hidden)closeSheet(x)});
