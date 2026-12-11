@@ -42,6 +42,7 @@ run("surprise_hero", async ({ t, open }) => {
   t("no VR arcade in the first 20 results for a family whose youngest is 2", h.vr.length === 0, h.vr);
   t("the list never shows more than two of one type in a row (first 20)", h.run3 <= 2, h.run3);
   t("when the season points indoors, the hero says why and offers 'דווקא בחוץ'", !!h.wx && /דווקא בחוץ/.test(h.wx), h.wx);
+  t("…and the hero picks are mostly indoor places, as the note says", await pg.evaluate(() => [...document.querySelectorAll("#picks .pick-card")].filter(c => (decorated().find(p => p.id === +c.dataset.pid) || {}).io === "in").length >= 2));
   /* UX-009: the hero card opens a details sheet; share is one tap */
   const card = pg.locator("#picks .pick-card").first(); await card.locator("h3 button").click(); await pg.waitForTimeout(300);
   const ps = await pg.evaluate(() => ({ open: !document.getElementById("placeSheet").hidden, hr: (document.querySelector("#placeSheet .hrline") || {}).textContent, det: !!document.querySelector("#placeSheet .pdet:not([hidden]) .facts"), focusIn: document.getElementById("placeSheet").contains(document.activeElement), ids: [...document.querySelectorAll("[id]")].map(e => e.id).filter((x, i, a) => a.indexOf(x) !== i) }));
