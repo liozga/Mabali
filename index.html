@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Y3zJibJvMoaaDybAMPO+eIf0NjqziJYOGXMMUEfP6TQ=' https://maps.googleapis.com https://*.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://nominatim.openstreetmap.org https://he.wikipedia.org https://commons.wikimedia.org https://overpass-api.de https://*.googleapis.com https://cloudflareinsights.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src https://www.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cjuhei4k08/F1TuYjxquYEw1AI2FQqer2vXk7PqWLcg=' https://maps.googleapis.com https://*.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://nominatim.openstreetmap.org https://he.wikipedia.org https://commons.wikimedia.org https://overpass-api.de https://*.googleapis.com https://cloudflareinsights.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src https://www.google.com">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0A6B73">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -823,6 +823,12 @@ details.near-wrap>summary::after{content:"▾";color:var(--sea)}details.near-wra
 /* UX-005 Moment A: three blaze stripes paint across before the place shows (a plain fade with reduced motion) */
 .surp-card{position:relative}
 .surp-blaze{display:none}
+/* UX-006: the home marker and clusters have colours of their own, never a place type's */
+:root{--origin:#1e2b28;--cluster:#6b6358;--mp-tint:.42}
+:root[data-theme="dark"]{--origin:#f3efe4;--cluster:#b3a896;--mp-tint:.3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--origin:#f3efe4;--cluster:#b3a896;--mp-tint:.3}}
+#count,#greet,#who,.place h3,.pick-card h3,#surpH,.hero-q,#heroQ,.io-hint{overflow-wrap:anywhere}
+.mp-layers summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
 .surp-card.reveal .surp-blaze{display:flex;position:absolute;inset:0;z-index:3;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:var(--surface);border-radius:18px;pointer-events:none;animation:blazeOut .28s .62s ease-in forwards}
 .surp-blaze i{display:block;width:62%;height:16px;border-radius:4px;background:#fff;box-shadow:0 0 0 1.5px var(--line);transform:scaleX(0);transform-origin:right;animation:blazePaint .26s cubic-bezier(.3,.7,.2,1) forwards}
 .surp-blaze i:nth-child(2){background:var(--kc);box-shadow:none;animation-delay:.12s}
@@ -2367,10 +2373,18 @@ const OFFICIAL_FIX={96:{a:35,ch:21,fu:5,cm:18,dog:0,dogN:"לפי אתר קק\"ל
 P.forEach(p=>{const f=OFFICIAL_FIX[p.id];if(f){Object.assign(p,f);p.ok=1}});
 /* v1.52.0: place corrections and hidden places from the admin dashboard */
 const OV_KEYS=["n","c","k","io","a","ch","fu","cm","hr","web","note","dog","dogN","acc","fd"],OV_ORIG={},PMAP0=new Map(P.map(p=>[p.id,p]));
+/* v1.61.1 (QA-018): the same rules as ovClean_ in monitor.gs, applied again here because fo_ov is read from this device */
+function ovCleanLocal(f){const o={},S={n:80,c:60,hr:200,note:500,dogN:120,fd:120},N={a:[0,5000],ch:[0,5000],fu:[0,18],cm:[0,18]},E={k:["play","nature","animals","water","park","culture","market"],io:["in","out"],dog:[0,1,null],acc:[0,1,2,null]};
+  for(const k of Object.keys(f||{})){const v=f[k];
+    if(k in S)o[k]=String(v==null?"":v).replace(/[<>]/g,"").trim().slice(0,S[k]);
+    else if(k in N){if(v===""||v==null||isNaN(+v))continue;o[k]=Math.max(N[k][0],Math.min(N[k][1],Math.round(+v*10)/10))}
+    else if(k==="web"){const u=String(v||"").trim();if(u===""||/^https:\/\/[^\s"'<>]+$/.test(u))o[k]=u.slice(0,300)}
+    else if(k in E){const x=v===""||v==null?null:typeof E[k][0]==="number"?+v:v;if(E[k].includes(x))o[k]=x}}
+  if(o.n==="")delete o.n;return o}
 function ovApply(o){try{
   Object.keys(OV_ORIG).forEach(id=>{const p=PMAP0.get(+id);if(p){Object.assign(p,OV_ORIG[id]);delete p.hid;delete p.edited}delete OV_ORIG[id]});
   if(!o)return;Object.keys(o.ov||{}).forEach(id=>{const p=PMAP0.get(+id),f=o.ov[id];if(!p||!f||typeof f!=="object")return;const keep={};
-    OV_KEYS.forEach(k=>{if(k in f){keep[k]=p[k];p[k]=f[k]}});OV_ORIG[id]=keep;p.edited=1});
+    const g=ovCleanLocal(f);OV_KEYS.forEach(k=>{if(k in g){keep[k]=p[k];p[k]=g[k]}});OV_ORIG[id]=keep;p.edited=1});
   (o.hid||[]).forEach(id=>{const p=PMAP0.get(+id);if(p){p.hid=1;OV_ORIG[id]=OV_ORIG[id]||{}}});
   DEC=null}catch(e){}}
 try{ovApply(JSON.parse(localStorage.getItem("fo_ov")||"null"))}catch(e){}
@@ -2441,7 +2455,7 @@ function dayInfo(p,iso){const wd=new Date(iso+"T12:00").getDay(),I=hrInfo(p.hr);
   return {st:"check",wd}}
 /* hours-engine:end */
 /* closed days from the hours text join the curated ones, so every filter, count and card agrees (QA-006) */
-function deriveAllCl(){P.forEach(p=>{if(p.cl0===undefined)p.cl0=Array.isArray(p.cl)?p.cl.slice():[];const h=hrClean(p.hr);if(h!==p.hr)p.hr=h||"לבדוק לפני היציאה";const dd=hrInfo(p.hr).cl;p.cl=dd.length?[...new Set(p.cl0.concat(dd))].sort((a,b)=>a-b):p.cl0.slice()})}
+function deriveAllCl(){DN_DUP=null;P.forEach(p=>{if(p.cl0===undefined)p.cl0=Array.isArray(p.cl)?p.cl.slice():[];const h=hrClean(p.hr);if(h!==p.hr)p.hr=h||"לבדוק לפני היציאה";const dd=hrInfo(p.hr).cl;p.cl=dd.length?[...new Set(p.cl0.concat(dd))].sort((a,b)=>a-b):p.cl0.slice()})}
 deriveAllCl();
 
 const SVG=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -2587,7 +2601,7 @@ function resMap(){
   box.innerHTML=`<div class="mp-wrap"><canvas class="mp-cv rm-cv" tabindex="0" role="img" aria-label="מפת המקומות המוצעים. גררו להזזה, צבטו או השתמשו בכפתורים להגדלה, והקישו על נקודה כדי לראות את פרטי המקום. במקלדת: חיצים להזזה, פלוס ומינוס להגדלה, אנטר לבחירת הנקודה הקרובה למרכז."></canvas>
   <div class="mp-ctl"><button type="button" data-z="in" aria-label="הגדלה">+</button><button type="button" data-z="out" aria-label="הקטנה">−</button><button type="button" data-z="fit" aria-label="הצגת כל התוצאות הקרובות">⤢</button><button type="button" data-z="me" aria-label="מרכוז על נקודת היציאה">⌂</button><button type="button" data-z="full" aria-label="מסך מלא" aria-pressed="false">⛶</button></div>
   <div class="mp-tip" aria-live="polite"></div><div class="mp-hov" hidden></div></div><div class="rm-leg small" id="rmLeg"></div>
-  <div class="mp-leg small"><span><i style="background:var(--mp-c)"></i>עירייה</span><span><i style="background:var(--mp-l)"></i>מועצה מקומית</span><span><i style="background:var(--mp-r)"></i>מועצה אזורית</span><span><i style="background:var(--mp-sea)"></i>ים</span></div>
+  <details class="mp-layers"><summary>שכבות במפה</summary><div class="mp-leg small"><span><i style="background:color-mix(in srgb,var(--mp-c) calc(var(--mp-tint)*100%),var(--mp-o))"></i>עירייה</span><span><i style="background:color-mix(in srgb,var(--mp-l) calc(var(--mp-tint)*100%),var(--mp-o))"></i>מועצה מקומית</span><span><i style="background:color-mix(in srgb,var(--mp-r) calc(var(--mp-tint)*100%),var(--mp-o))"></i>מועצה אזורית</span><span><i style="background:var(--mp-sea)"></i>ים</span></div></details>
   <p class="small mp-touch">בטלפון: גוללים את הדף למעלה ולמטה גם מעל המפה. להזזה חופשית ולצביטה פותחים מסך מלא ⛶.</p><p class="small">עיגול עם מספר = כמה מקומות יש באזור; הקשה עליו מגדילה את המפה. נקודה גדולה עם מסגרת = מקום מהרשימה הנבחרת (עם מחיר ושעות); נקודה קטנה = מקום מ-OpenStreetMap. הבית מסמן את נקודת היציאה. רקע: גבולות שיפוט, משרד הפנים.</p>`;
   const cv=box.querySelector("canvas"), tip=box.querySelector(".mp-tip"), ctx=cv.getContext("2d");
   const st={cx:35.05,cy:32.0,s:600,W:0,H:0}, K=Math.cos(31.5*Math.PI/180);
@@ -2610,10 +2624,10 @@ function resMap(){
     const bg=css("--surface"),line=css("--line"),ink=css("--ink"),sea=css("--sea"),rust=css("--rust");
     ctx.fillStyle=css("--mp-sea");ctx.fillRect(0,0,st.W,st.H);
     const vx0=fromX(0),vx1=fromX(st.W),vy0=fromY(st.H),vy1=fromY(0);
-    const PF={c:css("--mp-c"),l:css("--mp-l"),r:css("--mp-r"),s:css("--mp-r"),o:css("--mp-o"),x:css("--mp-o")};
+    const PFA=+css("--mp-tint")||.4,PF={c:css("--mp-c"),l:css("--mp-l"),r:css("--mp-r"),s:css("--mp-r"),o:css("--mp-o"),x:css("--mp-o")};
     ctx.lineWidth=st.s>900?1:.6;ctx.strokeStyle=css("--mp-edge");
     for(const p of D.polys){if(p.bb[2]<vx0||p.bb[0]>vx1||p.bb[3]<vy0||p.bb[1]>vy1)continue;ctx.beginPath();for(const r of p.rings){for(let i=0;i<r.length;i+=2){const x=toX(r[i]),y=toY(r[i+1]);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath()}
-      ctx.fillStyle=PF[p.kind]||PF.o;ctx.fill("evenodd");if(st.s>180)ctx.stroke()}
+      ctx.fillStyle=PF.o;ctx.fill("evenodd");ctx.globalAlpha=PFA;ctx.fillStyle=PF[p.kind]||PF.o;ctx.fill("evenodd");ctx.globalAlpha=1;if(st.s>180)ctx.stroke()}
     // place labels for larger localities when zoomed in
     ctx.font="500 11px Rubik, system-ui, sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.direction="rtl";
     const placed=[];const label=(t,x,y,bold)=>{ctx.font=(bold?"700 13px ":"500 11px ")+"Rubik, system-ui, sans-serif";const w=ctx.measureText(t).width+6;const b=[x-w/2,y-8,x+w/2,y+8];if(b[0]<0||b[2]>st.W||b[1]<0||b[3]>st.H)return false;if(placed.some(q=>!(b[2]<q[0]||b[0]>q[2]||b[3]<q[1]||b[1]>q[3])))return false;placed.push(b);
@@ -2628,12 +2642,13 @@ function resMap(){
     marks.sort((a,b)=>(a.n?1:0)-(b.n?1:0)||order(a.p||a.best)-order(b.p||b.best)||(a.p&&a.p.id===rmSel)-(b.p&&b.p.id===rmSel));
     for(const m of marks){
       if(m.n){const r=Math.min(22,9+Math.log2(m.n)*2.6);const cur=m.items.filter(p=>!p.osm).length;
-        ctx.beginPath();ctx.arc(m.x,m.y,r,0,7);ctx.fillStyle=cur?sea:css("--k-park");ctx.globalAlpha=.9;ctx.fill();ctx.globalAlpha=1;ctx.lineWidth=2;ctx.strokeStyle=bg;ctx.stroke();
+        ctx.beginPath();ctx.arc(m.x,m.y,r,0,7);ctx.fillStyle=css("--cluster");ctx.globalAlpha=.92;ctx.fill();ctx.globalAlpha=1;ctx.lineWidth=2;ctx.strokeStyle=bg;ctx.stroke();
         ctx.fillStyle=bg;ctx.font="700 12px Rubik, system-ui, sans-serif";ctx.fillText(m.n>999?Math.round(m.n/1000)+"K":String(m.n),m.x,m.y+.5);m.r=r;continue}
       const p=m.p,sel=p.id===rmSel,r=sel?10:p.nb?4:p.osm?5.5:7.5;m.r=Math.max(r,9);
       ctx.beginPath();ctx.arc(m.x,m.y,r,0,7);ctx.fillStyle=css("--t-"+ptype(p))||sea;ctx.fill();ctx.lineWidth=sel?3.5:p.osm?1.2:2.2;ctx.strokeStyle=sel?ink:bg;ctx.stroke();
     }
-    const o=curOrigin(),ox=toX(o.lo),oy=toY(o.la);if(ox>-20&&oy>-20&&ox<st.W+20&&oy<st.H+20){house(ox,oy,rust,bg);marks.push({x:ox,y:oy,r:12,home:1})}
+    const o=curOrigin(),ox=toX(o.lo),oy=toY(o.la);if(ox>-20&&oy>-20&&ox<st.W+20&&oy<st.H+20){house(ox,oy,css("--origin"),bg);marks.push({x:ox,y:oy,r:12,home:1})}
+    for(const m of marks)if(m.n||m.home)placed.push([m.x-(m.r||12),m.y-(m.r||12),m.x+(m.r||12),m.y+(m.r||12)]);
     const s=rmSel&&rmList.find(p=>p.id===rmSel);if(s)label(s.n,toX(s.lo),toY(s.la)-20,true);
     if(st.s>9000)for(const m of marks){if(m.p&&!m.p.anon&&m.p.id!==rmSel)label(m.p.n,m.x,m.y-14)}
     else if(st.s>1500){const cand=D.polys.filter(p=>p.kind!=="o"&&p.kind!=="x"&&p.loc&&(p.bb[2]-p.bb[0])*st.s>60).sort((a,b)=>(b.loc.pop||0)-(a.loc.pop||0));for(const p of cand)label(p.name,toX(p.loc.lo),toY(p.loc.la))}
@@ -2671,7 +2686,7 @@ function resMap(){
     if(z==="in")st.s=clampS(st.s*1.6);if(z==="out")st.s=clampS(st.s/1.6);if(z==="fit")fit();if(z==="me"){const o=curOrigin();center(o.la,o.lo,1500)}draw()});
   window.addEventListener("resize",()=>{if(!box.hidden&&box.isConnected){size();draw()}});
   function legend(){const c={};rmList.forEach(p=>{const t=ptype(p);c[t]=(c[t]||0)+1});   // v1.61 (F12): the map uses the same place types and colours as the list
-    $("#rmLeg").innerHTML=`<span class="small" style="width:100%">הקישו על סוג כדי להסתיר או להציג אותו במפה:</span>`+PTYPES.filter(([k])=>c[k]).map(([k,l])=>`<button type="button" class="rm-k" data-rk="${k}" aria-pressed="${!rmHide.has(k)}"><i style="background:var(--t-${k})"></i>${esc(l)} (${c[k].toLocaleString("he-IL")})</button>`).join("")+`<span><i style="background:var(--rust)"></i>נקודת היציאה</span>`}
+    $("#rmLeg").innerHTML=`<span class="small" style="width:100%">הקישו על סוג כדי להסתיר או להציג אותו במפה:</span>`+PTYPES.filter(([k])=>c[k]).map(([k,l])=>`<button type="button" class="rm-k" data-rk="${k}" aria-pressed="${!rmHide.has(k)}"><i style="background:var(--t-${k})"></i>${esc(l)} (${c[k].toLocaleString("he-IL")})</button>`).join("")+`<span><i style="background:var(--origin)"></i>הבית / נקודת היציאה</span><span><i style="background:var(--cluster)"></i>כמה מקומות קרובים (הקשה מקרבת)</span>`}
   $("#rmLeg").addEventListener("click",e=>{const b=e.target.closest("[data-rk]");if(!b)return;const k=b.dataset.rk;rmHide.has(k)?rmHide.delete(k):rmHide.add(k);b.setAttribute("aria-pressed",String(!rmHide.has(k)));if(rmSel){const s=rmList.find(p=>p.id===rmSel);if(s&&rmHide.has(ptype(s))){rmSel=null;showSel(false)}}draw()});
   return RM={update(){size();if(rmFit){fit();rmFit=false}const s=rmSel&&rmList.find(p=>p.id===rmSel);if(s&&(s.lo<fromX(0)||s.lo>fromX(st.W)||s.la<fromY(st.H)||s.la>fromY(0)))center(s.la,s.lo);legend();draw()},
     focusOn(p){center(p.la,p.lo,3000);draw()}};
@@ -2706,7 +2721,12 @@ const CLIM_MAX=[18,19,21,24,27,29,31,32,31,28,24,20], CLIM_RAIN=[13,11,8,3,1,0,0
 const DAYN=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
 
 const $=s=>document.querySelector(s);
-const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* v1.61.1 (QA-019): until the user agrees, settings live in memory only; they are written to the device once consent is given */
+const LS={mem:{},okd:false,
+  ok(){if(LS.okd)return true;try{const c=JSON.parse(localStorage.getItem("fo_consent")||"null");LS.okd=!!(c&&c.terms===true)}catch(e){}return LS.okd},
+  get(k,d){try{if(Object.hasOwn(LS.mem,k))return JSON.parse(LS.mem[k]);const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{const s=JSON.stringify(v);if(k==="fo_consent"){localStorage.setItem(k,s);LS.okd=false;if(LS.ok())LS.flush();return}if(LS.ok())localStorage.setItem(k,s);else LS.mem[k]=s}catch(e){}},
+  flush(){try{for(const k of Object.keys(LS.mem))localStorage.setItem(k,LS.mem[k]);LS.mem={}}catch(e){}}};
 function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2600)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 /* v1.33 security: everything that arrives from outside the device (group links, the shared database, APIs) is typed here */
@@ -3386,8 +3406,13 @@ function showRating(pid,el){
 function money(n){return "₪"+Math.round(n).toLocaleString("he-IL")}
 function durTxt(h){return h<=1?"כשעה":h<=1.5?"כשעה וחצי":h<=2?"כשעתיים":h<=2.5?"כשעתיים וחצי":`כ־${Math.round(h)} שעות`}
 /* v1.61 (F24): a clean display name: no Latin duplicate after a Hebrew name, no city suffix that the subtitle repeats */
-function dn(p){let n=String(p.n||"");if(/[\u0590-\u05FF]/.test(n))n=n.replace(/[-–]\s*[A-Za-z][A-Za-z0-9 .'&]*(?=\s*(?:[-–]|$))/,"").trim();
-  if(p.c){const esc_=p.c.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");n=n.replace(new RegExp("\\s*[-–,]\\s*"+esc_+"\\s*$"),"").trim()}return n||p.n}
+/* v1.61.1 (QA-023): a separator counts only with spaces around it ("גני-עומר" is one name), nothing is cut to a fragment,
+   and when two places in one city would end up with the same short name both keep their full names */
+function dn0(p){const full=String(p.n||"");let n=full;if(/[\u0590-\u05FF]/.test(n))n=n.replace(/\s+[-–]\s*[A-Za-z][A-Za-z0-9 .'&]*(?=\s*(?:[-–]|$))/,"").trim();
+  if(p.c&&n.includes(p.c)){const esc_=p.c.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");const m=n.replace(new RegExp("(?:\\s+[-–]\\s+|\\s*,\\s*)"+esc_+"\\s*$"),"").trim();if(m.length>3)n=m}
+  return n.length>3?n:full}
+var DN_DUP=null;
+function dn(p){if(!DN_DUP){DN_DUP=new Map();for(const x of P){if(x.dup||x.hid)continue;const k=dn0(x)+"|"+(x.c||"");DN_DUP.set(k,(DN_DUP.get(k)||0)+1)}}const s=dn0(p);return s!==p.n&&DN_DUP.get(s+"|"+(p.c||""))>1?String(p.n):s}
 function card(p,pick){   // v1.34 (UX-02): name, three chips, warnings in one line, three actions; everything else under "פרטים"
   const f=prof(), vis=f.visits.filter(v=>v.id===p.id), fav=f.favs.includes(p.id);
   const full=p.n+(p.c?" "+p.c:""), wd=new Date(F.date+"T12:00").getDay();
@@ -3412,10 +3437,10 @@ function card(p,pick){   // v1.34 (UX-02): name, three chips, warnings in one li
   else priceTxt=`<span class="price">${money(p.price)}</span> <span class="small">כניסה למשפחה</span>`;
   const priceRule=p.price>0?` · מבוגר ${money(p.a)}, ילד/ה ${money(p.ch)}${p.fu?` (מתחת לגיל ${p.fu} חינם)`:""}`:"";
   const accTxt={2:"נגיש לכיסא גלגלים ולעגלה",1:"מתאים לעגלה, נגישות חלקית",0:"שבילים או שטח לא נגיש"}[p.acc]||"לא ידוע";
-  const dogTxt=(p.dog===1?"מותר (ברצועה)":p.dog===0?"אסור":"לא ידוע")+(p.dogN?` – ${p.dogN}`:"");
-  const ver=p.op&&p.cd?`<a href="${p.src}" target="_blank" rel="noopener">מחיר ושעות נבדקו מול ${p.op==="רשות הטבע והגנים"?"אתר רשות הטבע והגנים":"האתר הרשמי של "+esc(p.op)}, ${p.cd}</a>${p.osrc?` · מיקום: <a href="${p.osrc}" target="_blank" rel="noopener">OpenStreetMap</a>`:""}`:p.osm?`מקור: OpenStreetMap (© תורמי OpenStreetMap). מחיר ושעות לא ידועים, כדאי לבדוק. <a href="${p.src}" target="_blank" rel="noopener">המקום במפה הפתוחה</a>`:p.ok?`<a href="${p.src}" target="_blank" rel="noopener">נבדק 27.10.2026</a>`:p.src?`הערכה, כדאי לבדוק. <a href="${p.src}" target="_blank" rel="noopener">מקור המידע</a>`:"הערכה, כדאי לבדוק";
-  return `<article class="place${vis.length?" visited":""}${pick?" pick":""}${p.id===rmSel&&resView==="map"?" sel":""}" data-pid="${p.id}" aria-label="${esc(p.n)}" style="--kc:var(--k-${p.k})">
-   <div class="place-head"><div class="ttl"><span class="kicon" aria-hidden="true">${KICON[p.k]}</span><div class="tt"><h3>${esc(dn(p))}</h3><span class="sub">${esc(p.sub||KIND[p.k])}${p.c?" · "+esc(p.c):""}</span></div></div><span class="mins">${MODE_ICON[p.drive.walk?"walk":curMode()]}${p.drive.est?"~":""}${p.drive.m} דק׳<span class="sr"> ${p.drive.walk?"הליכה":modeWord()}</span></span></div>
+  const dogTxt=(p.dog===1?"מותר (ברצועה)":p.dog===0?"אסור":"לא ידוע")+(p.dogN?` – ${esc(p.dogN)}`:"");
+  const ver=p.op&&p.cd?`<a href="${esc(safeUrl(p.src))}" target="_blank" rel="noopener">מחיר ושעות נבדקו מול ${p.op==="רשות הטבע והגנים"?"אתר רשות הטבע והגנים":"האתר הרשמי של "+esc(p.op)}, ${esc(p.cd)}</a>${p.osrc?` · מיקום: <a href="${esc(safeUrl(p.osrc))}" target="_blank" rel="noopener">OpenStreetMap</a>`:""}`:p.osm?`מקור: OpenStreetMap (© תורמי OpenStreetMap). מחיר ושעות לא ידועים, כדאי לבדוק. <a href="${esc(safeUrl(p.src))}" target="_blank" rel="noopener">המקום במפה הפתוחה</a>`:p.ok?`<a href="${esc(safeUrl(p.src))}" target="_blank" rel="noopener">נבדק 27.10.2026</a>`:p.src?`הערכה, כדאי לבדוק. <a href="${esc(safeUrl(p.src))}" target="_blank" rel="noopener">מקור המידע</a>`:"הערכה, כדאי לבדוק";
+  return `<article class="place${vis.length?" visited":""}${pick?" pick":""}${p.id===rmSel&&resView==="map"?" sel":""}" data-pid="${p.id}" aria-label="${esc(p.n)}" style="--kc:var(--t-${ptype(p)})">
+   <div class="place-head"><div class="ttl"><span class="kicon" aria-hidden="true">${(KICON[p.k]||KICON.play)}</span><div class="tt"><h3>${esc(dn(p))}</h3><span class="sub">${esc(p.sub||KIND[p.k])}${p.c?" · "+esc(p.c):""}</span></div></div><span class="mins">${MODE_ICON[p.drive.walk?"walk":curMode()]}${p.drive.est?"~":""}${p.drive.m} דק׳<span class="sr"> ${p.drive.walk?"הליכה":modeWord()}</span></span></div>
    <div class="meta">${chips.filter(Boolean).join("")}</div>
    <p class="hrline ${hrCls(p)}">${hoursLine(p)}</p>
    ${warns.length?`<p class="warnline"><span aria-hidden="true">⚠ </span>${warns.map(esc).join(" · ")}</p>`:""}
@@ -3438,7 +3463,8 @@ document.addEventListener("click",e=>{if(e.target.closest("#closedShow")){F.clos
 document.addEventListener("click",e=>{if(e.target.closest("#ioShowAll")){F.io="any";surprisePick=null;render();toast("מוצגים מקומות בפנים ובחוץ")}});
 /* ---------- place-type filter (chips above the results) ---------- */
 const PTYPES=[["dogpark","גינות כלבים","park"],["playground","גני משחקים","park"],["park","פארקים וגינות","park"],["water","מים ובריכות","water"],["nature","טבע ומסלולים","nature"],["animals","חיות","animals"],["pick","קטיף","nature"],["play","משחקיות ואטרקציות","play"],["museum","מוזיאונים","culture"],["culture","תרבות ומורשת","culture"],["market","שווקים","market"]];
-function ptype(p){if(p.dogp)return "dogpark";if(p.sub==="גן משחקים")return "playground";if(p.sub==="מוזיאון")return "museum";if(p.sub==="קטיף")return "pick";return p.k}
+const PT_IDS=new Set(["dogpark","playground","park","water","nature","animals","pick","play","museum","culture","market"]);
+function ptype(p){if(p.dogp)return "dogpark";if(p.sub==="גן משחקים")return "playground";if(p.sub==="מוזיאון")return "museum";if(p.sub==="קטיף")return "pick";return PT_IDS.has(p.k)?p.k:"play"}
 function renderTypeChips(all){
   const c={};all.forEach(p=>{const t=ptype(p);c[t]=(c[t]||0)+1});const sel=F.types||[];
   $("#typeChips").innerHTML=`<button type="button" data-t="all" aria-pressed="${!sel.length}">הכול <small>${all.length.toLocaleString("he-IL")}</small></button>`+
@@ -3609,8 +3635,8 @@ function renderPicks(list){
   for(const p of pool){if(picks.length>=3)break;if(kinds.has(ptype(p))&&pool.length>6)continue;picks.push(p);kinds.add(ptype(p))}
   const minM=Math.min(...picks.map(x=>x.drive.m));
   const why=p=>f.favs.includes(p.id)?"ברשימת \"רוצים לבקר\" שלכם":!vis.has(p.id)&&p.drive.m===minM&&picks.find(x=>x.drive.m===minM&&!vis.has(x.id))===p?"הכי קרוב שעוד לא ביקרתם":fitRank(p)===0&&p.ag&&youngest()!=null?`מתאים גם לבן/בת ${youngest()}`:prefScore(p)>=2?"מתאים למה שאהבתם":p.io==="in"?"מתאים גם אם יירד גשם":"עוד לא ביקרתם כאן";
-  $("#picks").innerHTML=picks.length?picks.map(p=>`<article class="pick-card" role="listitem" style="--kc:var(--k-${p.k})" aria-label="${esc(p.n)}" data-pid="${p.id}">${phHTML(p)}
-    <div class="ttl"><span class="kicon" aria-hidden="true">${KICON[p.k]}</span><div><h3><button type="button" class="pick-open" data-open="${p.id}" aria-haspopup="dialog">${esc(dn(p))}<span class="sr"> – פרטים, שעות ומחיר</span></button></h3><span class="small">${esc(p.c||KIND[p.k])}</span></div></div>
+  $("#picks").innerHTML=picks.length?picks.map(p=>`<article class="pick-card" role="listitem" style="--kc:var(--t-${ptype(p)})" aria-label="${esc(p.n)}" data-pid="${p.id}">${phHTML(p)}
+    <div class="ttl"><span class="kicon" aria-hidden="true">${(KICON[p.k]||KICON.play)}</span><div><h3><button type="button" class="pick-open" data-open="${p.id}" aria-haspopup="dialog">${esc(dn(p))}<span class="sr"> – פרטים, שעות ומחיר</span></button></h3><span class="small">${esc(p.c||KIND[p.k])}</span></div></div>
     <span class="pick-why">${why(p)}</span>
     <span class="pick-hr ${hrCls(p)}">${hoursLine(p)}</span>
     <div class="primary-row"><span class="mins">${MODE_ICON[p.drive.walk?"walk":curMode()]}${p.drive.est?"~":""}${p.drive.m} דק׳<span class="sr"> ${p.drive.walk?"הליכה":modeWord()}</span></span>${p.price==null?"":p.price===0||isFree(p)?'<span class="price free">חינם</span>':`<span class="price">${money(p.price)}</span>`}</div>
@@ -3777,8 +3803,8 @@ $("#surprise").addEventListener("click",doSurprise);
 /* v1.61 (F18): the surprise opens as its own moment, with a reason, the hours and one big "go" */
 function surpShow(p){if(!p)return;const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches||A11Y.still;if(!reduce)try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}
   const why=p.io==="in"?"בילוי בפנים, טוב לכל מזג אוויר":isFree(p)?"כניסה חינם":p.drive.m<=20?"קרוב, בלי נסיעה ארוכה":"משהו שעוד לא ניסיתם";
-  $("#surpCard").style.setProperty("--kc",`var(--k-${p.k})`);$("#surpCard").classList.remove("reveal");void $("#surpCard").offsetWidth;$("#surpCard").classList.toggle("reveal",!reduce);
-  $("#surpCard").innerHTML=`<div class="surp-blaze" aria-hidden="true"><i></i><i></i><i></i><span>מסמנים לכם שביל…</span></div><span class="kicon big" aria-hidden="true">${KICON[p.k]}</span><h2 id="surpH">${esc(dn(p))}</h2><p class="surp-sub">${esc(p.sub||KIND[p.k])}${p.c?" · "+esc(p.c):""}</p>
+  $("#surpCard").style.setProperty("--kc",`var(--t-${ptype(p)})`);$("#surpCard").classList.remove("reveal");void $("#surpCard").offsetWidth;$("#surpCard").classList.toggle("reveal",!reduce);
+  $("#surpCard").innerHTML=`<div class="surp-blaze" aria-hidden="true"><i></i><i></i><i></i><span>מסמנים לכם שביל…</span></div><span class="kicon big" aria-hidden="true">${(KICON[p.k]||KICON.play)}</span><h2 id="surpH">${esc(dn(p))}</h2><p class="surp-sub">${esc(p.sub||KIND[p.k])}${p.c?" · "+esc(p.c):""}</p>
    <p class="surp-why">${esc(why)}</p><p class="surp-facts"><span class="mins">${MODE_ICON[p.drive.walk?"walk":curMode()]}${p.drive.m} דק׳</span>${p.price==null?"":p.price===0||isFree(p)?'<span class="price free">חינם</span>':`<span class="price">${money(p.price)} למשפחה</span>`}</p><p class="small hrline ${hrCls(p)}">${hoursLine(p)}</p>
    <div class="actions"><a class="btn navbtn" target="_blank" rel="noopener" href="${navUrl(p)}"${navAttrs(p.n,p.la,p.lo,p.drive&&p.drive.walk?"walk":curMode(),navUrl(p))}>יוצאים לשם!</a><button type="button" class="btn ghost" id="surpAgain">עוד הפתעה</button><button type="button" class="btn ghost" id="surpList">לפרטים</button></div>`;
   openSheet("#surpSheet");const g=$("#surpCard .navbtn");if(g)g.focus()}
@@ -3789,6 +3815,8 @@ document.addEventListener("click",e=>{if(e.target.closest("#surpAgain")){doSurpr
   if(e.target.closest("#surpClose")){closeSheet("#surpSheet")}});
 $("#typeChips").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;const t=b.dataset.t;let s=[...(F.types||[])];if(t==="all")s=[];else s=s.includes(t)?s.filter(x=>x!==t):[...s,t];F.types=s;surprisePick=null;rmFit=true;LS.set("fo_filters",F);renderResults()});
 $("#resView").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;resView=b.dataset.v;LS.set("fo_res_view",resView);rmFit=true;renderResults();if(!wideScr()){const t=resView==="map"?$("#resMap"):$("#results");if(t&&!t.hidden)requestAnimationFrame(()=>t.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}))}});
+/* v1.61.1 (QA-020): "ביקרנו" never records a day that has not happened yet */
+function visitDay(){const t=todayISO();return F.date<=t?F.date:t}
 function cardClick(e){
   const b=e.target.closest("button");if(!b)return;const p=prof();
   if(b.dataset.onmap){showOnMap(+b.dataset.onmap);return}
@@ -3799,9 +3827,9 @@ function cardClick(e){
   if(b.dataset.gadd){const ids=Object.keys(groups);pendingSuggest=+b.dataset.gadd;if(!ids.length){toast("עוד אין קבוצות. צרו קבוצה כדי להציע מקומות");pendingSuggest=null;openGid=null;showTab("groups");return}openGid=null;showTab("groups");return}
   if(b.dataset.opid){const id=+b.dataset.opid,v=+b.dataset.op;if(v===-1)hideToggle(id);else{opSet(id,opGet(id)===1?0:1);render();toast(opGet(id)===1?"נציע לכם שוב את המקום":"הסימון הוסר")}return}
   if(b.dataset.hide){hideToggle(+b.dataset.hide);return}
-  if(b.dataset.unvisit){const id=+b.dataset.unvisit;let k=-1;p.visits.forEach((v,i)=>{if(v.id===id&&v.date===F.date)k=i});if(k>=0){p.visits.splice(k,1);touch();toast("הביקור הוסר מההיסטוריה");render();const a=document.querySelector(`#results [data-visit="${id}"]`);if(a)a.focus()}return}
-  if(b.dataset.visit&&p.visits.some(v=>v.id===+b.dataset.visit&&v.date===F.date)){toast("הביקור כבר נשמר");return}
-  if(b.dataset.visit){const id=+b.dataset.visit,pl=P.find(x=>x.id===id);p.visits.push(pl?{id,date:F.date,n:String(pl.n).slice(0,80)}:{id,date:F.date});touch();toast("נשמר בהיסטוריה. המקום מסומן עכשיו כ\"ביקרתם כאן\"");render();{const ar=[...document.querySelectorAll(`#results [data-unvisit="${id}"]`)];const u=ar[0];if(u){const d=u.closest(".pdet");if(d&&d.hidden){const mb=u.closest("article").querySelector(".morebtn");if(mb)mb.click()}u.focus()}}
+  if(b.dataset.unvisit){const id=+b.dataset.unvisit;let k=-1;p.visits.forEach((v,i)=>{if(v.id===id&&v.date===visitDay())k=i});if(k>=0){p.visits.splice(k,1);touch();toast("הביקור הוסר מההיסטוריה");render();const a=document.querySelector(`#results [data-visit="${id}"]`);if(a)a.focus()}return}
+  if(b.dataset.visit&&p.visits.some(v=>v.id===+b.dataset.visit&&v.date===visitDay())){toast("הביקור כבר נשמר");return}
+  if(b.dataset.visit){const id=+b.dataset.visit,pl=P.find(x=>x.id===id);p.visits.push(pl?{id,date:visitDay(),n:String(pl.n).slice(0,80)}:{id,date:visitDay()});touch();toast("נשמר בהיסטוריה. המקום מסומן עכשיו כ\"ביקרתם כאן\"");render();{const ar=[...document.querySelectorAll(`#results [data-unvisit="${id}"]`)];const u=ar[0];if(u){const d=u.closest(".pdet");if(d&&d.hidden){const mb=u.closest("article").querySelector(".morebtn");if(mb)mb.click()}u.focus()}}
     if(opGet(id)!==1)setTimeout(()=>likeOpen(id),500)}
   if(b.dataset.fav){const id=+b.dataset.fav,had=p.favs.includes(id);p.favs=had?p.favs.filter(x=>x!==id):[...p.favs,id];touch();if(!had)try{mon("want",(pById(id)||{}).n||"",id)}catch(e){}render();toast(had?"הוסר מרשימת \"רוצים לבקר\"":"נוסף לרשימת \"רוצים לבקר\". הרשימה בלשונית \"המשפחה\"");const a=document.querySelector(`#results [data-fav="${id}"]`);if(a)a.focus()}
   if(e.currentTarget&&e.currentTarget.id==="placeBody")fillPlace(b);
@@ -3841,7 +3869,7 @@ $("#eraseYes").addEventListener("click",async()=>{
   setTimeout(()=>location.reload(),errs?4000:1200);
 });
 async function eraseAll(){
-  let errs=0;const del=async ref=>{try{await ref.delete()}catch(e){errs++}};
+  LS.mem={};LS.okd=false;let errs=0;const del=async ref=>{try{await ref.delete()}catch(e){errs++}};
   try{(mx.unsub||[]).forEach(u=>{try{u()}catch(e){}});mx.unsub=[]}catch(e){}
   if(db){
     let uid=null;try{uid=await mxUid()}catch(e){}
@@ -3964,8 +3992,15 @@ let sheetReturn=null;
 let lastTrigger=null,lastTriggerAt=0;document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("button,a,[tabindex]");if(t){lastTrigger=t;lastTriggerAt=Date.now()}},true);
 const visEl=e=>!!(e&&e.isConnected&&e.getClientRects().length);   /* v1.61.1 (QA-007): a hidden button can never take the focus back */
 const opener=()=>visEl(lastTrigger)&&Date.now()-lastTriggerAt<1500?lastTrigger:(document.activeElement&&document.activeElement!==document.body&&visEl(document.activeElement)?document.activeElement:null);
-function openSheet(id){["#instSheet","#fbSheet","#shareSheet","#supSheet","#histSheet","#sugSheet","#policySheet","#helpSheet","#dispSheet","#calSheet","#icsSheet","#navSheet","#likeSheet","#surpSheet","#placeSheet"].forEach(x=>{if(x!==id)$(x).hidden=true});if(!sheetReturn)sheetReturn=opener();$(id).hidden=false}
-function closeSheet(id){$(id).hidden=true;if(sheetReturn&&sheetReturn.isConnected)sheetReturn.focus();sheetReturn=null}
+/* v1.61.1 (QA-013): while any dialog is open the page behind it is inert, whichever code opened or hid it */
+function sheetInert(){const any=!!document.querySelector(".sheet:not([hidden])");["#main","#tabs","#foot"].forEach(s=>{const e=$(s);if(e)e.inert=any})}
+new MutationObserver(sheetInert).observe(document.body,{subtree:true,attributes:true,attributeFilter:["hidden"]});
+/* v1.61.1 (QA-008): only controls that can really take the focus count for the Tab loop */
+function focusables(root){return [...root.querySelectorAll('button,a[href],textarea,input,select,summary,[tabindex]')].filter(x=>!x.disabled&&x.getAttribute("tabindex")!=="-1"&&!x.closest("[hidden]")&&x.getClientRects().length)}
+function openSheet(id){["#instSheet","#fbSheet","#shareSheet","#supSheet","#histSheet","#sugSheet","#policySheet","#helpSheet","#dispSheet","#calSheet","#icsSheet","#navSheet","#likeSheet","#surpSheet","#placeSheet"].forEach(x=>{if(x!==id)$(x).hidden=true});if(!sheetReturn)sheetReturn=opener();$(id).hidden=false;sheetInert();
+  /* v1.61.1 (QA-009): every dialog takes the focus; its own code may already have chosen a control */
+  setTimeout(()=>{const s=$(id);if(s.hidden||s.contains(document.activeElement))return;const h=s.querySelector("h2");if(h){if(!h.hasAttribute("tabindex"))h.setAttribute("tabindex","-1");h.focus()}else{const f=focusables(s)[0];if(f)f.focus()}},0)}
+function closeSheet(id){$(id).hidden=true;sheetInert();if(sheetReturn&&sheetReturn.isConnected)sheetReturn.focus();sheetReturn=null}
 function openFeedback(type,place){FB.type=type||"general";FB.place=place||null;FB.found="";$("#fbText").value="";openSheet("#fbSheet");fbUpdate();$("#fbText").focus()}
 $("#fbType").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;FB.type=b.dataset.v;if(FB.type==="general")FB.place=null;fbUpdate()});
 $("#fbFound").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;FB.found=b.dataset.v;fbUpdate()});
@@ -3991,8 +4026,8 @@ $("#likeFb").addEventListener("click",()=>{const id=likeId;likeDo(0);setTimeout(
 document.addEventListener("keydown",e=>{
   const open=["#fbSheet","#shareSheet","#supSheet","#histSheet","#sugSheet","#policySheet","#helpSheet","#dispSheet","#calSheet","#icsSheet","#navSheet","#likeSheet","#surpSheet","#placeSheet"].find(x=>!$(x).hidden);if(!open)return;
   if(e.key==="Escape"){closeSheet(open);return}
-  if(e.key==="Tab"){const els=[...$(open).querySelectorAll("button,a[href],textarea,input,select")].filter(x=>!x.closest("[hidden]"));if(!els.length)return;const first=els[0],last=els.at(-1);
-    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+  if(e.key==="Tab"){const S=$(open),els=focusables(S);if(!els.length)return;const first=els[0],last=els.at(-1),a=document.activeElement,inS=S.contains(a)&&els.includes(a);
+    if(e.shiftKey&&(a===first||!inS)){e.preventDefault();last.focus()}else if(!e.shiftKey&&(a===last||!inS)){e.preventDefault();first.focus()}}
 });
 $("#consentAnalytics2").checked=!!(consent&&consent.analytics);$("#consentSeg2").checked=!!(consent&&consent.analytics&&consent.seg);$("#consentSeg2").disabled=!(consent&&consent.analytics);
 loadAnalytics();
@@ -4249,7 +4284,7 @@ function openSupport(){openSheet("#supSheet");supUpdate();$("#supText").focus()}
 $("#supLink").addEventListener("click",e=>{e.preventDefault();openSupport()});
 /* ---------- fetch dashboard corrections (v1.52.0) ---------- */
 let OVT=0;
-async function ovFetch(force){if(!monOn())return;const now=Date.now();if(!force&&now-OVT<10*60000)return;OVT=now;
+async function ovFetch(force){if(!monOn()||!consent||!consent.terms)return;const now=Date.now();if(!force&&now-OVT<10*60000)return;OVT=now;
   try{const r=await fetch(CONFIG.monitorEndpoint+"?op=ov&t="+now,{cache:"no-store"});if(!r.ok)return;const j=await r.json();if(!j||!j.ok||typeof j.ov!=="object")return;
     const old=LS.get("fo_ov");if(old&&JSON.stringify(old)===JSON.stringify(j))return;LS.set("fo_ov",j);ovApply(j);deriveAllCl();render()}catch(e){}}
 /* v1.61.1 (QA-011): an app left open overnight moves the outing off a past date */
@@ -4625,7 +4660,7 @@ function icsBuild(){const t=$("#icsTime").value||slotStart();let ev;
   ICS.ev=ev;if(!ev){$("#icsSum").textContent="אין עדיין מה להוסיף ליומן.";return}
   $("#icsSum").innerHTML=`<b>${esc(ev.title)}</b><br><span class="small">${esc(heDate(ev.date))} · ${hm(ev.start)}–${hm(ev.end)}${ev.subs?` · ${ev.subs.length} עצירות`:""}</span>`;
   $("#icsGoogle").href=gcalUrl(ev);$("#icsOutlook").href=outlookUrl(ev)}
-function openIcs(kind,id){ICS.kind=kind;ICS.id=id;$("#icsTime").value=kind==="day"?dayStart():slotStart();$("#icsTitle").textContent=kind==="day"?"הוספת יום הכיף ליומן":"הוספה ליומן";openSheet("#icsSheet");icsBuild()}
+function openIcs(kind,id){ICS.kind=kind;ICS.id=id;$("#icsTime").value=kind==="day"?dayStart():slotStart();$("#icsTitle").textContent=kind==="day"?"הוספת יום הכיף ליומן":"הוספה ליומן";openSheet("#icsSheet");icsBuild();$("#icsTitle").focus()}
 $("#icsTime").addEventListener("change",icsBuild);
 $("#icsClose").addEventListener("click",()=>closeSheet("#icsSheet"));
 $("#icsFile").addEventListener("click",async()=>{if(!ICS.ev)return;const data=icsText(ICS.ev,$("#icsRem").value),fn=`mabali-${ICS.ev.date}.ics`;
@@ -4871,7 +4906,7 @@ function renderDay(){const box=$("#dayBody");if(!box||!prof())return;const d=day
     let h=row(hm(pl.start),"יציאה",`<div class="stop home"><h3>${esc(originName(o))}</h3><p class="small">יום ${wdName}, ${esc(heDate(pl.date))}</p></div>`);
     pl.rows.forEach((r,i)=>{const p=r.p;
       h+=legRow(r.leg,r.from,p,p.n);
-      h+=row(hm(r.arr),"עד "+hm(r.dep),`<div class="stop" data-dstop="${p.id}"><h3><span class="kicon" aria-hidden="true">${KICON[p.k]}</span>${esc(p.n)}</h3>
+      h+=row(hm(r.arr),"עד "+hm(r.dep),`<div class="stop" data-dstop="${p.id}"><h3><span class="kicon" aria-hidden="true">${(KICON[p.k]||KICON.play)}</span>${esc(p.n)}</h3>
         <p class="small">${esc(p.sub||KIND[p.k])}${p.c?" · "+esc(p.c):""} · ${p.price==null?"מחיר לא ידוע":p.price===0?"כניסה חינם":money(p.price)+" למשפחה"}</p>
         ${p.hr?`<p class="small">שעות: ${esc(p.hr)}</p>`:""}
         ${mode==="car"?(()=>{const k=parkOf(p);return k&&k.near?`<p class="small">חניה: ${k.near.name?esc(k.near.name)+", ":""}${mFmt(k.near.m)} · ${k.near.fee===0?"חינם":k.near.fee===1?"בתשלום":"תשלום לא ידוע"}</p>`:""})():""}
