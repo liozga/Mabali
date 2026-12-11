@@ -1,0 +1,54 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "http://127.0.0.1:8765",
+      "localStorage": [
+        {
+          "name": "fo_filters",
+          "value": "{\"io\":\"auto\",\"cost\":\"any\",\"budget\":600,\"drive\":45,\"dur\":\"any\",\"visited\":\"hide\",\"nb\":\"near\",\"nostop\":\"hide\",\"types\":[],\"date\":\"2026-12-10\",\"slot\":\"morning\",\"wxOverride\":null,\"food\":\"none\",\"dogJoin\":\"1\",\"origin\":\"home\",\"region\":\"any\",\"shelter\":\"any\",\"alert\":\"any\",\"where\":\"drive\",\"mode\":null}"
+        },
+        {
+          "name": "fo_near_cats",
+          "value": "[\"playground\",\"park\",\"museum\",\"zoo\",\"aquarium\",\"indoor\",\"pick\",\"pool\",\"theme\",\"fun\",\"dogpark\"]"
+        },
+        {
+          "name": "fo_near_v3",
+          "value": "true"
+        },
+        {
+          "name": "fo_usage",
+          "value": "{\"first\":\"2026-12-10\",\"days\":[\"2026-12-10\"]}"
+        },
+        {
+          "name": "fo_consent",
+          "value": "{\"v\":3,\"terms\":true,\"analytics\":false,\"seg\":false,\"at\":\"2026-12-10T13:42:37.420Z\"}"
+        },
+        {
+          "name": "fo_dev",
+          "value": "\"2di5h9q8pj\""
+        },
+        {
+          "name": "fo_near_v2",
+          "value": "true"
+        },
+        {
+          "name": "fo_a11y",
+          "value": "{\"fs\":0,\"hc\":false,\"theme\":\"auto\"}"
+        },
+        {
+          "name": "fo_onb_hint",
+          "value": "1"
+        },
+        {
+          "name": "fo_profiles",
+          "value": "{\"משפחת גאון\":{\"name\":\"משפחת גאון\",\"created\":\"2026-12-10T13:43:17.981Z\",\"visits\":[],\"favs\":[],\"adults\":2,\"kids\":[2,5],\"adultAges\":[],\"dog\":true,\"access\":\"none\",\"mode\":\"car\",\"homeLoc\":{\"label\":\"קריית ים\",\"la\":32.849,\"lo\":35.068,\"grp\":\"חיפה והקריות\"},\"updated\":\"2026-12-10T13:43:17.982Z\"}}"
+        },
+        {
+          "name": "fo_active",
+          "value": "\"משפחת גאון\""
+        }
+      ]
+    }
+  ]
+}
