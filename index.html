@@ -2,12 +2,21 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-eqYlHnEI8fcqvc00E7EToUutpMcnoFsxFkLgUaJI/TU=' https://maps.googleapis.com https://*.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://nominatim.openstreetmap.org https://he.wikipedia.org https://commons.wikimedia.org https://overpass-api.de https://*.googleapis.com https://cloudflareinsights.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src https://www.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-urXxncC9TmkoN0WGVfLerrW0cQm6gwksTuuhHx+vA9w=' https://maps.googleapis.com https://*.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://nominatim.openstreetmap.org https://he.wikipedia.org https://commons.wikimedia.org https://overpass-api.de https://*.googleapis.com https://cloudflareinsights.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src https://www.google.com">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0A6B73">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="בחירת בילוי משפחתי בכל הארץ, לבד או עם קבוצת משפחות: זמן נסיעה, מחיר למשפחה, מזג אוויר, כלב ונגישות.">
 <meta property="og:title" content="מה בא לי? – לאן יוצאים היום?">
+<meta property="og:description" content="3 רעיונות ליציאה משפחתית שמתאימים להיום: פתוח, קרוב ומתאים לגילאים שלכם. בלי הרשמה.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:url" content="https://liozga.github.io/Mabali/">
+<meta property="og:image" content="https://liozga.github.io/Mabali/icons/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="מה בא לי? לאן יוצאים היום עם הילדים">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=2">
 <meta name="apple-mobile-web-app-title" content="מה בא לי">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -778,6 +787,9 @@ details.near-wrap>summary::after{content:"▾";color:var(--sea)}details.near-wra
 #splash .sp-logo{box-shadow:0 18px 40px -12px rgba(0,0,0,.45)}
 #splash .sp-sun{animation:spSun .7s .15s cubic-bezier(.16,1,.3,1) both}
 #splash .sp-head{animation:spHead .38s 1s cubic-bezier(.16,1,.3,1) forwards}
+#splash .sp-head{opacity:1;animation:spHeadIn .3s .05s cubic-bezier(.16,1,.3,1) both}
+#splash .sp-road{animation-duration:.45s;animation-delay:0s}
+@keyframes spHeadIn{from{transform:translateX(6px) scale(.85)}to{transform:none}}
 #splash .sp-load{width:120px;height:3px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden;gap:0}
 #splash .sp-load::after{content:"";display:block;height:100%;width:100%;background:#f2b705;border-radius:3px;transform-origin:right;animation:spBar 1.3s cubic-bezier(.16,1,.3,1) both}
 @keyframes spBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -864,6 +876,25 @@ header nav.tabs button{flex-direction:row;min-height:44px;padding:0 12px;border-
 header nav.tabs button svg{padding:0;width:20px;height:20px;background:none!important}
 header nav.tabs button[aria-selected="true"]{background:var(--sea-soft)}
 #count,#greet,#who,.place h3,.pick-card h3,#surpH,.hero-q,#heroQ,.io-hint{overflow-wrap:anywhere}
+.go-acts{display:flex;flex-wrap:wrap;gap:8px}
+.go-acts>button{background:var(--surface)!important;color:var(--ink)!important;border:1.5px solid var(--line)!important;border-radius:999px;min-height:44px;padding:6px 14px;font:500 .95rem var(--f-body)}
+.go-acts>button[aria-pressed="true"]{border-color:var(--sea)!important;color:var(--sea-ink)!important}
+.pd-links{display:flex;flex-wrap:wrap;gap:6px}
+.pd-links .glink svg{width:18px;height:18px;vertical-align:-3px;margin-inline-end:4px}
+.pd-foot{margin:10px 0 0;color:var(--muted)}
+.pd-foot .linkbtn{color:var(--muted);font-size:.875rem}
+.card-acts .navbtn{background:var(--surface)!important;color:var(--sea-ink)!important;border:2px solid var(--sea)!important}
+.relax{flex-wrap:wrap}
+.badge .stamp{display:grid;width:46px;height:46px;border-radius:12px 14px 11px 15px;overflow:hidden;border:2px dashed color-mix(in srgb,var(--kc) 60%,var(--line));background:var(--surface);position:relative}
+.badge .stamp i{display:block;background:#fff}
+.badge .stamp i:nth-child(2){background:linear-gradient(to left,var(--kc) var(--pc),color-mix(in srgb,var(--kc) 18%,var(--surface)) var(--pc))}
+.badge:not(.locked) .stamp{border:2px solid var(--kc);box-shadow:0 2px 0 rgba(60,40,10,.1)}
+.age-chips{display:flex;flex-wrap:wrap;gap:6px}
+.age-chips button{min-width:44px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:500 1rem var(--f-body);cursor:pointer;padding:0 12px}
+.lp-status.chosen{display:inline-flex;align-items:center;min-height:36px;padding:4px 14px;border-radius:999px;background:var(--sea-soft);color:var(--sea-ink);font-weight:600}
+.ferr-sum{font-weight:600;color:var(--warn);margin:4px 0 0}
+#famDog[aria-invalid="true"]{outline:2px solid var(--warn);outline-offset:4px;border-radius:14px}
+.tdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
 .mode-banner{margin:6px 0 0;padding:8px 12px;border-radius:12px;background:var(--sun-soft);color:var(--sun-ink);font-weight:500}
 .nav-pref{margin:2px 0 0}
 .mp-layers summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
@@ -918,7 +949,8 @@ header nav.tabs button[aria-selected="true"]{background:var(--sea-soft)}
       <p class="small fam-st" id="famJoinMsg" role="status"></p></details>
     <div class="field"><label class="lbl" for="famName">איך לקרוא לכם? (לא חובה)</label><input type="text" id="famName" maxlength="40" placeholder="למשל: משפחת כהן"></div>
     <div class="field"><span class="lbl">מאיפה יוצאים בדרך כלל (הבית)</span><div class="lp" id="famLoc"></div></div>
-      <div class="field"><label class="lbl" for="famKidsN">כמה ילדים</label><input type="number" id="famKidsN" min="0" max="10" value="0" inputmode="numeric"></div>
+      <div class="field"><span class="lbl" id="famAgeChipsL">גילאי הילדים: לוחצים על הגיל של כל ילד/ה</span><div class="age-chips" id="famAgeChips" role="group" aria-labelledby="famAgeChipsL"></div></div>
+      <div class="field"><label class="lbl" for="famKidsN">או מספר ילדים</label><input type="number" id="famKidsN" min="0" max="10" value="0" inputmode="numeric"></div>
     <div class="field" id="famAgesField" hidden><span class="lbl">גיל כל ילד/ה (בשנים; תינוק/ת עד שנה: 0)</span><div class="kid-ages" id="famKidsAges"></div></div>
     <div class="field"><span class="lbl">יש כלב או כלבה במשפחה?</span>
       <div class="seg" id="famDog"><button data-v="1">כן</button><button data-v="0">לא</button></div></div>
@@ -932,6 +964,7 @@ header nav.tabs button[aria-selected="true"]{background:var(--sea-soft)}
       <p class="small">זמני ההגעה הם הערכה. לזמן מדויק השתמשו באפליקציית ניווט.</p></div>
     </details>
     <label class="check" id="famImportRow"><input type="checkbox" id="famImport"> <span>לייבא את עמודת "היינו?" מהטבלה המקורית כהיסטוריה (29 מקומות)</span></label>
+    <p class="ferr-sum" id="famErrSum" role="alert" hidden></p>
     <div class="actions"><button class="btn" id="famSave">שמירה</button><button class="btn ghost" id="famCancel">ביטול</button></div>
   </section>
 
@@ -953,7 +986,7 @@ header nav.tabs button[aria-selected="true"]{background:var(--sea-soft)}
         <div class="picks" id="picks" role="list" aria-label="שלושה רעיונות לבחירה מהירה"></div>
         <div class="actions"><button type="button" class="btn" id="surprise2">הפתיעו אותנו</button><a class="btn ghost" href="#allRes" id="toAll">לכל האפשרויות</a></div>
         <p class="small nav-pref" id="navPrefRow" hidden><button type="button" class="linkbtn" id="navPref"></button></p>
-        <div class="banner" id="onbHint" hidden><b>רוצים הצעות מדויקות יותר?</b><span class="small">שש שאלות קצרות על מה שאתם אוהבים ואיפה כבר הייתם.</span><div class="actions"><button type="button" class="btn" id="onbHintGo">לשאלות</button><button type="button" class="btn ghost" id="onbHintNo">לא עכשיו</button></div></div>
+        
       </section>
       <section class="card seg-ask" id="segAsk" hidden aria-labelledby="segAskH"><h2 id="segAskH">עזרה קטנה לשיפור ההצעות</h2>
         <p class="small">אפשר לצרף לנתוני השימוש פרטים כלליים על המשפחה, לניתוח אנונימי: היישוב הקרוב לנקודת היציאה (בלי כתובת), טווחי גילאי הילדים, כלב, נגישות, אמצעי הגעה וזמן הנסיעה המועדף. אפשר לשנות בכל רגע בלשונית "מידע", תחת פרטיות.</p>
@@ -1023,6 +1056,7 @@ header nav.tabs button[aria-selected="true"]{background:var(--sea-soft)}
       <p class="small" id="count" role="status" aria-live="polite"></p>
       <div class="resgrid" id="resGrid"><div id="resMap" hidden></div>
       <div class="list" id="results"></div></div>
+      <div class="banner" id="onbHint" hidden><b>רוצים הצעות מדויקות יותר?</b><span class="small">שש שאלות קצרות על מה שאתם אוהבים ואיפה כבר הייתם.</span><div class="actions"><button type="button" class="btn" id="onbHintGo">לשאלות</button><button type="button" class="btn ghost" id="onbHintNo">לא עכשיו</button></div></div>
       <details class="card near-wrap" id="nearCard"><summary><h2 id="nearH">קרוב אליכם: גינות, גני שעשועים, מוזיאונים ועוד</h2></summary>
         <p class="small">כל הגינות הציבוריות וגני השעשועים, המוזיאונים, גני החיות ופינות הליטוף, האקווריומים, המשחקיות ומקומות הקטיף סביב נקודת המוצא, לפי OpenStreetMap.</p>
         <div id="nearBody" aria-live="polite"></div>
@@ -3217,7 +3251,7 @@ function locPicker(root,id,opts){
   const sel=root.querySelector("select"), st=root.querySelector(".lp-status"), res=root.querySelector(".lp-res"), qi=root.querySelector(`#${id}-q`);
   const moreB=root.querySelector(".lp-morebtn"),moreS=root.querySelector(".lp-more");moreB.addEventListener("click",()=>{const o=moreS.hidden;moreS.hidden=!o;moreB.setAttribute("aria-expanded",String(o))});
   const show=m=>{root.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===m)));root.querySelectorAll("[data-p]").forEach(p=>p.hidden=p.dataset.p!==m);if(["map","list","paste"].includes(m)){moreS.hidden=false;moreB.setAttribute("aria-expanded","true")}};
-  const status=()=>{const v=opts.get();st.textContent=v==="home"?"נבחר: הבית":v?`נבחר: ${v.label}${/^נקודה/.test(v.label||"")?` (${v.la.toFixed(3)}, ${v.lo.toFixed(3)})`:""}`:"עוד לא נבחר מיקום"};
+  const status=()=>{const v=opts.get();st.textContent=v==="home"?"נבחר: הבית ✓":v?`נבחר: ${v.label}${/^נקודה/.test(v.label||"")?` (${v.la.toFixed(3)}, ${v.lo.toFixed(3)})`:""} ✓`:"עוד לא נבחר מיקום";st.classList.add("lp-status");st.classList.toggle("chosen",!!v)};   /* v1.61.1 (UX-014): the chosen place reads as a filled chip */
   const sync=()=>{const v=opts.get();if(v&&v!=="home"){const i=ORIGINS.findIndex(o=>o.la===v.la&&o.lo===v.lo);sel.value=i>=0?String(i):"custom"}else sel.value="";status()};
   const pick=v=>{opts.set(v);res.innerHTML="";res._r=[];st.classList.remove("lp-warn");sync()};
   const listRes=(r,note)=>{res._r=r;res.innerHTML=(r.length?r.map((x,i)=>`<button type="button" data-i="${i}">${esc(x.label)}${(x.type||x.grp)?` <span class="small">· ${esc(locMeta(x))}</span>`:""}</button>`).join(""):"")+(note?`<p class="small">${note}</p>`:"")};
@@ -3492,10 +3526,10 @@ function card(p,pick){   // v1.34 (UX-02): name, three chips, warnings in one li
    <div class="meta">${chips.filter(Boolean).join("")}</div>
    <p class="hrline ${hrCls(p)}">${hoursLine(p)}</p>
    ${warns.length?`<p class="warnline"><span aria-hidden="true">⚠ </span>${warns.map(esc).join(" · ")}</p>`:""}
-   <div class="card-acts"><a class="navbtn" target="_blank" rel="noopener" href="${navUrl(p)}"${navAttrs(p.n,p.la,p.lo,p.drive&&p.drive.walk?"walk":curMode(),navUrl(p))} aria-haspopup="dialog">ניווט<span class="sr"> אל ${esc(p.n)}</span></a><button type="button" data-fav="${p.id}" aria-pressed="${fav}">${fav?"✓ רוצים לבקר":"+ רוצים לבקר"}<span class="sr"> ${esc(p.n)}${fav?", ברשימה":""}</span></button><button type="button" class="morebtn" data-more="${p.id}" aria-expanded="false" aria-controls="pd-${p.id}">פרטים<span class="sr"> על ${esc(p.n)}</span></button></div>
+   <div class="card-acts"><a class="navbtn" target="_blank" rel="noopener" href="${navUrl(p)}"${navAttrs(p.n,p.la,p.lo,p.drive&&p.drive.walk?"walk":curMode(),navUrl(p))} aria-haspopup="dialog">ניווט<span class="sr"> אל ${esc(p.n)}</span></a><button type="button" class="morebtn" data-more="${p.id}" aria-expanded="false" aria-controls="pd-${p.id}">פרטים<span class="sr"> על ${esc(p.n)}</span></button></div>
    <div class="pdet" id="pd-${p.id}" hidden>
-   <div class="pd-links"><button type="button" class="onmap" data-onmap="${p.id}" aria-label="${esc(p.n)} על המפה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.4-6-11a6 6 0 0 1 12 0c0 5.6-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg><span class="t">מפה</span></button><a class="chip glink" target="_blank" rel="noopener" href="${mapsUrl(p)}" aria-label="דירוג וביקורות של ${esc(p.n)} בגוגל מפס"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg>דירוג בגוגל</a>${safeUrl(p.web)?`<a class="chip glink" target="_blank" rel="noopener" href="${esc(safeUrl(p.web))}" aria-label="האתר הרשמי של ${esc(p.n)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>אתר רשמי</a>`:""}<button type="button" class="chip glink" data-share="${p.id}" aria-label="שיתוף ${esc(p.n)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>שיתוף</button></div>
-   <div class="actions go-acts"><button type="button" data-ics="${p.id}" aria-haspopup="dialog">📅 הוספה ליומן<span class="sr"> – ${esc(p.n)}</span></button><button type="button" data-day="${p.id}" aria-pressed="${dayHas(p.id)}">${dayHas(p.id)?"✓ ביום הכיף":"+ ליום כיף"}<span class="sr"> ${esc(p.n)}</span></button>${visitBlock(p,vis)}<button data-gadd="${p.id}">להציע לקבוצה<span class="sr"> את ${esc(p.n)}</span></button><button data-report="${p.id}">עדכון מידע או דיווח על טעות</button><button type="button" data-hide="${p.id}">להסתיר מההצעות<span class="sr"> את ${esc(p.n)}</span></button></div>
+   <div class="pd-links"><button type="button" class="onmap" data-onmap="${p.id}" aria-label="${esc(p.n)} על המפה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.4-6-11a6 6 0 0 1 12 0c0 5.6-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg><span class="t">מפה</span></button><a class="chip glink" target="_blank" rel="noopener" href="${mapsUrl(p)}" aria-label="דירוג וביקורות של ${esc(p.n)} בגוגל מפס"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg>דירוג בגוגל</a>${safeUrl(p.web)?`<a class="chip glink" target="_blank" rel="noopener" href="${esc(safeUrl(p.web))}" aria-label="האתר הרשמי של ${esc(p.n)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>אתר רשמי</a>`:""}<button type="button" class="chip glink" data-ics="${p.id}" aria-haspopup="dialog">${CAL_SVG}הוספה ליומן<span class="sr"> – ${esc(p.n)}</span></button><button type="button" class="chip glink" data-gadd="${p.id}">להציע לקבוצה<span class="sr"> את ${esc(p.n)}</span></button></div>
+   <div class="actions go-acts"><button type="button" data-share="${p.id}" aria-label="שיתוף ${esc(p.n)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>שיתוף</button><button type="button" data-day="${p.id}" aria-pressed="${dayHas(p.id)}">${dayHas(p.id)?"✓ ביום הכיף":"+ ליום כיף"}<span class="sr"> ${esc(p.n)}</span></button>${visitBlock(p,vis)}<button type="button" data-fav="${p.id}" aria-pressed="${fav}">${fav?"✓ רוצים לבקר":"+ רוצים לבקר"}<span class="sr"> ${esc(p.n)}${fav?", ברשימה":""}</span></button></div>
    ${p.wp||p.logo?phHTML(p):""}
    ${p.pid&&gKey()&&!gmFailed?`<div class="rating" data-pid="${p.pid}">${ratingHTML(p)}</div>`:""}
    <p class="pline">${priceTxt}<span class="small">${priceRule}</span></p>
@@ -3503,9 +3537,10 @@ function card(p,pick){   // v1.34 (UX-02): name, three chips, warnings in one li
    <dl class="facts"><dt>שעות</dt><dd>${esc(p.hr)}</dd><dt>כלבים</dt><dd>${dogTxt}</dd><dt>נגישות</dt><dd>${accTxt}${p.accN?`. ${esc(p.accN)}`:""}</dd>${p.inpaX?`<dt>באתר</dt><dd>${esc(p.inpaX)}</dd>`:""}<dt>מרחב מוגן</dt><dd>${esc(shelterTxt(p))}</dd><dt>זמן התגוננות</dt><dd>${alertTxt(p.alert)} (לפי אזור ההתרעה של פיקוד העורף)</dd>${curMode()==="car"?`<dt>חניה</dt><dd class="park">${parkHTML(p)}</dd>`:""}${curMode()==="transit"&&p.drive&&p.drive.stop?`<dt>תחנה קרובה</dt><dd>${p.drive.stop.m!=null&&p.drive.stop.m<=1500?`אוטובוס: כ־${walkMinM(p.drive.stop.m)} דק׳ הליכה (${p.drive.stop.m.toLocaleString("he-IL")} מ׳ בקו אווירי)`:"אין תחנת אוטובוס בטווח 1.5 ק״מ"}${p.drive.stop.rail?` · ${p.drive.stop.rail.kind==="tram"?"רכבת קלה":"רכבת"}: ${esc(p.drive.stop.rail.name||"תחנה")}, כ־${walkMinM(p.drive.stop.rail.m)} דק׳ הליכה`:""} (לפי OpenStreetMap; לא כולל קווים ושעות)</dd>`:""}${p.fd?`<dt>אוכל</dt><dd>${esc(p.fd)}</dd>`:""}${p.note?`<dt>הערה</dt><dd>${esc(p.note)}</dd>`:""}<dt>מקור</dt><dd>${ver}</dd></dl>
    <div class="links"><a target="_blank" rel="noopener" href="https://www.google.com/search?q=${q(full+" שעות פתיחה מחיר")}">שעות ומחיר עדכניים</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q("מסעדות ובתי קפה ליד "+full)}">אוכל בסביבה</a></div>
    ${(()=>{const miss=[p.a==null?"מחיר":"",/לבדוק/.test(p.hr||"")?"שעות פתיחה":"",p.dog==null?"כלבים":"",p.acc==null?"נגישות":""].filter(Boolean);return miss.length?`<p class="small missing">חסר לנו מידע על: ${miss.join(", ")}. מכירים את המקום? נשמח לעדכון.</p>`:""})()}
+   <p class="small pd-foot"><button type="button" class="linkbtn" data-report="${p.id}">דיווח על טעות או עדכון מידע</button><span aria-hidden="true"> · </span><button type="button" class="linkbtn" data-hide="${p.id}">להסתיר מההצעות<span class="sr"> את ${esc(p.n)}</span></button></p>
    </div></article>`;
 }
-let surprisePick=null, resShown=20, resKey="";
+let surprisePick=null, resShown=12, resKey="";
 document.addEventListener("click",e=>{if(e.target.closest("#resMore")){resShown+=20;renderResults()}});
 document.addEventListener("click",e=>{if(e.target.closest("#closedShow")){F.closed="show";LS.set("fo_filters",F);render();toast("מוצגים גם מקומות שבדרך כלל סגורים ביום הזה")}});
 document.addEventListener("click",e=>{if(e.target.closest("#ioShowAll")){F.io="any";surprisePick=null;render();toast("מוצגים מקומות בפנים ובחוץ")}});
@@ -3520,6 +3555,23 @@ function renderTypeChips(all){
 }
 /* v1.61.1 (UX-003): one "recommended" order for the hero and the list: favourites, taste, fit for the youngest and the weather, distance, known facts.
    Places that do not fit the chosen day and slot go last; in the list no more than two of one type run in a row */
+/* v1.61.1 (UX-008): with no results, the filters that hold back the most places, each one tap away */
+function relaxOptions(){const T=F.types||[],base=JSON.stringify(F),cnt=ch=>{const keep=JSON.parse(base);Object.assign(F,ch);let n=0;try{const l=filtered();n=(F.types||[]).length?l.filter(p=>F.types.includes(ptype(p))).length:l.length}finally{Object.keys(F).forEach(k=>delete F[k]);Object.assign(F,keep)}return n};
+  const o=[];const add=(k,label,ch)=>{const n=cnt(ch);if(n>0)o.push({k,label,n,ch})};
+  if(F.where!=="region"&&F.drive<300){let dr=F.drive;for(const s of [15,30,45,60,90,120,180,300]){if(s>F.drive&&cnt({drive:s})>0){dr=s;break}}if(dr>F.drive)add("drive",`להאריך ל־${dr>=60?durMin(dr):dr+" דק׳"} ${curMode()==="walk"?"הליכה":curMode()==="transit"?"בתחבורה ציבורית":"נסיעה"}`,{drive:dr})}
+  if(F.cost==="free")add("cost","גם מקומות בתשלום",{cost:"any"});if(F.cost==="paid")add("cost","גם מקומות חינם",{cost:"any"});
+  if(F.io==="in")add("io","גם בחוץ",{io:"any"});else if(F.io==="out")add("io","גם בפנים",{io:"any"});else if(F.io==="auto")add("io","גם בחוץ וגם בפנים",{io:"any"});
+  if(T.length)add("types","כל סוגי המקומות",{types:[]});if(F.dur!=="any")add("dur","בלי הגבלת זמן",{dur:"any"});if(F.kidsFree)add("kidsFree","גם מקומות שהילדים משלמים בהם",{kidsFree:false});
+  if(F.budget<600)add("budget","בלי הגבלת תקציב",{budget:600});if(F.shelter==="in")add("shelter","גם בלי מרחב מוגן",{shelter:"any"});if(F.alert!=="any")add("alert","כל זמן התגוננות",{alert:"any"});
+  if(F.dogJoin==="1")add("dogJoin","בלי הכלב הפעם",{dogJoin:"0"});if(F.visited==="hide")add("visited","גם מקומות שכבר ביקרנו",{visited:"show"});
+  const seen=new Set(),one=o.filter(x=>!seen.has(x.k)&&seen.add(x.k)).sort((a,b)=>b.n-a.n).slice(0,3);if(one.length)return one;
+  /* no single filter is enough: widen them one after another until something fits */
+  const all=[];if(F.where!=="region"&&F.drive<300)all.push(["drive",`עד ${durMin(Math.min(300,Math.max(60,F.drive*2)))}`,{drive:Math.min(300,Math.max(60,F.drive*2))}]);if(F.cost!=="any")all.push(["cost","כל המחירים",{cost:"any"}]);if(F.io!=="any")all.push(["io","בחוץ ובפנים",{io:"any"}]);if(T.length)all.push(["types","כל הסוגים",{types:[]}]);if(F.dur!=="any")all.push(["dur","כל משך",{dur:"any"}]);if(F.kidsFree)all.push(["kidsFree","גם בתשלום לילדים",{kidsFree:false}]);if(F.budget<600)all.push(["budget","כל תקציב",{budget:600}]);if(F.shelter==="in")all.push(["shelter","גם בלי מרחב מוגן",{shelter:"any"}]);if(F.alert!=="any")all.push(["alert","כל זמן התגוננות",{alert:"any"}]);
+  const ch={},names=[];for(const [k,l,c] of all){Object.assign(ch,c);names.push(l);const n=cnt(ch);if(n>0)return [{k:"multi",label:"להרחיב: "+names.join(", "),n,ch:JSON.parse(JSON.stringify(ch))}]}return []}
+function relaxHTML(){RELAX=relaxOptions();return `<p><b>עוד אין מקום שמתאים לכל הסינונים.</b>${RELAX.length?" מה הכי מגביל:":""}</p><div class="actions relax">${RELAX.map((x,i)=>`<button type="button" class="btn ghost" data-relax="${i}">${esc(x.label)} (+${x.n.toLocaleString("he-IL")})</button>`).join("")}</div><button type="button" class="linkbtn" data-relaxall="1">איפוס כל הסינונים</button>`}
+var RELAX=[];
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-relax],[data-relaxall]");if(!b)return;
+  if(b.dataset.relaxall){const r=document.querySelector('#fchips [data-go="reset"]');if(r)r.click();return}const x=RELAX[+b.dataset.relax];if(!x)return;Object.assign(F,JSON.parse(JSON.stringify(x.ch)));surprisePick=null;LS.set("fo_filters",F);syncControls();render();toast(`${x.label}: ${x.n.toLocaleString("he-IL")} מקומות`)});
 function bestSort(list,mix){const fv=new Set(prof().favs),wr=weatherFor(F.date,F.slot),K=new Map(),HE=renderResults.coll||(renderResults.coll=new Intl.Collator("he"));
   for(const p of list)K.set(p,[p.id===surprisePick?0:1,dayFit(p).fit>=2||fitRank(p)>=2?1:0,fv.has(p.id)?0:1,-prefScore(p),fitRank(p)+(F.io==="auto"&&!wr.live&&p.io!==wr.rec?1:0),p.nb||0,Math.floor(p.drive.m/15),unkScore(p),p.osm||0,p.drive.m]);
   list.sort((a,b)=>{const x=K.get(a),y=K.get(b);for(let i=0;i<10;i++)if(x[i]!==y[i])return x[i]-y[i];return HE.compare(a.n,b.n)});
@@ -3555,12 +3607,12 @@ function renderResults(){
   $("#count").innerHTML=fm?`${list.length.toLocaleString("he-IL")} תוצאות לחיפוש "${esc(freeQ.trim())}" ${SQ.all?"בכל הארץ":byRegion()?esc(areaTxt()):`עד ${esc(durMin(F.drive))} ${esc(MODES[curMode()].w)} מ${esc(originName(o))}`} (שאר הסינונים לא חלים על החיפוש)${farN?` · <button type="button" class="btn ghost sm" id="srchAll">הצגת גם ${farN.toLocaleString("he-IL")} מקומות רחוקים יותר</button>`:""}${SQ.all&&fm0.some(p=>!inArea(p))?` · <button type="button" class="btn ghost sm" id="srchNear">רק ${esc(byRegion()?areaTxt():"עד "+durMin(F.drive))}</button>`:""}`:`${list.length.toLocaleString("he-IL")} מקומות מתאימים · זמני ${MODES[curMode()].w==="נסיעה"?"נסיעה":MODES[curMode()].w==="הליכה"?"הליכה":"הגעה בתחבורה ציבורית"} משוערים מ${originName(o)}`;
   if(tsel.length)$("#count").insertAdjacentText("beforeend",` · סוג: ${PTYPES.filter(([t])=>tsel.includes(t)).map(x=>x[1]).join(", ")}`);
   renderPicks(cmp&&!fm?bestSort(list.slice(),false):list);
-  const rk=JSON.stringify([F,freeQ,curOrigin()]);if(rk!==resKey){resKey=rk;resShown=20;rmFit=true}
+  const rk=JSON.stringify([F,freeQ,curOrigin()]);if(rk!==resKey){resKey=rk;resShown=12;rmFit=true}
   document.querySelectorAll("#resView button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===resView)));
   $("#resMap").hidden=resView!=="map";$("#resGrid").classList.toggle("split",resView==="map"&&wideScr());
   if(resView==="map"&&list.length){rmList=list;if(surprisePick&&list.some(p=>p.id===surprisePick)&&rmSel!==surprisePick){rmSel=surprisePick;resMap().update();RM.focusOn(list.find(p=>p.id===surprisePick))}else resMap().update();if(!wideScr()){showSel(false);return}}
   $("#results").hidden=false;
-  $("#results").innerHTML=list.length?list.slice(0,resShown).map(p=>card(p,p.id===surprisePick)).join("")+(list.length>resShown?`<div class="actions" style="justify-content:center"><button type="button" class="btn ghost" id="resMore">הצגת עוד ${Math.min(20,list.length-resShown)} (${list.length-resShown} נותרו)</button></div>`:""):fm?'<div class="empty">לא נמצא בילוי בשם הזה ברשימה. נסו מילה אחרת, חפשו בכרטיס "קרוב אליכם", או <button type="button" class="btn ghost" data-sugq="1">המליצו לנו על המקום</button></div>':'<div class="empty">אין מקומות שמתאימים לכל הסינונים. נסו להאריך את זמן הנסיעה, להגדיל את התקציב או לבחור "לא משנה".</div>';
+  $("#results").innerHTML=list.length?list.slice(0,resShown).map(p=>card(p,p.id===surprisePick)).join("")+(list.length>resShown?`<div class="actions" style="justify-content:center"><button type="button" class="btn ghost" id="resMore">הצגת עוד ${Math.min(20,list.length-resShown)} (${list.length-resShown} נותרו)</button></div>`:""):fm?'<div class="empty">לא נמצא בילוי בשם הזה ברשימה. נסו מילה אחרת, חפשו בכרטיס "קרוב אליכם", או <button type="button" class="btn ghost" data-sugq="1">המליצו לנו על המקום</button></div>':`<div class="empty">${relaxHTML()}</div>`;
   hydratePhotos();
   if(resView==="map"&&wideScr()){markSel(selScroll);selScroll=false}
 }
@@ -3688,7 +3740,7 @@ function renderPicks(list){
     <span class="pick-why">${why(p)}</span>
     <span class="pick-hr ${hrCls(p)}">${hoursLine(p)}</span>
     <div class="primary-row"><span class="mins">${MODE_ICON[p.drive.walk?"walk":curMode()]}${p.drive.est?"~":""}${p.drive.m} דק׳<span class="sr"> ${p.drive.walk?"הליכה":modeWord()}</span></span>${p.price==null?"":p.price===0||isFree(p)?'<span class="price free">חינם</span>':`<span class="price">${money(p.price)}</span>`}</div>
-    <a class="navbtn" target="_blank" rel="noopener" href="${navUrl(p)}"${navAttrs(p.n,p.la,p.lo,p.drive&&p.drive.walk?"walk":curMode(),navUrl(p))} aria-haspopup="dialog">ניווט<span class="sr"> אל ${esc(p.n)}</span></a><button type="button" class="pick-share" data-pshare="${p.id}" aria-label="שליחה בוואטסאפ: ${esc(dn(p))}" title="שליחה בוואטסאפ">${SHARE_SVG}</button></article>`).join(""):'<div class="picks-empty">אין רעיונות שמתאימים לחיפוש הנוכחי. פתחו את "התאמת החיפוש" והרחיבו את זמן הנסיעה או התקציב.</div>';
+    <a class="navbtn" target="_blank" rel="noopener" href="${navUrl(p)}"${navAttrs(p.n,p.la,p.lo,p.drive&&p.drive.walk?"walk":curMode(),navUrl(p))} aria-haspopup="dialog">ניווט<span class="sr"> אל ${esc(p.n)}</span></a><button type="button" class="pick-share" data-pshare="${p.id}" aria-label="שליחה בוואטסאפ: ${esc(dn(p))}" title="שליחה בוואטסאפ">${SHARE_SVG}</button></article>`).join(""):`<div class="picks-empty">${relaxHTML()}</div>`;
   {const hw=$("#heroWx");if(hw){const show=picks.length&&F.io==="auto"&&F.shelter!=="in"&&w.rec==="in";hw.hidden=!show;if(show)hw.innerHTML=`${esc(w.why)}, אז הרעיונות נוטים לבילוי בפנים. <button type="button" class="linkbtn" id="heroOut">דווקא בחוץ</button>`}}
   const o=curOrigin();$("#tuneSum").textContent=`מ${originName(o)}, ${F.date===todayISO()?"היום":heDate(F.date)}, ${byRegion()?areaTxt():`עד ${F.drive} דקות ${curMode()==="walk"?"הליכה":curMode()==="transit"?"בתחבורה ציבורית":"נסיעה"}`}`;renderFbar();
   {const mb=$("#modeBanner"),wd=new Date(F.date+"T12:00").getDay(),tr=curMode()==="transit";const txt=tr&&wd===5&&F.slot!=="morning"?"ערב שבת: התחבורה הציבורית מצטמצמת אחר הצהריים. כדאי לבדוק גם את הדרך חזרה.":tr&&wd===6?"בשבת כמעט אין תחבורה ציבורית. כדאי לבדוק את הקווים לפני שיוצאים.":tr&&wd===5?"ביום שישי התחבורה הציבורית מצטמצמת אחר הצהריים. כדאי לבדוק גם את הדרך חזרה.":"";if(mb){mb.hidden=!txt;mb.textContent=txt}}
@@ -3701,8 +3753,9 @@ function renderAdventures(){
   const f=prof(), ids=[...new Set(f.visits.map(v=>v.id))], ps=ids.map(id=>P.find(p=>p.id===id)).filter(Boolean);
   const regions=new Set(ps.map(p=>p.rg)), outdoors=ps.filter(p=>["nature","water","park"].includes(p.k)).length, free=ps.filter(isFree).length;
   $("#advStats").innerHTML=!ps.length?'<p class="small adv-empty">עוד לא סימנתם יציאות. אחרי הבילוי הבא לחצו "ביקרנו" בפרטי המקום, והתג הראשון ייפתח.</p>':`<div class="stat"><b>${ps.length}</b><span class="small">מקומות</span></div><div class="stat"><b>${regions.size}</b><span class="small">מתוך 6 אזורים</span></div><div class="stat"><b>${free}</b><span class="small">יציאות חינם</span></div>`;
-  const B=[["יציאה ראשונה",ps.length,1],["5 מקומות",ps.length,5],["15 מקומות",ps.length,15],["30 מקומות",ps.length,30],["שלושה אזורים",regions.size,3],["כל הארץ",regions.size,6],["חובבי טבע",outdoors,5],["בלי לשלם שקל",free,5]];
-  $("#advBadges").innerHTML=B.map(([n,v,goal])=>{const done=v>=goal;return `<div class="badge${done?"":" locked"}" role="listitem"><span class="medal" aria-hidden="true">${done?SVG('<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8L3.5 9.2l5.9-.9z"/>'):SVG('<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/>')}</span><b>${n}</b><span class="small">${done?"הושג":`${Math.min(v,goal)} מתוך ${goal}`}</span><span class="meter" role="img" aria-label="${Math.min(v,goal)} מתוך ${goal}"><i style="width:${Math.round(Math.min(v,goal)/goal*100)}%"></i></span></div>`}).join("");
+  /* v1.61.1 (UX-019): each badge is a trail-blaze stamp in a colour of its own, filled as progress grows */
+  const B=[["יציאה ראשונה",ps.length,1,"play","מקום אחד"],["5 מקומות",ps.length,5,"water","מקומות"],["15 מקומות",ps.length,15,"animals","מקומות"],["30 מקומות",ps.length,30,"culture","מקומות"],["שלושה אזורים",regions.size,3,"museum","אזורים"],["כל הארץ",regions.size,6,"market","אזורים"],["חובבי טבע",outdoors,5,"nature","מקומות בטבע"],["בלי לשלם שקל",free,5,"park","יציאות חינם"]];
+  $("#advBadges").innerHTML=B.map(([n,v,goal,ty,unit])=>{const done=v>=goal,left=goal-Math.min(v,goal);return `<div class="badge${done?"":" locked"}" role="listitem"><span class="stamp" style="--kc:var(--t-${ty});--pc:${Math.round(Math.min(v,goal)/goal*100)}%" aria-hidden="true"><i></i><i></i><i></i></span><b>${n}</b><span class="small">${done?"הושג – החותמת שלכם":left===1&&goal===1?"יציאה אחת והחותמת שלכם":`עוד ${left} ${unit} והחותמת שלכם`}</span><span class="meter" role="img" aria-label="${Math.min(v,goal)} מתוך ${goal}"><i style="width:${Math.round(Math.min(v,goal)/goal*100)}%"></i></span></div>`}).join("");
   const next=filtered().filter(p=>!ids.includes(p.id)).sort((a,b)=>a.drive.m-b.drive.m)[0];
   $("#advNext").textContent=next?`ההרפתקה הבאה: ${next.n}, ${next.drive.m} דקות מכם.`:"";
 }
@@ -3758,6 +3811,10 @@ function renderKidAges(n,vals){
   $("#famKidsAges").innerHTML=Array.from({length:n},(_,i)=>`<label for="kidAge${i}">ילד/ה ${i+1}<input type="number" id="kidAge${i}" min="0" max="17" step="1" inputmode="numeric" value="${vals[i]??""}"></label>`).join("");
 }
 $("#famKidsN").addEventListener("input",e=>renderKidAges(+e.target.value));
+/* v1.61.1 (UX-015): one tap per child adds a child with that age */
+$("#famAgeChips").innerHTML=Array.from({length:13},(_,a)=>`<button type="button" data-age="${a}" aria-label="הוספת ילד/ה בגיל ${a===0?"פחות משנה":a}">${a===0?"מתחת לשנה":a===12?"12+":a}</button>`).join("");
+$("#famAgeChips").addEventListener("click",e=>{const b=e.target.closest("[data-age]");if(!b)return;const cur=[...document.querySelectorAll("#famKidsAges input")].map(i=>i.value);if(cur.length>=10)return;
+  const n=cur.length+1;$("#famKidsN").value=n;renderKidAges(n,cur.concat(String(b.dataset.age)));toast(`נוסף ילד/ה בגיל ${+b.dataset.age===0?"פחות משנה":b.dataset.age}`)});
 function renderAdultAges(n,vals){n=Math.max(1,Math.min(10,n|0));const cur=[...document.querySelectorAll("#famAdultAges input")].map(i=>i.value);vals=vals||cur;
   $("#famAdultAges").innerHTML=Array.from({length:n},(_,i)=>`<label for="adAge${i}">מבוגר/ת ${i+1}<input type="number" id="adAge${i}" min="18" max="110" inputmode="numeric" value="${vals[i]??""}"></label>`).join("")}
 $("#famAdults").addEventListener("input",e=>renderAdultAges(+e.target.value));
@@ -3783,8 +3840,8 @@ function openFamForm(key){
 $("#famCancel").addEventListener("click",()=>{if(editing&&profiles[editing]&&complete(profiles[editing])){render();showTab("hist")}else render()});
 function famErr(el,msg){   // v1.32 (QA-08): a lasting message by the field, focus on it, aria-invalid for screen readers
   const dd=el.closest("details");if(dd)dd.open=true;const fld=el.closest(".field")||el.parentElement;let p=fld.querySelector(".ferr");if(!p){p=document.createElement("p");p.className="ferr";p.id="ferr-"+(el.id||Math.random().toString(36).slice(2));p.setAttribute("role","alert");fld.append(p)}
-  p.textContent=msg;el.setAttribute("aria-invalid","true");el.setAttribute("aria-describedby",p.id);el.scrollIntoView({block:"center",behavior:"smooth"});el.focus({preventScroll:true});return false}
-function famErrClear(){document.querySelectorAll("#famForm .ferr").forEach(p=>p.remove());document.querySelectorAll("#famForm [aria-invalid]").forEach(e=>{e.removeAttribute("aria-invalid");e.removeAttribute("aria-describedby")})}
+  p.textContent=msg;{const s=$("#famErrSum");if(s){s.textContent=/^חסר/.test(msg)?msg:"חסר עוד פרט: "+msg;s.hidden=false}}el.setAttribute("aria-invalid","true");el.setAttribute("aria-describedby",p.id);el.scrollIntoView({block:"center",behavior:"smooth"});el.focus({preventScroll:true});return false}
+function famErrClear(){{const s=$("#famErrSum");if(s){s.hidden=true;s.textContent=""}}document.querySelectorAll("#famForm .ferr").forEach(p=>p.remove());document.querySelectorAll("#famForm [aria-invalid]").forEach(e=>{e.removeAttribute("aria-invalid");e.removeAttribute("aria-describedby")})}
 $("#famForm").addEventListener("input",e=>{if(e.target.getAttribute("aria-invalid")){e.target.removeAttribute("aria-invalid");const f=e.target.closest(".field");const p=f&&f.querySelector(".ferr");if(p)p.remove()}});
 $("#famSave").addEventListener("click",()=>{famErrClear();
   const name=$("#famName").value.trim().slice(0,40)||"המשפחה שלנו";   // v1.61 (F20): the name is optional
@@ -3795,7 +3852,7 @@ $("#famSave").addEventListener("click",()=>{famErrClear();
   const adInputs=[...document.querySelectorAll("#famAdultAges input")];
   {const bad=adInputs.find(i=>i.value.trim()!==""&&(isNaN(+i.value)||+i.value<18||+i.value>110));if(bad){famErr(bad,"גיל מבוגר: 18 עד 110, או השאירו ריק");return}}
   const adultAges=adInputs.map(i=>i.value.trim()===""?null:+i.value).filter(x=>x!=null);
-  if(famDog==null){famErr($("#famDog button"),"בחרו אם יש כלב במשפחה");return}
+  if(famDog==null){$("#famDog").setAttribute("tabindex","-1");famErr($("#famDog"),"חסר עוד פרט: יש כלב במשפחה? בחרו כן או לא");return}
   {const c=famPicker.commit(true);if(c==="many"||c==="none"){famErr($("#famloc-q"),c==="many"?"בחרו את היישוב מהרשימה שמתחת לשדה":"היישוב שהוקלד לא נמצא. לחצו \"חיפוש\" או בחרו מהמפה או מהרשימה");return}}
   if(!famLoc||!isFinite(famLoc.la)){famErr($("#famLoc button,#famLoc input")||$("#famLoc"),"בחרו מאיפה יוצאים בדרך כלל");return}
   const key=editing||slug(name);
@@ -4542,7 +4599,7 @@ function openOnb(){window.scrollTo(0,0);
   const f=prof();const pr=f.prefs||{};onb={kinds:[...(pr.kinds||[])],io:pr.io||"any",drive:pr.drive||F.drive||45,budget:pr.budget||600,dur:pr.dur||"any",seen:new Set(f.visits.map(v=>v.id)),q:"",more:false};
   hideAll();$("#onb").hidden=false;renderOnb();$("#onbH").focus();
 }
-function onbSeg(key,opts,multi,label){const v=onb[key];return `<fieldset class="chips" data-ok="${key}"><legend class="lbl">${label}</legend>${opts.map(([val,t])=>{const on=multi?v.includes(val):String(v)===String(val);return `<label><input type="${multi?"checkbox":"radio"}" name="onb_${key}" value="${val}" ${on?"checked":""}><span>${t}</span></label>`}).join("")}</fieldset>`}
+function onbSeg(key,opts,multi,label){const v=onb[key];return `<fieldset class="chips" data-ok="${key}"><legend class="lbl">${label}</legend>${opts.map(([val,t])=>{const on=multi?v.includes(val):String(v)===String(val);return `<label><input type="${multi?"checkbox":"radio"}" name="onb_${key}" value="${val}" ${on?"checked":""}><span>${key==="kinds"?`<i class="tdot" style="background:var(--t-${val})" aria-hidden="true"></i>`:""}${t}</span></label>`}).join("")}</fieldset>`}
 function renderOnb(){
   $("#onbBody").innerHTML=`
   ${onbSeg("kinds",PREF_KINDS,true,"מה הכי כיף לכם לעשות יחד? (אפשר כמה)")}
@@ -4563,7 +4620,7 @@ function renderOnbPlaces(){
   list.sort((a,b)=>(onb.seen.has(b.p.id)-onb.seen.has(a.p.id))||a.d-b.d);
   const shown=list.slice(0,onb.more||n?120:24);
   $("#onbSeenLbl").textContent=`איפה כבר הייתם? סמנו מקומות מהרשימה (${onb.seen.size} סומנו)`;
-  $("#onbPlaces").innerHTML=`<ul class="onb-list">${shown.map(({p,d})=>`<li><label><input type="checkbox" data-seen="${p.id}" ${onb.seen.has(p.id)?"checked":""}> <span>${esc(p.n)}</span> <span class="small">· ${esc(p.c||"")} · ${Math.round(d)} ק״מ</span></label></li>`).join("")||'<li class="small">לא נמצא מקום בשם הזה</li>'}</ul>
+  $("#onbPlaces").innerHTML=`<ul class="onb-list">${shown.map(({p,d})=>`<li><label><input type="checkbox" data-seen="${p.id}" ${onb.seen.has(p.id)?"checked":""}> <span>${esc(p.n)}</span> <span class="small">· ${esc(p.c||"")} · ${d<0.5?"ממש ליד הבית":Math.max(1,Math.round(d))+" ק״מ"}</span></label></li>`).join("")||'<li class="small">לא נמצא מקום בשם הזה</li>'}</ul>
   ${!n&&!onb.more&&list.length>24?'<button type="button" class="btn ghost" id="onbMore">הצגת עוד מקומות</button>':""}`;
 }
 function readOnb(){
@@ -4922,7 +4979,8 @@ function dayPlan(){   // the timetable
   const date=dayDate(),wd=new Date(date+"T12:00").getDay(),dec=new Map(decorated().map(p=>[p.id,p]));
   let t=minOf(dayStart()),prev=o,drive=0,cost=0,unk=0,lunchDone=false;const rows=[],sun=sunsetMin(date,o.la,o.lo);
   stops.forEach((s,i)=>{const p=dec.get(s.p.id)||s.p,lg=legT(prev,p,mode);t+=lg.m;drive+=lg.m;
-    const st=s.x.st||Math.max(30,Math.round((p.h||1.5)*60/15)*15),arr=t,dep=t+st;
+    const mo=+date.slice(5,7),cold=mo>=11||mo<=3;   /* v1.61.1 (UX-018): an outdoor water stop in the cold months defaults to an hour */
+    const st=s.x.st||(cold&&p.k==="water"&&p.io!=="in"?60:Math.max(30,Math.round((p.h||1.5)*60/15)*15)),arr=t,dep=t+st;
     const warns=[];if(p.cl&&p.cl.includes(wd))warns.push(`בדרך כלל סגור ביום ${DAYN[wd]}`);
     if(p.io!=="in"&&dep>sun+10)warns.push(`בחוץ, והשקיעה בערך ב־${hm(sun)}`);
     if(!kidsOk(p))warns.push("לא מתאים לגילאי הילדים");if(dogOn()&&p.dog===0)warns.push("כלבים אסורים");
@@ -4947,7 +5005,7 @@ function alongFor(a,b,taken){   // short stops with the smallest detour on the w
   out.sort((x,y)=>x.s-y.s);const seen=new Set(),res=[];for(const x of out){const k=ptype(x.p);if(seen.has(k)&&res.length<2)continue;seen.add(k);res.push(x);if(res.length>=3)break}return res}
 function renderDay(){const box=$("#dayBody");if(!box||!prof())return;const d=dayGet();dayBadge();
   const pl=dayPlan(),o=pl.o,mode=pl.mode,taken=new Set(d.s.map(x=>x.id));
-  const top=`<div class="day-top"><label>תאריך<span class="datebtn"><input type="date" id="dayDate" value="${dayDate()}" min="${todayISO()}"><button type="button" id="dayCal" aria-label="בחירת תאריך ליום הכיף מלוח שנה" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button></span></label><label>שעת יציאה<input type="time" id="dayTime" value="${dayStart()}" step="900"></label></div>
+  const top=`<div class="day-top"><label>תאריך<span class="datebtn"><input type="date" id="dayDate" value="${dayDate()}" min="${todayISO()}"><button type="button" id="dayCal" aria-label="בחירת תאריך ליום הכיף מלוח שנה" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button></span></label><label>שעת יציאה<input type="time" id="dayTime" value="${dayStart()}" step="900" dir="ltr" lang="he-IL"></label></div>
    ${(()=>{const dd=dayDate(),st=minOf(dayStart()),sl=st<12*60?"morning":st<15*60?"noon":"afternoon";try{loadForecast(dd)}catch(e){}const w=weatherFor(dd,sl);return `<p class="small day-wx">${w.live?`מזג האוויר (תחזית): ${w.temp}°, סיכוי לגשם ${w.rain}% · המלצה: ${w.rec==="in"?"בפנים":"בחוץ"}`:w.state==="loading"?"טוען תחזית…":`<b>אין תחזית משוערכת לתאריך שנבחר</b> (${WX_WHY[w.state]}). ממוצע עונתי: ${w.temp}°, סיכוי לגשם ${w.rain}%`}</p>`})()}
    <p class="small">יוצאים מ<b>${esc(originName(o))}</b> · ${MODES[mode].t}. <button type="button" class="btn ghost sm" id="dayOrigin">שינוי נקודת היציאה ואופן ההגעה</button></p>`;
   let body="";
@@ -4958,7 +5016,7 @@ function renderDay(){const box=$("#dayBody");if(!box||!prof())return;const d=day
       const al=mode==="car"&&km(a,b)>=4?`<details class="alongs"><summary>עצירות בדרך${along.length?` (${along.length})`:""}</summary>${along.map(x=>`<div class="along"><span><b>${esc(x.p.n)}</b><span class="small"> · ${esc(x.p.sub||KIND[x.p.k])}${x.p.c?" · "+esc(x.p.c):""} · סטייה של כ־${Math.max(5,Math.round(x.det*1.3/5)*5)} דק׳</span></span><button type="button" class="btn ghost sm" data-dayadd="${x.p.id}">הוספה<span class="sr"> של ${esc(x.p.n)}</span></button></div>`).join("")}
         <p class="small">בסביבת אמצע הדרך: <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/${q("בית קפה")}/@${numLL(mid.la)},${numLL(mid.lo)},13z">בתי קפה</a> · <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/${q("מסעדה")}/@${numLL(mid.la)},${numLL(mid.lo)},13z">מסעדות</a> · <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/${q("תחנת דלק")}/@${numLL(mid.la)},${numLL(mid.lo)},13z">תחנות דלק</a></p></details>`:"";
       return row(`${lg.est?"~":""}${lg.m}`,"דק׳",`<span class="small">${lg.walk?"הליכה":MODES[mode].w}</span><div class="row">${legLinks(a,b,lg.walk?"walk":mode,name)}</div>${al}`,"leg")};
-    let h=row(hm(pl.start),"יציאה",`<div class="stop home"><h3>${esc(originName(o))}</h3><p class="small">יום ${wdName}, ${esc(heDate(pl.date))}</p></div>`);
+    let h=row(hm(pl.start),"יציאה",`<div class="stop home"><h3>${esc(originName(o))}</h3><p class="small">${wdName}, ${new Date(pl.date+"T12:00").getDate()}.${new Date(pl.date+"T12:00").getMonth()+1}</p></div>`);
     pl.rows.forEach((r,i)=>{const p=r.p;
       h+=legRow(r.leg,r.from,p,p.n);
       h+=row(hm(r.arr),"עד "+hm(r.dep),`<div class="stop" data-dstop="${p.id}"><h3><span class="kicon" aria-hidden="true">${(KICON[p.k]||KICON.play)}</span>${esc(p.n)}</h3>
@@ -4972,7 +5030,7 @@ function renderDay(){const box=$("#dayBody");if(!box||!prof())return;const d=day
         ${r.lunch?`<div class="lunch small"><b>זמן ארוחת צהריים.</b> <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/${q("מסעדה")}/@${numLL(p.la)},${numLL(p.lo)},14z">מסעדות ליד ${esc(p.n)}</a> · <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/${q("פיקניק")}/@${numLL(p.la)},${numLL(p.lo)},14z">מקום לפיקניק</a></div>`:""}</div>`)});
     if(pl.back){h+=legRow(pl.back.leg,pl.back.from,o,originName(o));h+=row(hm(pl.back.arr),"חוזרים",`<div class="stop home"><h3>${esc(originName(o))}</h3></div>`)}
     const span=pl.end-pl.start,full=dayRouteUrl(pl);
-    body=`<div class="day-sum"><span class="chip n">${pl.rows.length} מקומות</span><span class="chip n">${hm(pl.start)}–${hm(pl.end)} (${durMin(Math.round(span/15)*15)})</span><span class="chip n">${MODES[mode].w==="נסיעה"?"נסיעה":MODES[mode].w}: ~${durMin(Math.round(pl.drive/5)*5)}</span><span class="chip ${pl.cost===0&&!pl.unk?"free":"n"}">${pl.cost===0&&!pl.unk?"כניסה חינם":(pl.cost?"כניסה: "+money(pl.cost)+(pl.unk?` + ${pl.unk} במחיר לא ידוע`:""):`מחיר לא ידוע ב־${pl.unk===1?"מקום אחד":pl.unk+" מקומות"}`)}</span></div>
+    body=`<div class="day-sum"><span class="chip n">${pl.rows.length} מקומות</span><span class="chip n">${hm(pl.start)}–${hm(pl.end)} (${durMin(span)})</span><span class="chip n">${MODES[mode].w==="נסיעה"?"נסיעה":MODES[mode].w}: ~${durMin(Math.round(pl.drive/5)*5)}</span><span class="chip ${pl.cost===0&&!pl.unk?"free":"n"}">${pl.cost===0&&!pl.unk?"כניסה חינם":(pl.cost?"כניסה: "+money(pl.cost)+(pl.unk?` + ${pl.unk} במחיר לא ידוע`:""):`מחיר לא ידוע ב־${pl.unk===1?"מקום אחד":pl.unk+" מקומות"}`)}</span></div>
       <p class="small">כניסה בלבד, לפי המחירים באפליקציה. ייתכנו עלויות נוספות על שירותים במקום (חניה, מתקנים, ציוד, אוכל).</p>
       ${span>11*60?'<p class="warnline"><span aria-hidden="true">⚠ </span>יום ארוך מאוד. כדאי לוותר על מקום או לקצר שהייה.</p>':""}
       <div class="actions"><a class="btn" target="_blank" rel="noopener" href="${full}">ניווט לכל המסלול בגוגל מפס</a><button type="button" class="btn ghost" id="dayShare">שיתוף התוכנית</button><button type="button" class="btn ghost" id="dayIcs" aria-haspopup="dialog">📅 הוספת יום הכיף ליומן</button></div>
