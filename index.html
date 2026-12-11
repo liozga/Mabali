@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-urXxncC9TmkoN0WGVfLerrW0cQm6gwksTuuhHx+vA9w=' https://maps.googleapis.com https://*.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://nominatim.openstreetmap.org https://he.wikipedia.org https://commons.wikimedia.org https://overpass-api.de https://*.googleapis.com https://cloudflareinsights.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src https://www.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-kRgcXKalK4P5YYe2GcKJ5I+2AdrznNMpBsvW7s/9cQo=' https://maps.googleapis.com https://*.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://nominatim.openstreetmap.org https://he.wikipedia.org https://commons.wikimedia.org https://overpass-api.de https://*.googleapis.com https://cloudflareinsights.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src https://www.google.com">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0A6B73">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1428,7 +1428,7 @@ const CONFIG={
   owner:"ליעוז גאון"         // copyright holder shown in the footer
 };
 const REVISIONS=[
- {v:"1.61.1",date:"2026-12-11",en:"QA and UX review fixes, part 1. Start-up never locks: saved data is checked for shape on read, a bad value falls back to its default, and if anything still stops the start the splash offers \"try again\" or \"reset this device\". The day comes first, truthfully: the hours line now reads the chosen day's own segment of the hours text (Friday shows Friday's hours, last entry included), days the text leaves out count as closed, dependent hours say \"כדאי לבדוק\", places that close before the chosen slot are left out of the hero and the surprise and marked in amber, after 19:00 the app suggests tomorrow morning, \"today\" follows Israel time and rolls over if the app stays open overnight. The hero shows the top of the same recommended list (one per type, verified hours first), cards open a details sheet with a WhatsApp share, and the surprise draws from what is on screen, skips outdoor water in the cold months, paints a trail blaze, and offers a surprise without filters when nothing fits."},
+ {v:"1.61.1",date:"2026-12-11",en:"QA and UX review fixes (27 QA and 27 UX findings). Start-up never locks: saved data is checked on read and a boot guard offers \"try again\" or \"reset this device\". The day comes first, truthfully: a new hours engine reads the chosen day's own segment of each place's hours text (seasons, last entry, wrap-around ranges, closed days the text implies); unclear or dependent hours say \"כדאי לבדוק\"; places that close before the slot leave the hero and the surprise and show in amber; after 19:00 the app suggests tomorrow; today follows Israel time and rolls over at midnight. The hero is the top of the same recommended list (one per type, verified hours first, age-limited venues kept from toddlers), its cards open a details sheet with WhatsApp sharing, and the surprise draws from what is on screen, skips outdoor water in winter, paints a trail blaze and offers a surprise without filters when nothing fits; zero results show the most limiting filters one tap away. Dialogs take and keep focus and make the page inert; layout holds at 320 px, 200% text and zoom with 44 px targets; desktop tabs move into the header. One colour per place type everywhere, own colours for home and clusters, lighter map areas. Escaped place fields, consent-first storage, visits never dated in the future, whole compound names. Honest copy without Claude/API mentions, one nudge at a time, a transit journey with Moovit and a Friday banner, a visible navigation-app switch, calmer details, an honest fun day, blaze-stamp badges, age chips in the family form, a link-preview image, and cached filtering."},
  {v:"1.61.0",date:"2026-12-10",en:"Impeccable design review fixes (critique 26/40). Truthful day picks: places closed on the chosen weekday are hidden (with a show link), picks rank by fit for the youngest child, a monthly rain average no longer hides outdoor places, the dog no longer joins by default and always has a chip, today starts at the next time slot, the closest label uses real drive times and every pick and card shows today's hours. Faster first idea: shorter consent, optional family name, one home banner at a time, the tour as a link with five steps. Slimmer cards with secondary links inside details, one colour per place type in list and map, a warmer trail-blaze look with Secular One as the single display face, a surprise reveal sheet, direct navigation to the last-used app, a filter reset chip, a calm splash that closes fast for returning families, clean place names and 44px targets."},
  {v:"1.60.0",date:"2026-11-26",en:"Family analytics. A new, separate and optional consent \"פרטים כלליים לניתוח\" (on the consent screen, in the privacy section, and asked once of families who already allowed usage data) adds an anonymous family profile to usage data: nearest locality and a location rounded to about 5 km (never the address), number of adults, kids' age bands, dog, accessibility, transport and preferred travel time; place events then carry the place id and the estimated drive minutes, and \"רוצים לבקר\", 👍 and 👎 are recorded. The privacy policy lists exactly what is sent. Server 1.56.0 keeps one profile per device (refreshed at most daily, removed after 180 days without use) and serves an \"analytics\" op. The dashboard has a \"פילוח וניתוח משפחות\" card: filters by period, home town, region, kids' ages, dog, transport and place type; KPIs (families, preferred vs actual travel time, kids per family, dog owners); a map that zooms to where families live and where they go, with links between them; home towns; top places by engagement with the towns families come from; top businesses (paid places) with conversion to navigation; \"מאיפה מגיעים אל…\" for any place; places within 15-60 minutes of the families' towns that nobody engages with; distributions of place types, the open-to-visit funnel, actual and preferred travel time, kids' ages, weekdays, transport and accessibility; and a CSV export."},
  {v:"1.59.0",date:"2026-11-21",en:"The card's chip row now also shows a green \"✓ ביקרנו\" chip on places the family visited (with 👍 when they asked to see it again), an \"אתר רשמי\" link when the place has a website, and a \"שיתוף\" button, next to \"דירוג בגוגל\". The official-site link and the share button were removed from the details so they are not repeated, and the old \" · ביקרנו\" text after the place name was dropped."},
@@ -2509,12 +2509,12 @@ function hrSeasons(h){   /* {w:winter text, s:summer text} when the text has bot
   if(marks.length<2||!marks.some(x=>x.k==="חורף")||!marks.some(x=>x.k==="קיץ"))return null;const head=h.slice(0,marks[0].s),o={w:"",s:""};
   marks.forEach((x,i)=>{const seg=h.slice(x.e,i+1<marks.length?marks[i+1].s:h.length);o[x.k==="חורף"?"w":"s"]+=head+" "+seg});return o}
 function ilDST(iso){try{return /GMT\+3/.test(new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Jerusalem",timeZoneName:"shortOffset"}).format(new Date(iso+"T10:00:00Z")))}catch(e){const m=+iso.slice(5,7);return m>=4&&m<=10}}
-function hrInfo(hr){const h=hrClean(hr);let c=HR_CACHE.get(h);if(c)return c;
+function hrInfo(hr){let c=HR_CACHE.get(hr);if(c)return c;const h=hrClean(hr);c=HR_CACHE.get(h);if(c){HR_CACHE.set(hr,c);return c}
   const se=hrSeasons(h),n=h.match(/הכניסה נסגרת (שעה|שעתיים|שלוש שעות) לפני|כניסה עד (שעה|שעתיים|שלוש שעות) לפני/);
   c={h,note:n?{"שעה":60,"שעתיים":120,"שלוש שעות":180}[n[1]||n[2]]:0,always:HR_ALWAYS.test(h),se:se?{w:hrParse(se.w),s:hrParse(se.s)}:null,all:se?null:hrParse(h)};
   const closedIn=R=>{const out=new Set();for(let d=0;d<7;d++){const v=R.day[d];if(v==="closed")out.add(d);else if(v==null&&R.struct&&!R.def&&!R.junk&&!R.always&&!R.dep)out.add(d)}return out};
   if(c.always)c.cl=[];else if(se){const a=closedIn(c.se.w),b=closedIn(c.se.s);c.cl=[...a].filter(d=>b.has(d))}else c.cl=[...closedIn(c.all)];
-  HR_CACHE.set(h,c);return c}
+  HR_CACHE.set(h,c);HR_CACHE.set(hr,c);return c}
 /* the facts for one place on one date: st = always | closed | open | dep | vague | check; o/c/last in minutes from midnight */
 function dayInfo(p,iso){const wd=new Date(iso+"T12:00").getDay(),I=hrInfo(p.hr);
   if((p.cl0||p.cl||[]).includes(wd)||I.cl.includes(wd))return {st:"closed",wd};
@@ -3395,7 +3395,11 @@ function decorated(){   // travel time + family price for every place, recompute
   if(DEC&&k===DECK)return DEC;
   DECK=k;DEC=P.filter(p=>!p.hid).map(p=>Object.assign({},p,{drive:travelMin(p,o),price:famPrice(p)}));return DEC;
 }
-function filtered(){
+/* v1.61.1 (QA-024): one result per set of inputs; the count hints and the hero reuse it instead of filtering again */
+var FILT=new Map();
+function filtered(){const f=prof(),w=weatherFor(F.date,F.slot);decorated();const k=JSON.stringify([F,DECK,f.visits.length,f.op||{},f.access,todayISO(),w.rec,w.live,curMode(),P.length,(f.kids||[]).join()]);
+  const c=FILT.get(k);if(c&&c.dec===DEC)return c.v.slice();if(FILT.size>12)FILT.clear();const v=filtered0();FILT.set(k,{v,dec:DEC});return v.slice()}
+function filtered0(){
   const w=weatherFor(F.date,F.slot), vis=new Set(prof().visits.map(v=>v.id)), o=curOrigin(), acc=prof().access||"none", op=prof().op||{};
   const io=F.shelter==="in"?"in":F.io==="auto"?((w.live||F.wxOverride)?w.rec:"any"):F.io;   // v1.61 (F3): a monthly average only nudges the order, never hides places
   const wd=new Date(F.date+"T12:00").getDay(), skipClosed=F.closed!=="show";
@@ -3444,7 +3448,7 @@ function navLinks(d){const la=d.nla,lo=d.nlo,m=d.nm||"car",nm=d.nn||"",o=curOrig
 function navOpen(d){$("#navTitle").textContent=d.nn?"ניווט אל "+d.nn:"ניווט";$("#navApps").innerHTML=navLinks(d);openSheet("#navSheet");const f=$("#navApps a");if(f)f.focus()}
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-nav]");if(!a)return;e.preventDefault();
   const last=LS.get("fo_navapp","");if(last&&!a.dataset.pick){const tmp=document.createElement("div");tmp.innerHTML=navLinks(a.dataset);const l=tmp.querySelector(`[data-navapp="${last}"]`);
-    if(l){window.open(l.href,"_blank","noopener");try{mon("nav_app",last)}catch(_){}toast(`נפתח ב־${NAV_APPS[last]}. לחיצה ארוכה על "ניווט" מחליפה אפליקציה`);return}}
+    if(l){window.open(l.href,"_blank","noopener");try{mon("nav_app",last)}catch(_){}toast(`נפתח ב־${NAV_APPS[last]}. להחלפה: "ניווט עם ${NAV_APPS[last]} · החלפת אפליקציה" מתחת לרעיונות`);return}}
   navOpen(a.dataset)});
 document.addEventListener("contextmenu",e=>{const a=e.target.closest&&e.target.closest("[data-nav]");if(!a)return;e.preventDefault();navOpen(a.dataset)});   // v1.61 (F36)
 /* v1.61.1 (QA-026): the saved navigation app is shown with a visible way to change it, and in the display settings */
@@ -3699,7 +3703,10 @@ function greetWord(){const h=ilNow().h;return h>=5&&h<12?"בוקר טוב":h>=12
 function hmTxt(m){m=((m%1440)+1440)%1440;return `${Math.floor(m/60)}:${String(m%60).padStart(2,"0")}`}
 function inTxt(m){return m<60?`${m} דק׳`:m===60?"שעה":m===90?"שעה וחצי":m===120?"שעתיים":`${Math.floor(m/60)}:${String(m%60).padStart(2,"0")} ש׳`}
 /* v1.61.1 (UX-001): does the place fit the chosen day and slot? fit 0 open and fits, 1 unclear, 2 too early or too late for the slot, 3 closed */
-function dayFit(p,iso,slot){iso=iso||F.date;slot=slot||F.slot;const di=dayInfo(p,iso);
+/* v1.61.1 (QA-024): the answer is remembered for the same place, day, slot and minute */
+var FIT_MEMO=new Map();
+function dayFit(p,iso,slot){iso=iso||F.date;slot=slot||F.slot;const mk=p.id+"|"+p.hr+"|"+iso+"|"+slot+"|"+(iso===todayISO()?ilMin():"");let m=FIT_MEMO.get(mk);if(m)return Object.assign({},m);if(FIT_MEMO.size>40000)FIT_MEMO.clear();m=dayFit0(p,iso,slot);FIT_MEMO.set(mk,m);return Object.assign({},m)}
+function dayFit0(p,iso,slot){const di=dayInfo(p,iso);
   if(di.st==="closed"){di.fit=3;return di}if(di.st!=="open"){di.fit=di.st==="always"?0:1;return di}
   const sh=SLOT_H[slot]||[8,19],today=iso===todayISO(),now=today?ilMin():-1,end=di.last!=null?di.last:di.c,start=Math.max(sh[0]*60,now,di.o);
   if(today&&now>=end){di.fit=2;di.why="past";return di}
