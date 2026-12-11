@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OzAB1jsaGKxjwTnVwrbdGlEjOxI9B3Tn0yWIqkWveZU=' https://maps.googleapis.com https://*.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://nominatim.openstreetmap.org https://he.wikipedia.org https://commons.wikimedia.org https://overpass-api.de https://*.googleapis.com https://cloudflareinsights.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src https://www.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-eqYlHnEI8fcqvc00E7EToUutpMcnoFsxFkLgUaJI/TU=' https://maps.googleapis.com https://*.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://nominatim.openstreetmap.org https://he.wikipedia.org https://commons.wikimedia.org https://overpass-api.de https://*.googleapis.com https://cloudflareinsights.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src https://www.google.com">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0A6B73">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -864,6 +864,8 @@ header nav.tabs button{flex-direction:row;min-height:44px;padding:0 12px;border-
 header nav.tabs button svg{padding:0;width:20px;height:20px;background:none!important}
 header nav.tabs button[aria-selected="true"]{background:var(--sea-soft)}
 #count,#greet,#who,.place h3,.pick-card h3,#surpH,.hero-q,#heroQ,.io-hint{overflow-wrap:anywhere}
+.mode-banner{margin:6px 0 0;padding:8px 12px;border-radius:12px;background:var(--sun-soft);color:var(--sun-ink);font-weight:500}
+.nav-pref{margin:2px 0 0}
 .mp-layers summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
 .surp-card.reveal .surp-blaze{display:flex;position:absolute;inset:0;z-index:3;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:var(--surface);border-radius:18px;pointer-events:none;animation:blazeOut .28s .62s ease-in forwards}
 .surp-blaze i{display:block;width:62%;height:16px;border-radius:4px;background:#fff;box-shadow:0 0 0 1.5px var(--line);transform:scaleX(0);transform-origin:right;animation:blazePaint .26s cubic-bezier(.3,.7,.2,1) forwards}
@@ -889,7 +891,7 @@ header nav.tabs button[aria-selected="true"]{background:var(--sea-soft)}
   <!-- CONSENT -->
   <section class="card" id="consent" hidden>
     <h2>לפני שמתחילים</h2>
-    <p class="lead-s">שלוש שאלות קצרות ואנחנו מציעים לכם לאן לצאת. פרטי המשפחה נשמרים <b>במכשיר שלכם</b>.</p>
+    <p class="lead-s">כמה פרטים קצרים על המשפחה, ואנחנו מציעים לכם לאן לצאת. פרטי המשפחה נשמרים <b>במכשיר שלכם</b>.</p>
     <details class="more consent-more"><summary>מה בדיוק נשמר ולמה</summary><p class="small">האפליקציה עוזרת לבחור בילוי משפחתי. כדי להתאים את ההמלצות היא שומרת <b>במכשיר שלכם</b>: שם משפחה (כינוי), מספר מבוגרים, גילאי הילדים (בלי שמות), האם יש כלב, צורכי נגישות, יישוב יציאה והיסטוריית ביקורים. המידע לא נמכר ולא מועבר לאטרקציות.</p>
     <p class="small">מחירים, שעות ותנאי כניסה הם הערכה ועשויים להשתנות. בדקו מול המקום לפני היציאה.</p></details>
     <label class="check"><input type="checkbox" id="consentTerms" required aria-required="true" aria-describedby="consentErr"> <span><b>קראנו ומסכימים למדיניות הפרטיות ולתנאי השימוש, ולשמירת פרטי המשפחה במכשיר</b> (חובה)</span></label>
@@ -946,9 +948,11 @@ header nav.tabs button[aria-selected="true"]{background:var(--sea-soft)}
         <h2 class="hero-q" id="heroQ">לאן יוצאים היום?</h2>
         <div class="when" id="when" role="group" aria-label="מתי יוצאים"></div>
         <div class="wxpill" id="wxPill"></div>
+        <p class="banner mode-banner" id="modeBanner" role="status" hidden></p>
         <p class="small hero-wx" id="heroWx" hidden></p>
         <div class="picks" id="picks" role="list" aria-label="שלושה רעיונות לבחירה מהירה"></div>
         <div class="actions"><button type="button" class="btn" id="surprise2">הפתיעו אותנו</button><a class="btn ghost" href="#allRes" id="toAll">לכל האפשרויות</a></div>
+        <p class="small nav-pref" id="navPrefRow" hidden><button type="button" class="linkbtn" id="navPref"></button></p>
         <div class="banner" id="onbHint" hidden><b>רוצים הצעות מדויקות יותר?</b><span class="small">שש שאלות קצרות על מה שאתם אוהבים ואיפה כבר הייתם.</span><div class="actions"><button type="button" class="btn" id="onbHintGo">לשאלות</button><button type="button" class="btn ghost" id="onbHintNo">לא עכשיו</button></div></div>
       </section>
       <section class="card seg-ask" id="segAsk" hidden aria-labelledby="segAskH"><h2 id="segAskH">עזרה קטנה לשיפור ההצעות</h2>
@@ -1032,7 +1036,7 @@ header nav.tabs button[aria-selected="true"]{background:var(--sea-soft)}
     <div class="wrap">
       <section class="card" aria-labelledby="dayH">
         <h2 id="dayH">יום כיף</h2>
-        <p class="small">בוחרים כמה מקומות ליום אחד. האפליקציה מסדרת את הסדר הקצר ביותר, בונה לוח זמנים, מציעה עצירות בדרך ונותנת ניווט מתחנה לתחנה. התוכנית נשמרת למשפחה ומגיעה לכל המכשירים המחוברים.</p>
+        <p class="small">בוחרים כמה מקומות ליום אחד. האפליקציה מסדרת את הסדר הקצר ביותר, בונה לוח זמנים, מציעה עצירות בדרך ונותנת ניווט מתחנה לתחנה. </p>
         <div id="dayBody" aria-live="polite"></div>
       </section>
     </div>
@@ -1107,7 +1111,7 @@ header nav.tabs button[aria-selected="true"]{background:var(--sea-soft)}
           <input type="file" id="importFile" accept=".json,application/json" hidden>
         </div>
         <div class="field"><span class="lbl">מחיקת כל המידע שלי</span>
-          <p class="small">מוחק את פרטי המשפחה, ההיסטוריה, רשימת "רוצים לבקר", הקבוצות, ההגדרות ומפתחות ה־API מהדפדפן הזה. אם אתם מחוברים, נמחקים גם הגיבויים האונליין, פרופיל ההתאמה, ההזמנות וההצעות ששלחתם, ואתם יוצאים מכל הקבוצות. אי אפשר לבטל את הפעולה, לכן כדאי לשמור קובץ גיבוי קודם.</p>
+          <p class="small">מוחק את פרטי המשפחה, ההיסטוריה, רשימת "רוצים לבקר", הקבוצות, ההגדרות ומפתח גוגל מפס אם שמרתם, מהדפדפן הזה. אם אתם מחוברים, נמחקים גם הגיבויים האונליין, פרופיל ההתאמה, ההזמנות וההצעות ששלחתם, ואתם יוצאים מכל הקבוצות. אי אפשר לבטל את הפעולה, לכן כדאי לשמור קובץ גיבוי קודם.</p>
           <div class="actions"><button id="eraseBtn" class="danger">מחיקת כל המידע שלי</button></div>
           <div id="eraseBox" hidden class="wx" style="grid-template-columns:1fr" role="alertdialog" aria-labelledby="eraseTxt"><p id="eraseTxt"><b>למחוק את כל המידע לצמיתות?</b> כדי לאשר, הקלידו <b>מחיקה</b> בשדה.</p>
             <input type="text" id="eraseWord" autocomplete="off" aria-label="הקלידו מחיקה לאישור">
@@ -1136,7 +1140,7 @@ header nav.tabs button[aria-selected="true"]{background:var(--sea-soft)}
       <section class="card policy" id="policy">
         <h2>פרטיות ותנאי שימוש</h2>
         <h3>מה נשמר</h3>
-        <ul><li>פרטי המשפחה שהזנתם (כינוי, מבוגרים, גילאי ילדים, כלב, נגישות, יישוב יציאה), רשימת "רוצים לבקר" והיסטוריית ביקורים.</li><li>הנתונים נשמרים בדפדפן במכשיר שלכם. גיבוי אונליין פועל רק כשהאפליקציה נפתחת דרך Claude עם משתמש מחובר.</li><li>אם אישרתם: נתוני שימוש אנונימיים, בלי עוגיות: אילו מסכים ומקומות נפתחו ותקלות טכניות, עם מזהה אקראי של המכשיר. בלי שם, פרטי משפחה או מיקום. הם נשמרים בגיליון של בעלי האפליקציה ונמחקים אחרי 180 יום.</li><li>רק אם אישרתם בנפרד "פרטים כלליים לניתוח": גם היישוב הקרוב לנקודת היציאה ומיקום מעוגל לכ־5 ק"מ (בלי כתובת), מספר המבוגרים, טווחי גילאי הילדים (0–2, 3–5, 6–9, 10–13, 14+), כלב, נגישות, אמצעי הגעה וזמן הנסיעה המועדף, וזמן הנסיעה המשוער למקומות שנפתחו. בלי שמות, בלי גילאים מדויקים ובלי כתובת. המידע משמש רק לניתוח מצרפי (למשל מאילו אזורים מגיעים למקום מסוים) ונמחק אחרי 180 יום בלי שימוש.</li><li>פנייה, דיווח תקלה, משוב או המלצה ששלחתם נשמרים אצל בעלי האפליקציה, כולל פרטי קשר אם בחרתם להוסיף. פרטי הקשר ומזהה המכשיר נמחקים אוטומטית 12 חודשים אחרי הקבלה; תוכן הפנייה נשאר לשיפור האפליקציה.</li></ul>
+        <ul><li>פרטי המשפחה שהזנתם (כינוי, מבוגרים, גילאי ילדים, כלב, נגישות, יישוב יציאה), רשימת "רוצים לבקר" והיסטוריית ביקורים.</li><li>הנתונים נשמרים בדפדפן במכשיר שלכם. באתר הזה אין גיבוי אונליין; אפשר לשמור קובץ גיבוי.</li><li>אם אישרתם: נתוני שימוש אנונימיים, בלי עוגיות: אילו מסכים ומקומות נפתחו ותקלות טכניות, עם מזהה אקראי של המכשיר. בלי שם, פרטי משפחה או מיקום. הם נשמרים בגיליון של בעלי האפליקציה ונמחקים אחרי 180 יום.</li><li>רק אם אישרתם בנפרד "פרטים כלליים לניתוח": גם היישוב הקרוב לנקודת היציאה ומיקום מעוגל לכ־5 ק"מ (בלי כתובת), מספר המבוגרים, טווחי גילאי הילדים (0–2, 3–5, 6–9, 10–13, 14+), כלב, נגישות, אמצעי הגעה וזמן הנסיעה המועדף, וזמן הנסיעה המשוער למקומות שנפתחו. בלי שמות, בלי גילאים מדויקים ובלי כתובת. המידע משמש רק לניתוח מצרפי (למשל מאילו אזורים מגיעים למקום מסוים) ונמחק אחרי 180 יום בלי שימוש.</li><li>פנייה, דיווח תקלה, משוב או המלצה ששלחתם נשמרים אצל בעלי האפליקציה, כולל פרטי קשר אם בחרתם להוסיף. פרטי הקשר ומזהה המכשיר נמחקים אוטומטית 12 חודשים אחרי הקבלה; תוכן הפנייה נשאר לשיפור האפליקציה.</li></ul>
         <h3>מי אחראי על המידע ואיפה הוא נשמר</h3>
         <ul><li>המידע שנשלח מהאפליקציה (נתוני שימוש, תקלות, פניות והמלצות) נשמר בגיליון Google של בעלי האפליקציה, ליעוז גאון. השרתים של Google עשויים להיות מחוץ לישראל.</li><li>הגישה למידע הזה היא רק לבעלי האפליקציה, דרך לוח בקרה עם סיסמה, ניתוק אוטומטי ויומן כניסות. המידע משמש רק לתפעול ולשיפור האפליקציה.</li><li>אפשר לבקש לעיין במידע ששלחתם, לתקן אותו או למחוק אותו, במייל שבתחתית העמוד. נענה בתוך 30 יום. מידע שנשמר רק במכשיר שלכם נמחק בכפתור "מחיקת כל המידע שלי".</li></ul>
         <h3>קבוצות משפחות</h3>
@@ -1269,6 +1273,7 @@ header nav.tabs button[aria-selected="true"]{background:var(--sea-soft)}
   <div class="field"><span class="lbl">גודל טקסט</span><div class="seg" id="dispFs"><button type="button" data-v="0">רגיל</button><button type="button" data-v="1">גדול</button><button type="button" data-v="2">גדול מאוד</button></div></div>
   <div class="field"><span class="lbl">ניגודיות</span><div class="seg" id="dispHc"><button type="button" data-v="0">רגילה</button><button type="button" data-v="1">גבוהה</button></div></div>
   <div class="field"><span class="lbl">צבעים</span><div class="seg" id="dispTheme"><button type="button" data-v="auto">לפי המכשיר</button><button type="button" data-v="light">בהיר</button><button type="button" data-v="dark">כהה</button></div></div>
+  <div class="field"><span class="lbl" id="dispNavL">אפליקציית ניווט</span><div class="seg" id="dispNav" role="group" aria-labelledby="dispNavL"></div></div>
   <div class="field"><span class="lbl">עוד התאמות</span><div class="a11y-grid"><label class="a11y-t"><input type="checkbox" data-a11y="links"> <span><b>הדגשת קישורים</b><span class="small">קו תחתון ומסגרת לכל קישור</span></span></label><label class="a11y-t"><input type="checkbox" data-a11y="font"> <span><b>גופן קריא</b><span class="small">גופן פשוט במקום גופן הכותרות</span></span></label><label class="a11y-t"><input type="checkbox" data-a11y="spacing"> <span><b>ריווח טקסט</b><span class="small">יותר מרווח בין שורות, מילים ואותיות</span></span></label><label class="a11y-t"><input type="checkbox" data-a11y="still"> <span><b>עצירת אנימציות</b><span class="small">בלי תנועה, מעברים והנפשות</span></span></label><label class="a11y-t"><input type="checkbox" data-a11y="focus"> <span><b>סימון מיקוד בולט</b><span class="small">מסגרת עבה סביב הרכיב שבמיקוד המקלדת</span></span></label><label class="a11y-t"><input type="checkbox" data-a11y="gray"> <span><b>גווני אפור</b><span class="small">תצוגה בלי צבעים</span></span></label></div></div>
   <div class="actions"><button type="button" class="btn ghost" id="a11yReset">איפוס הגדרות הנגישות</button><a class="btn ghost" href="#a11y" id="a11yStmt">הצהרת נגישות</a><button type="button" class="btn ghost" id="a11yReport">דיווח על בעיית נגישות</button></div>
   <div class="actions"><button type="button" class="btn" id="dispClose">סגירה</button></div>
@@ -2926,7 +2931,8 @@ async function cloudSave(snapshot){
 }
 function renderCloudState(err){
   const el=$("#cloudState");if(!el)return;
-  if(!db)el.textContent="ההיסטוריה נשמרת במכשיר הזה. גיבוי אונליין אוטומטי פועל כשהאפליקציה נפתחת דרך Claude עם משתמש מחובר; בכל מקרה כדאי לשמור קובץ גיבוי מדי פעם ולשחזר ממנו במכשיר אחר.";
+  {const b=$("#backupNow");if(b)b.hidden=!db;const sl=$("#snapList");if(sl)sl.hidden=!db}
+  if(!db)el.textContent="ההיסטוריה נשמרת במכשיר הזה. כדאי לשמור קובץ גיבוי מדי פעם; כך גם מעבירים את המשפחה לטלפון אחר.";
   else if(err)el.textContent="הגיבוי האונליין לא נשמר ("+(err.code||"שגיאה")+"). ההיסטוריה עדיין שמורה במכשיר. נסו שוב בעוד רגע.";
   else el.textContent=cloudData&&cloudData.savedAt?"גובה אונליין לאחרונה: "+new Date(cloudData.savedAt).toLocaleString("he-IL"):"הגיבוי האונליין יופעל עם השינוי הראשון.";
 }
@@ -3074,7 +3080,7 @@ async function famCreate(){const p=prof();if(!FSR||!p)return;const key=famU8b64(
   try{await famPush();famListen();renderFamLink();toast("נוצר קוד למשפחה. שלחו אותו לבני המשפחה");setTimeout(()=>{const i=$("#famNickIn");if(i)i.focus({preventScroll:true})},300)}catch(e){}}
 async function famJoin(code,msgEl){const c=famParse(code),say=t=>{if(msgEl)msgEl.textContent=t};
   if(!c){say("הקוד לא תקין. הוא מתחיל ב-fam: ונראה כמו fam:abcd….XYZ");return false}
-  if(!db){say("ההצטרפות זמינה כרגע רק בתוך Claude.");return false}
+  if(!db){say("ההצטרפות בקוד לא זמינה באתר הזה. אפשר להעביר את פרטי המשפחה בקובץ גיבוי.");return false}
   say("מתחברים…");let R=null;
   try{const s=await famRef(c.fid).get();if(!s.exists){say("לא מצאנו משפחה עם הקוד הזה. ייתכן שהוחלף בקוד חדש, או שאין לכם גישה לאותה אפליקציה.");return false}R=await famDec(c.key,s.data())}catch(e){say("החיבור נכשל. נסו שוב.");return false}
   if(!R||!R.d){say("הקוד לא מתאים לנתונים. בדקו שהעתקתם אותו במלואו.");return false}
@@ -3102,7 +3108,7 @@ function famShare(){const p=prof();if(!p||!p.fsync)return;const code=famCode(p.f
 function renderFamLink(){const box=$("#famLinkBody");if(!box)return;const _fi=document.activeElement,_keep=_fi&&box.contains(_fi)&&_fi.tagName==="INPUT"?{id:_fi.id,v:_fi.value,a:_fi.selectionStart,b:_fi.selectionEnd}:null;try{renderFamLink0()}finally{if(_keep){const i=document.getElementById(_keep.id);if(i){i.value=_keep.v;i.focus({preventScroll:true});try{i.setSelectionRange(_keep.a,_keep.b)}catch(e){}}}}}
 function renderFamLink0(){const box=$("#famLinkBody");if(!box)return;const p=prof();
   {const ml=$("#famMembersLine");if(ml)ml.textContent=""}
-  if(!FSR){box.innerHTML=`<p class="small">${window.claude?"מתחברים…":"חיבור כמה מכשירים לאותה משפחה עובד כרגע רק בתוך Claude. בגרסה הזו אפשר להעביר את ההיסטוריה בקובץ גיבוי (למטה, ב\"גיבוי ושחזור\")."}</p>`;return}
+  if(!FSR){box.innerHTML=`<p class="small">${window.claude?"מתחברים…":"רוצים את המשפחה גם בטלפון השני? שומרים קובץ גיבוי (למטה, ב\"גיבוי ושחזור\") ופותחים אותו שם."}</p>`;return}
   if(!p)return;
   if(!p.fsync){box.innerHTML=`<p class="small">חברו את הטלפונים והמחשבים של בני המשפחה לאותה משפחה. כל ביקור ומועדף יופיע בכל המכשירים, וההמלצות יתבססו על כל ההיסטוריה של המשפחה.</p>
     <div class="actions"><button type="button" class="btn" id="famCreate">יצירת קוד לבני המשפחה</button></div>
@@ -3140,7 +3146,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest("button");i
 var famPending=(()=>{const h=location.hash||"";const m=h.match(/fam[=:]([a-z0-9]{12,40}\.[A-Za-z0-9_-]{43})/);if(!m)return null;try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}return "fam:"+m[1]})();
 function famAppLink(){return window.claude?(CONFIG.claudeUrl||""):appLink()}
 function famOfferPending(){if(!famPending)return;const code=famPending,p=prof();
-  if(!db){const m=$("#famJoinMsg")||$("#famJoinMsg2");if(m)m.textContent="ההצטרפות למשפחה עובדת כרגע רק בתוך Claude. פתחו את קישור האפליקציה שבהודעה.";return}
+  if(!db){const m=$("#famJoinMsg")||$("#famJoinMsg2");if(m)m.textContent="ההצטרפות בקוד לא זמינה באתר הזה. אפשר להעביר את פרטי המשפחה בקובץ גיבוי.";return}
   if(p&&complete(p)){if(p.fsync&&famParse(code)&&p.fsync.fid===famParse(code).fid){famPending=null;return}
     showTab("hist");renderFamLink();const i=$("#famJoinCode2");if(i){i.value=code;$("#famJoinMsg2").textContent="התקבל קוד הצטרפות למשפחה. לחצו \"הצטרפות\" כדי לחבר את המכשיר הזה.";i.scrollIntoView({block:"center"})}}
   else{const b=$("#famJoinBox");if(b){b.hidden=false;b.open=true;$("#famJoinCode").value=code;$("#famJoinMsg").textContent="התקבל קוד הצטרפות למשפחה. לחצו \"הצטרפות\" כדי להמשיך.";b.scrollIntoView({block:"center"})}}
@@ -3225,7 +3231,7 @@ function locPicker(root,id,opts){
   qi.addEventListener("input",()=>{st.classList.remove("lp-warn");const t=qi.value.trim();if(!t){listRes([]);status();return}const r=local(t);listRes(r,r.length?"":"לא נמצא ברשימה המובנית. לחצו \"חיפוש\" כדי לחפש בכל היישובים והכתובות.")});
   const online=async()=>{const t=qi.value.trim();if(!t)return;const loc=local(t);listRes(loc,"מחפש בכל הארץ…");
     try{const r=await geocode(t);const merged=loc.concat(r.filter(x=>!loc.some(o=>km(o,x)<1)));if(merged.length===1&&qi.value.trim()===t){pick(merged[0]);qi.value="";return}listRes(merged,merged.length?"":"לא נמצאו תוצאות. נסו כתיב אחר.")}
-    catch(e){listRes(loc,"החיפוש המקוון לא זמין בתצוגה הזו (בתוך Claude פניות לאתרים חיצוניים חסומות). מוצגות התאמות מהרשימה המובנית; ביישוב שאינו ברשימה אפשר להדביק קישור מגוגל מפס.")}};
+    catch(e){listRes(loc,"החיפוש המקוון לא זמין כרגע. מוצגות התאמות מהרשימה המובנית; ביישוב שאינו ברשימה אפשר להדביק קישור מגוגל מפס.")}};
   root.querySelector('[data-p="search"] .btn').addEventListener("click",online);
   qi.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();if(commit(false)!=="picked")online()}});
   qi.addEventListener("blur",()=>{if(qi.value.trim())setTimeout(()=>{if(qi.value.trim()&&document.activeElement!==qi)commit(false)},250)});
@@ -3239,7 +3245,7 @@ function locPicker(root,id,opts){
       if(!navigator.geolocation){st.textContent="המכשיר לא תומך באיתור מיקום. נסו חיפוש או הדבקת קישור.";return}
       st.textContent="מאתר מיקום…";
       navigator.geolocation.getCurrentPosition(p=>pick({label:"המיקום שלי",la:+p.coords.latitude.toFixed(5),lo:+p.coords.longitude.toFixed(5)}),
-        ()=>{st.textContent="לא התקבלה גישה למיקום. בתוך Claude האפשרות חסומה; בגרסה העצמאית יש לאשר גישה למיקום בדפדפן. אפשר גם לחפש יישוב או להדביק קישור."},{timeout:12000,maximumAge:60000});
+        ()=>{st.textContent="לא התקבלה גישה למיקום. אפשר לאשר גישה למיקום בהגדרות הדפדפן. אפשר גם לחפש יישוב או להדביק קישור."},{timeout:12000,maximumAge:60000});
     }
   });
   sel.addEventListener("change",()=>{const v=sel.value;if(v===""||v==="custom")return;pick(ORIGINS[+v])});
@@ -3395,18 +3401,24 @@ const NAV_APPS={google:"Google Maps",waze:"Waze",apple:"Apple Maps (מפות)",m
 function navLinks(d){const la=d.nla,lo=d.nlo,m=d.nm||"car",nm=d.nn||"",o=curOrigin();
   const g=d.ng||`https://www.google.com/maps/dir/?api=1&destination=${la},${lo}&travelmode=${(MODES[m]||MODES.car).g}`;
   const L={google:g,apple:`https://maps.apple.com/?daddr=${la},${lo}&q=${q(nm)}&dirflg=${m==="transit"?"r":m==="walk"?"w":"d"}`};
-  if(m!=="transit")L.waze=`https://waze.com/ul?ll=${la},${lo}&navigate=yes`;
-  if(m==="transit")L.moovit=`https://moovit.com/?to=${q(nm)}&tll=${la}_${lo}&from=${q(originName(o))}&fll=${o.la}_${o.lo}&lang=he`;
+  const cm=curMode();   /* v1.61.1 (UX-012): Waze only when driving; Moovit whenever the trip is by public transport */
+  if(m==="car"&&cm==="car")L.waze=`https://waze.com/ul?ll=${la},${lo}&navigate=yes`;
+  if(m==="transit"||cm==="transit")L.moovit=`https://moovit.com/?to=${q(nm)}&tll=${la}_${lo}&from=${q(originName(o))}&fll=${o.la}_${o.lo}&lang=he`;
   if(!/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent))delete L.apple;
   const last=LS.get("fo_navapp","");const keys=Object.keys(L).sort((a,b)=>(b===last)-(a===last));
-  return keys.map(k=>`<a class="btn${k===keys[0]?"":" ghost"}" target="_blank" rel="noopener" data-navapp="${k}" href="${esc(L[k])}">${NAV_APPS[k]}${k===last?'<span class="last">בפעם הקודמת</span>':""}</a>`).join("")}
+  return keys.map(k=>`<a class="btn${k===keys[0]?"":" ghost"}" target="_blank" rel="noopener" data-navapp="${k}" href="${esc(L[k])}">${NAV_APPS[k]}${k==="google"&&cm==="transit"?" (תחבורה ציבורית)":""}${k===last?'<span class="last">בפעם הקודמת</span>':""}</a>`).join("")}
 function navOpen(d){$("#navTitle").textContent=d.nn?"ניווט אל "+d.nn:"ניווט";$("#navApps").innerHTML=navLinks(d);openSheet("#navSheet");const f=$("#navApps a");if(f)f.focus()}
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-nav]");if(!a)return;e.preventDefault();
   const last=LS.get("fo_navapp","");if(last&&!a.dataset.pick){const tmp=document.createElement("div");tmp.innerHTML=navLinks(a.dataset);const l=tmp.querySelector(`[data-navapp="${last}"]`);
     if(l){window.open(l.href,"_blank","noopener");try{mon("nav_app",last)}catch(_){}toast(`נפתח ב־${NAV_APPS[last]}. לחיצה ארוכה על "ניווט" מחליפה אפליקציה`);return}}
   navOpen(a.dataset)});
 document.addEventListener("contextmenu",e=>{const a=e.target.closest&&e.target.closest("[data-nav]");if(!a)return;e.preventDefault();navOpen(a.dataset)});   // v1.61 (F36)
-document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-navapp]");if(!a)return;LS.set("fo_navapp",a.dataset.navapp);try{mon("nav_app",a.dataset.navapp)}catch(_){}setTimeout(()=>closeSheet("#navSheet"),300)});
+/* v1.61.1 (QA-026): the saved navigation app is shown with a visible way to change it, and in the display settings */
+function navPrefUi(){const last=LS.get("fo_navapp",""),r=$("#navPrefRow");if(r){r.hidden=!last||!NAV_APPS[last];if(last&&NAV_APPS[last])$("#navPref").textContent=`ניווט עם ${NAV_APPS[last]} · החלפת אפליקציה`}
+  const s=$("#dispNav");if(s){const ios=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);s.innerHTML=[["","לשאול בכל פעם"],["google","Google Maps"],["waze","Waze"]].concat(ios?[["apple","Apple Maps"]]:[]).concat([["moovit","Moovit"]]).map(([k,l])=>`<button type="button" data-v="${k}" aria-pressed="${k===last}">${l}</button>`).join("")}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#dispNav [data-v]");if(b){LS.set("fo_navapp",b.dataset.v);navPrefUi();const x=document.querySelector(`#dispNav [data-v="${LS.get("fo_navapp","")}"]`);if(x)x.focus();return}
+  if(e.target.closest&&e.target.closest("#navPref")){openSheet("#dispSheet");navPrefUi();const f=document.querySelector('#dispNav [aria-pressed="true"]')||document.querySelector("#dispNav button");if(f)f.focus()}});
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-navapp]");if(!a)return;LS.set("fo_navapp",a.dataset.navapp);setTimeout(navPrefUi,0);try{mon("nav_app",a.dataset.navapp)}catch(_){}setTimeout(()=>closeSheet("#navSheet"),300)});
 function navUrl(p){const o=curOrigin(),full=p.anon?p.la+","+p.lo:p.n+(p.c?" "+p.c:"");return "https://www.google.com/maps/dir/?api=1&origin="+numLL(o.la)+","+numLL(o.lo)+"&destination="+q(full)+(p.pid?"&destination_place_id="+p.pid:"")+"&travelmode="+MODES[p.drive&&p.drive.walk?"walk":curMode()].g}
 /* ---------- live Google ratings (needs the viewer's own Maps API key; not stored) ---------- */
 let gmPromise=null, gmFailed=false; const ratingVal=new Map(), ratingReq=new Map();
@@ -3540,7 +3552,7 @@ function renderResults(){
   else bestSort(list,true);
   if(cmp&&fm)list.sort((a,b)=>cmp(a,b)||(a.drive.m-b.drive.m));
   const o=curOrigin();
-  $("#count").innerHTML=fm?`${list.length.toLocaleString("he-IL")} תוצאות לחיפוש "${esc(freeQ.trim())}" ${SQ.all?"בכל הארץ":byRegion()?esc(areaTxt()):`עד ${esc(durMin(F.drive))} ${esc(MODES[curMode()].w)} מ${esc(originName(o))}`} (שאר הסינונים לא חלים על החיפוש)${farN?` · <button type="button" class="btn ghost sm" id="srchAll">הצגת גם ${farN.toLocaleString("he-IL")} מקומות רחוקים יותר</button>`:""}${SQ.all&&fm0.some(p=>!inArea(p))?` · <button type="button" class="btn ghost sm" id="srchNear">רק ${esc(byRegion()?areaTxt():"עד "+durMin(F.drive))}</button>`:""}`:`${list.length.toLocaleString("he-IL")} מקומות מתאימים · זמני ${MODES[curMode()].w==="נסיעה"?"נסיעה":MODES[curMode()].w==="הליכה"?"הליכה":"הגעה בתחבורה ציבורית"} משוערים מ${originName(o)}${shabbatTransit()?" · בשבת יש מעט תחבורה ציבורית":""}`;
+  $("#count").innerHTML=fm?`${list.length.toLocaleString("he-IL")} תוצאות לחיפוש "${esc(freeQ.trim())}" ${SQ.all?"בכל הארץ":byRegion()?esc(areaTxt()):`עד ${esc(durMin(F.drive))} ${esc(MODES[curMode()].w)} מ${esc(originName(o))}`} (שאר הסינונים לא חלים על החיפוש)${farN?` · <button type="button" class="btn ghost sm" id="srchAll">הצגת גם ${farN.toLocaleString("he-IL")} מקומות רחוקים יותר</button>`:""}${SQ.all&&fm0.some(p=>!inArea(p))?` · <button type="button" class="btn ghost sm" id="srchNear">רק ${esc(byRegion()?areaTxt():"עד "+durMin(F.drive))}</button>`:""}`:`${list.length.toLocaleString("he-IL")} מקומות מתאימים · זמני ${MODES[curMode()].w==="נסיעה"?"נסיעה":MODES[curMode()].w==="הליכה"?"הליכה":"הגעה בתחבורה ציבורית"} משוערים מ${originName(o)}`;
   if(tsel.length)$("#count").insertAdjacentText("beforeend",` · סוג: ${PTYPES.filter(([t])=>tsel.includes(t)).map(x=>x[1]).join(", ")}`);
   renderPicks(cmp&&!fm?bestSort(list.slice(),false):list);
   const rk=JSON.stringify([F,freeQ,curOrigin()]);if(rk!==resKey){resKey=rk;resShown=20;rmFit=true}
@@ -3678,8 +3690,10 @@ function renderPicks(list){
     <div class="primary-row"><span class="mins">${MODE_ICON[p.drive.walk?"walk":curMode()]}${p.drive.est?"~":""}${p.drive.m} דק׳<span class="sr"> ${p.drive.walk?"הליכה":modeWord()}</span></span>${p.price==null?"":p.price===0||isFree(p)?'<span class="price free">חינם</span>':`<span class="price">${money(p.price)}</span>`}</div>
     <a class="navbtn" target="_blank" rel="noopener" href="${navUrl(p)}"${navAttrs(p.n,p.la,p.lo,p.drive&&p.drive.walk?"walk":curMode(),navUrl(p))} aria-haspopup="dialog">ניווט<span class="sr"> אל ${esc(p.n)}</span></a><button type="button" class="pick-share" data-pshare="${p.id}" aria-label="שליחה בוואטסאפ: ${esc(dn(p))}" title="שליחה בוואטסאפ">${SHARE_SVG}</button></article>`).join(""):'<div class="picks-empty">אין רעיונות שמתאימים לחיפוש הנוכחי. פתחו את "התאמת החיפוש" והרחיבו את זמן הנסיעה או התקציב.</div>';
   {const hw=$("#heroWx");if(hw){const show=picks.length&&F.io==="auto"&&F.shelter!=="in"&&w.rec==="in";hw.hidden=!show;if(show)hw.innerHTML=`${esc(w.why)}, אז הרעיונות נוטים לבילוי בפנים. <button type="button" class="linkbtn" id="heroOut">דווקא בחוץ</button>`}}
-  const o=curOrigin();$("#tuneSum").textContent=`מ${originName(o)}, ${F.date===todayISO()?"היום":heDate(F.date)}, ${byRegion()?areaTxt():`עד ${F.drive} דקות ${curMode()==="walk"?"הליכה":"נסיעה"}`}`;renderFbar();
-  $("#onbHint").hidden=!(LS.get("fo_onb_hint",0)&&!f.prefs);
+  const o=curOrigin();$("#tuneSum").textContent=`מ${originName(o)}, ${F.date===todayISO()?"היום":heDate(F.date)}, ${byRegion()?areaTxt():`עד ${F.drive} דקות ${curMode()==="walk"?"הליכה":curMode()==="transit"?"בתחבורה ציבורית":"נסיעה"}`}`;renderFbar();
+  {const mb=$("#modeBanner"),wd=new Date(F.date+"T12:00").getDay(),tr=curMode()==="transit";const txt=tr&&wd===5&&F.slot!=="morning"?"ערב שבת: התחבורה הציבורית מצטמצמת אחר הצהריים. כדאי לבדוק גם את הדרך חזרה.":tr&&wd===6?"בשבת כמעט אין תחבורה ציבורית. כדאי לבדוק את הקווים לפני שיוצאים.":tr&&wd===5?"ביום שישי התחבורה הציבורית מצטמצמת אחר הצהריים. כדאי לבדוק גם את הדרך חזרה.":"";if(mb){mb.hidden=!txt;mb.textContent=txt}}
+  navPrefUi();
+  $("#onbHint").hidden=!(LS.get("fo_onb_hint",0)&&!f.prefs&&(usage.days.length>1||LS.get("fo_navapp",""))&&!$("#tourOffer"));   /* v1.61.1 (UX-011): one nudge per visit; the questions come after a first outing or on a second visit */
   bannerGate();
 }
 /* ---------- adventures: progress that rewards going out, not screen time ---------- */
@@ -3703,8 +3717,8 @@ function renderFbar(){const w=weatherFor(F.date,F.slot),o=curOrigin();
   const io={auto:(w.live||F.wxOverride)?`${w.rec==="in"?"בפנים":"בחוץ"} (לפי התחזית)`:"בחוץ ובפנים",out:"בחוץ",in:"בפנים",any:"בחוץ ובפנים"}[F.io]||"בחוץ ובפנים";
   const cost={free:"כניסה חינם",paid:"בתשלום"}[F.cost]||"כל המחירים";try{kfSync()}catch(e){}
   const extra=[F.budget<600,F.dur!=="any",F.visited==="show",F.shelter==="in",F.alert&&F.alert!=="any",F.nb!=="near"].filter(Boolean).length;
-  $("#fchips").innerHTML=`<button type="button" data-go="date" aria-haspopup="dialog" aria-label="תאריך היציאה: ${esc(heDate(F.date))}, ${SLOTN[F.slot]||""}. לחיצה פותחת לוח שנה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>${esc((F.date===todayISO()?"היום":F.date===addDays(todayISO(),1)?"מחר":shortDate(F.date))+" · "+(SLOTN[F.slot]||""))}</button>`+[["origin","מ"+originName(o)],["drive",byRegion()?areaTxt():`עד ${dr} ${curMode()==="walk"?"הליכה":curMode()==="transit"?"בתח״צ":"נסיעה"}`],["cost",cost],["io",io]].concat(prof().dog?[["dog",dogOn()?"הכלב מצטרף":"בלי הכלב"]]:[]).concat([["more",`עוד סינונים${extra?` (${extra})`:""}`]]).concat(filtersChanged()?[["reset","איפוס"]]:[])
-    .map(([k,t])=>`<button type="button" data-go="${k}">${esc(t)}</button>`).join("")+(F.kidsFree?`<button type="button" data-go="kidfree" aria-pressed="true" aria-label="מסננים: הילדים נכנסים חינם. לחיצה מבטלת">🎈 ילדים חינם ✕</button>`:"")}
+  $("#fchips").innerHTML=`<button type="button" data-go="date" aria-haspopup="dialog" aria-label="תאריך היציאה: ${esc(heDate(F.date))}, ${SLOTN[F.slot]||""}. לחיצה פותחת לוח שנה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>${esc((F.date===todayISO()?"היום":F.date===addDays(todayISO(),1)?"מחר":shortDate(F.date))+" · "+(SLOTN[F.slot]||""))}</button>`+[["mode",{car:"ברכב",transit:"בתחבורה ציבורית",walk:"ברגל"}[curMode()]],["origin","מ"+originName(o)],["drive",byRegion()?areaTxt():`עד ${dr} ${curMode()==="walk"?"הליכה":curMode()==="transit"?"בתח״צ":"נסיעה"}`],["cost",cost],["io",io]].concat(prof().dog?[["dog",dogOn()?"הכלב מצטרף":"בלי הכלב"]]:[]).concat([["more",`עוד סינונים${extra?` (${extra})`:""}`]]).concat(filtersChanged()?[["reset","איפוס"]]:[])
+    .map(([k,t])=>`<button type="button" data-go="${k}">${k==="mode"?MODE_ICON[curMode()]:""}${esc(t)}</button>`).join("")+(F.kidsFree?`<button type="button" data-go="kidfree" aria-pressed="true" aria-label="מסננים: הילדים נכנסים חינם. לחיצה מבטלת">🎈 ילדים חינם ✕</button>`:"")}
 $("#fchips").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const k=b.dataset.go;if(k==="date"){openOutingCal();return}if(k==="reset"){Object.assign(F,JSON.parse(JSON.stringify(F_DEF)));surprisePick=null;LS.set("fo_filters",F);syncControls();render();toast("הסינון אופס");const d=document.querySelector("#fchips [data-go=date]");if(d)d.focus();return}if(k==="dog"){F.dogJoin=F.dogJoin==="1"?"0":"1";LS.set("fo_filters",F);render();toast(F.dogJoin==="1"?"מציגים רק מקומות שמותר להביא אליהם כלב":"מציגים את כל המקומות, בלי הכלב");return}if(k==="kidfree"){F.kidsFree=false;LS.set("fo_filters",F);render();toast("מציגים את כל המקומות");const d=document.querySelector("#fchips [data-go=date]");if(d)d.focus();return}$("#tune").open=true;let el;
   if(k==="origin")el=$("#originLoc").closest(".field");else if(k==="drive")el=$("#whereRow");else if(k==="more"){$("#moreFilters").open=true;el=$("#moreFilters")}else el=$(`#tune .seg[data-f=${k}]`).closest(".field");
   el.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
@@ -3981,7 +3995,7 @@ function applyA11y(){const r=document.documentElement;r.dataset.fs=String(A11Y.f
 $("#dispFs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;A11Y.fs=+b.dataset.v;applyA11y()});
 $("#dispHc").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;A11Y.hc=b.dataset.v==="1";applyA11y()});
 $("#dispTheme").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;A11Y.theme=b.dataset.v;applyA11y()});
-$("#dispOpen").addEventListener("click",()=>{openSheet("#dispSheet");$("#dispTitle").focus()});
+$("#dispOpen").addEventListener("click",()=>{openSheet("#dispSheet");try{navPrefUi()}catch(e){}$("#dispTitle").focus()});
 $("#dispClose").addEventListener("click",()=>closeSheet("#dispSheet"));
 $("#helpOpen").addEventListener("click",()=>{openSheet("#helpSheet");$("#helpTitle").focus()});
 $("#helpClose").addEventListener("click",()=>closeSheet("#helpSheet"));
@@ -4153,7 +4167,7 @@ async function createGroup(){
 }
 async function joinInvite(inv,asMember){
   let g;
-  if(inv.db){if(!db){toast("הקוד הזה עובד רק כשהאפליקציה נפתחת דרך Claude. בקשו קישור הזמנה רגיל");return}g=await dbLoad(inv.db).catch(()=>null);if(!g){toast("לא נמצאה קבוצה עם הקוד הזה");return}}
+  if(inv.db){if(!db){toast("הקוד הזה לא עובד באתר הזה. בקשו קישור הזמנה רגיל");return}g=await dbLoad(inv.db).catch(()=>null);if(!g){toast("לא נמצאה קבוצה עם הקוד הזה");return}}
   else g=Object.assign({mode:"link"},inv.data);
   const had=!!groups[g.id];groups[g.id]=mergeGroup(groups[g.id],g);const gg=groups[g.id];saveGroups();
   if(asMember!==false&&!gg.members[myFid()])await putMember(gg,memberFromProfile());
@@ -4537,7 +4551,7 @@ function renderOnb(){
   ${onbSeg("budget",[[0,"רק חינם"],[200,"עד ₪200"],[400,"עד ₪400"],[600,"לא משנה"]],false,"תקציב כניסה למשפחה")}
   ${onbSeg("dur",[["1","עד שעה וחצי"],["2","עד 3 שעות"],["3","חצי יום ומעלה"],["any","לא משנה"]],false,"כמה זמן יש לנו")}
   <div class="field"><label class="lbl" for="onbQ" id="onbSeenLbl"></label>
-  <input type="search" id="onbQ" value="${esc(onb.q)}" placeholder="חיפוש מקום" autocomplete="off"><p class="small">הסימון עוזר להציע מקומות חדשים שדומים למה שאהבתם, ומשמש להתאמה בין משפחות. מה שלא תסמנו נשאר כמקום שעוד לא ביקרתם בו.</p>
+  <input type="search" id="onbQ" value="${esc(onb.q)}" placeholder="חיפוש מקום" autocomplete="off"><p class="small">הסימון עוזר להציע מקומות חדשים שדומים למה שאהבתם. מה שלא תסמנו נשאר כמקום שעוד לא ביקרתם בו.</p>
   <div id="onbPlaces"></div></div>
   <div class="actions"><button type="button" class="btn" id="onbSave">שמירה והצגת הצעות</button><button type="button" class="btn ghost" id="onbSkip">דילוג</button></div>`;
   renderOnbPlaces();
@@ -4731,7 +4745,7 @@ const TOUR_FORM=[
  {t:"#famJoinBox",h:"כבר יש לכם משפחה במכשיר אחר?",b:"אם בן משפחה כבר משתמש באפליקציה, הוא שולח לכם קוד או קישור, ומצטרפים כאן בלי למלא שוב.",req:0,skip:()=>$("#famJoinBox").hidden},
  {t:"#famSave",h:"שמירה",b:"לוחצים \"שמירה\" וזהו. אם חסר משהו חובה, השדה יסומן ותופיע הודעה מה להשלים."}];
 const TOUR_APP=[
- {tab:"find",t:"#heroQ",h:"המסך הראשי",b:"כאן מתחילים. האפליקציה מציעה לאן לצאת לפי המשפחה, הזמן, המרחק ומזג האוויר. הסיור יעבור על כל הלשוניות, שלב אחר שלב."},
+ {tab:"find",t:"#heroQ",h:"המסך הראשי",b:"כאן מתחילים. האפליקציה מציעה לאן לצאת לפי המשפחה, הזמן, המרחק ומזג האוויר. בכמה צעדים קצרים נראה איך מגיעים מרעיון ליציאה."},
  {tab:"find",t:"#when",h:"מתי יוצאים",b:"בוחרים היום, מחר או סוף השבוע, או \"תאריך אחר\" לבחירה מלוח שנה. ההצעות ומזג האוויר מתעדכנים לפי התאריך."},
  {tab:"find",t:"#wxPill",h:"מזג האוויר",b:"תחזית ליום ולשעות שבחרתם, והמלצה אם לבלות בחוץ או בפנים."},
  {tab:"find",t:"#picks",h:"שלושה רעיונות מהירים",b:"שלוש הצעות שמתאימות לכם עכשיו. \"ניווט\" פותח את אפליקציית הניווט."},
@@ -4761,7 +4775,7 @@ function tourStart(which){if(TOUR.on)tourEnd();const form=!$("#famForm").hidden;
   const ov=document.createElement("div");ov.className="tour-ov";ov.id="tourOv";ov.innerHTML='<div class="tour-hole" id="tourHole"></div><div class="tour-bub" id="tourBub" role="dialog" aria-modal="true" aria-labelledby="tourH" aria-describedby="tourB"></div>';document.body.appendChild(ov);
   ov.addEventListener("click",e=>{if(e.target===ov)tourGo(1)});tourShow()}
 function tourEnd(done){const ov=$("#tourOv");if(ov)ov.remove();TOUR.on=false;if(TOUR.list===TOUR_APP){try{LS.set("fo_tour_done",1)}catch(e){};const o=$("#tourOffer");if(o)o.remove()}
-  if(TOUR.ret&&TOUR.ret.isConnected)TOUR.ret.focus();if(done)toast("הסיור הסתיים. אפשר להפעיל אותו שוב מהכפתור \"סיור\" למעלה")}
+  if(TOUR.ret&&TOUR.ret.isConnected)TOUR.ret.focus();if(done)toast("הסיור הסתיים. אפשר לחזור אליו מ'עזרה' למעלה")}
 function tourGo(d){let i=TOUR.i+d;while(i>=0&&i<TOUR.list.length&&TOUR.list[i].skip&&TOUR.list[i].skip())i+=d;if(i<0)return;if(i>=TOUR.list.length){tourEnd(true);return}TOUR.i=i;tourShow()}
 function tourShow(){const s=TOUR.list[TOUR.i],n=TOUR.list.length;
   if(s.tab&&TABS.includes(s.tab)){const cur=TABS.find(t=>!$("#view-"+t).hidden);if(cur!==s.tab)showTab(s.tab)}
@@ -5179,7 +5193,7 @@ function mxSeg(name,opts,sel,multi){return `<div class="seg${multi?" multi":""}"
 function renderMatch(){
   const box=$("#mxBody"), sw=$("#mxSwitch");if(!box)return;
   sw.setAttribute("aria-checked",String(!!mx.on));{const s=$("#mxState");if(s)s.textContent=!db?"לא זמין":mx.on?"פעיל":"כבוי"}
-  if(!db){sw.disabled=true;box.innerHTML='<p class="small mx-why"><b>עוד לא זמין בגרסה הזו.</b> ההתאמה בין משפחות תיפתח בשלב הבא של הניסוי.</p>';const st=$("#mxState");if(st)st.textContent="בקרוב";return}
+  if(!db){const mc=$("#mxCard");if(mc)mc.hidden=true;sw.disabled=true;box.innerHTML='<p class="small mx-why"><b>עוד לא זמין בגרסה הזו.</b> ההתאמה בין משפחות תיפתח בשלב הבא של הניסוי.</p>';const st=$("#mxState");if(st)st.textContent="בקרוב";return}
   if(!mx.on){box.innerHTML='<p class="small">כבוי. כשזה כבוי אף אחד לא רואה אתכם ואתם לא מקבלים הצעות.</p>';return}
   if(!mx.loaded){box.innerHTML='<p class="small">טוען…</p>';mxLoad().then(renderMatch);return}
   if(mx.view==="intro"||(!mx.me&&mx.view==="home"))return mxIntro(box);
