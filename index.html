@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cjuhei4k08/F1TuYjxquYEw1AI2FQqer2vXk7PqWLcg=' https://maps.googleapis.com https://*.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://nominatim.openstreetmap.org https://he.wikipedia.org https://commons.wikimedia.org https://overpass-api.de https://*.googleapis.com https://cloudflareinsights.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src https://www.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OzAB1jsaGKxjwTnVwrbdGlEjOxI9B3Tn0yWIqkWveZU=' https://maps.googleapis.com https://*.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://nominatim.openstreetmap.org https://he.wikipedia.org https://commons.wikimedia.org https://overpass-api.de https://*.googleapis.com https://cloudflareinsights.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src https://www.google.com">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0A6B73">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -827,6 +827,42 @@ details.near-wrap>summary::after{content:"▾";color:var(--sea)}details.near-wra
 :root{--origin:#1e2b28;--cluster:#6b6358;--mp-tint:.42}
 :root[data-theme="dark"]{--origin:#f3efe4;--cluster:#b3a896;--mp-tint:.3}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--origin:#f3efe4;--cluster:#b3a896;--mp-tint:.3}}
+/* QA-015, UX-007: the header wraps instead of covering the name; below 420 px or with larger text the header tools are icons with names for screen readers */
+header{flex-wrap:wrap;row-gap:6px}
+header .brand{flex:1 1 auto;min-width:0;min-height:44px}
+header .brand h1.wordmark{white-space:normal;overflow-wrap:anywhere;min-width:0}
+@media (max-width:420px){.hdr-tools .hl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.hdr-tools button{padding:0;width:44px}}
+:root[data-fs="1"] .hdr-tools .hl,:root[data-fs="2"] .hdr-tools .hl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:root[data-fs="1"] .hdr-tools button,:root[data-fs="2"] .hdr-tools button{padding:0;width:44px}
+.field,.card,details.tune>section,.seg{min-width:0}
+.seg button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.place-head,.card-acts,.primary-row{flex-wrap:wrap}
+.place-head .tt,.ttl>div{min-width:0}
+@media (max-width:359px){.card-acts{flex-direction:column;align-items:stretch}.card-acts>*{width:100%}}
+/* QA-014: every control at least 44x44 */
+input[type=range]{min-height:44px}
+details>summary{min-height:44px}
+details.more>summary{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+#foot a,#foot button,#wx a.wx-link,a.wx-link{display:inline-flex;align-items:center;min-height:44px;line-height:1.3}
+#moreFilters>summary,details.more>summary,details.dt>summary{min-height:44px}
+#tune .lbl,#tune h2,#tune .range-out,.lbl{white-space:normal;overflow-wrap:anywhere;min-width:0}
+.dslide,.dnum{min-width:0;max-width:100%}
+details.tune>section,.field,#main,.wrap{grid-template-columns:minmax(0,1fr)}
+.row{grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr))}
+#tune input,#tune select,.datebtn{max-width:100%;min-width:0}
+.datebtn{display:flex}
+.tchips button,.fchips button,.btn{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center}
+.tchips button{flex:0 1 auto}
+.dnum{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.beta .x{min-width:44px}
+.pick-open{min-height:44px;display:inline-flex;align-items:center}
+a.wx-link{display:inline-flex;align-items:center;min-height:44px}
+/* UX-022: on wide screens the tab bar lives in the header */
+header nav.tabs{position:static;box-shadow:none;background:none;border:0;padding:0;flex:0 1 auto;z-index:auto}
+header nav.tabs div{gap:4px;max-width:none}
+header nav.tabs button{flex-direction:row;min-height:44px;padding:0 12px;border-radius:999px;font-size:.9rem;gap:6px}
+header nav.tabs button svg{padding:0;width:20px;height:20px;background:none!important}
+header nav.tabs button[aria-selected="true"]{background:var(--sea-soft)}
 #count,#greet,#who,.place h3,.pick-card h3,#surpH,.hero-q,#heroQ,.io-hint{overflow-wrap:anywhere}
 .mp-layers summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
 .surp-card.reveal .surp-blaze{display:flex;position:absolute;inset:0;z-index:3;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:var(--surface);border-radius:18px;pointer-events:none;animation:blazeOut .28s .62s ease-in forwards}
@@ -3298,7 +3334,7 @@ function renderWx(){
   const w=weatherFor(F.date,F.slot);
   $("#wx").innerHTML=`<div class="big">${w.temp}°</div><div><p><b>המלצה: ${w.rec==="in"?"בפנים":"בחוץ"}</b> — ${esc(w.why)}.</p>
   ${w.live?"":`<p class="wx-none"><b>${w.state==="loading"?"טוען תחזית…":"אין תחזית משוערכת לתאריך שנבחר"}</b>${w.state!=="loading"?` <span class="small">(${WX_WHY[w.state]}). מוצג ממוצע עונתי, לא תחזית.</span>`:""}</p>`}
-  <p class="small">${w.live?"תחזית Open‑Meteo למיקום היציאה, "+esc(heDate(F.date)):"ממוצע רב־שנתי לחודש הזה"} · סיכוי לגשם ${w.rain}%. <a href="https://ims.gov.il/he/Forecasts" target="_blank" rel="noopener" style="color:var(--sea)">לתחזית העדכנית</a></p>
+  <p class="small">${w.live?"תחזית Open‑Meteo למיקום היציאה, "+esc(heDate(F.date)):"ממוצע רב־שנתי לחודש הזה"} · סיכוי לגשם ${w.rain}%. <a class="wx-link" href="https://ims.gov.il/he/Forecasts" target="_blank" rel="noopener" style="color:var(--sea)">לתחזית העדכנית</a></p>
   ${w.live&&!F.wxOverride?"":`<details class="dt wxman"${F.wxOverride?" open":""}><summary>יודעים שהתחזית אחרת? עדכון ידני</summary><div class="seg" data-f="wxOverride" role="group" aria-label="עדכון לפי התחזית"><button data-v="">${w.live?"לפי התחזית":"לפי הממוצע"}</button><button data-v="nice">התחזית: נעים</button><button data-v="rain">התחזית: גשם</button><button data-v="hot">התחזית: חם</button></div></details>`}</div>`;
   {const s=$("#wx [data-f=wxOverride]");if(s)bindSeg(s)}
   loadForecast();
@@ -3952,6 +3988,10 @@ $("#helpClose").addEventListener("click",()=>closeSheet("#helpSheet"));
 $("#betaClose").addEventListener("click",()=>{LS.set("fo_beta_off",1);$("#betaBar").hidden=true;setHdrH();toast("אפשר לשלוח משוב תמיד מלשונית \"מידע\"")});
 window.addEventListener("resize",setHdrH);
 applyA11y();
+/* v1.61.1 (UX-022): on wide screens the tab bar moves into the header */
+const wideNav=matchMedia("(min-width:1024px)");
+function placeTabs(){const t=$("#tabs"),h=document.querySelector("header");if(!t||!h)return;if(wideNav.matches){if(t.parentElement!==h)h.insertBefore(t,h.querySelector(".hdr-tools"))}else if(t.parentElement===h)document.body.insertBefore(t,$("#updBar"));setHdrH()}
+placeTabs();wideNav.addEventListener("change",placeTabs);
 function labelGroups(root){(root||document).querySelectorAll(".seg").forEach(seg=>{if(seg.getAttribute("role"))return;const f=seg.closest(".field,.q");const l=f&&f.querySelector(".lbl,b");seg.setAttribute("role","group");if(l)seg.setAttribute("aria-label",l.textContent.trim())})}
 labelGroups();
 
@@ -4443,7 +4483,8 @@ setTimeout(monOpen,3800);
 function monTicket(t){try{const l=LS.get("fo_tickets")||[];l.unshift({t,at:todayISO()});LS.set("fo_tickets",l.slice(0,20))}catch(e){}}
 async function monReport(d,btn,label){btn.disabled=true;btn.textContent="שולחים…";const r=await monPost(Object.assign({kind:"report"},d));btn.disabled=false;btn.textContent=label;
   if(r&&r.ok){monTicket(r.ticket);return r}return null}
-function monUi(){const on=monOn();$("#adminLi").hidden=!on;$("#supSendRow").hidden=!on;$("#supWa").classList.toggle("ghost",on)}
+function monUi(){const on=monOn();$("#adminLi").hidden=!on||!LS.get("fo_admin",0);   /* v1.61.1 (UX-021): only on the owner's device */
+ $("#supSendRow").hidden=!on;$("#supWa").classList.toggle("ghost",on)}
 let SUPT="תקלה";
 $("#supType").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;SUPT=b.dataset.v;$("#supType").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});
 $("#supSend").addEventListener("click",async()=>{const text=$("#supText").value.trim();$("#supErr").textContent="";

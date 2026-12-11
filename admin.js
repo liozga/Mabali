@@ -7,7 +7,7 @@ const nf = new Intl.NumberFormat("he-IL");
 /* v1.49.0 security: the password is never stored. It is exchanged once for a session token that lives only in this tab
    (sessionStorage), ends after 15 minutes without activity, after 8 hours, or on "יציאה", and is cancelled on the server too. */
 if (window.top !== window.self) { document.documentElement.innerHTML = ""; throw new Error("framed"); }   // no clickjacking
-const ses = { get() { try { return sessionStorage.getItem("mb_tok") } catch (e) { return null } }, set(v) { try { sessionStorage.setItem("mb_tok", v) } catch (e) {} }, del() { try { sessionStorage.removeItem("mb_tok") } catch (e) {} } };
+const ses = { get() { try { return sessionStorage.getItem("mb_tok") } catch (e) { return null } }, set(v) { try { sessionStorage.setItem("mb_tok", v); localStorage.setItem("fo_admin", "1") /* v1.61.1 (UX-021): the app shows its admin link only on the owner's device */ } catch (e) {} }, del() { try { sessionStorage.removeItem("mb_tok") } catch (e) {} } };
 try { localStorage.removeItem("mb_key"); sessionStorage.removeItem("mb_key"); } catch (e) {}           // passwords kept by older versions
 const IDLE_MS = 15 * 60000;
 const EV = { open: "פתיחת האפליקציה", tab: "מעבר לשונית", place: "פתיחת פרטי מקום", nav: "ניווט למקום", day_add: "הוספה ליום כיף", visited: "סימון \"ביקרנו\"", share: "שיתוף", calendar: "הוספה ליומן", filter: "שינוי תאריך", tour: "סיור מודרך", family_new: "משפחה חדשה", group: "קבוצות" };
