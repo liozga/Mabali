@@ -2587,7 +2587,7 @@ const RESUME=(()=>{try{const r=JSON.parse(localStorage.getItem("fo_resume")||"nu
   if((upd&&age<10*60000)||(nav==="reload"&&age<30*60000)||(pwa&&age<30*60000))return r;return null}catch(e){return null}})();
 if(RESUME){SPLASH.t0=-1e9;try{history.scrollRestoration="manual"}catch(e){}}
 function splashDone(){if(SPLASH.done)return;SPLASH.done=true;const el=document.getElementById("splash");if(!el)return;
-  const wait=Math.max(0,1000-(performance.now()-SPLASH.t0));setTimeout(()=>{el.classList.add("out");el.setAttribute("aria-hidden","true");setTimeout(()=>el.remove(),450)},wait)}
+  const wait=Math.max(0,3000-(performance.now()-SPLASH.t0));setTimeout(()=>{el.classList.add("out");el.setAttribute("aria-hidden","true");setTimeout(()=>el.remove(),450)},wait)}
 setTimeout(splashDone,4500);
 try{const v=document.getElementById("splashVer");if(v)v.textContent="גרסה "+APP_VERSION}catch(e){}
 /* ---------- cloud backup (db capability, private per signed-in account) ---------- */
