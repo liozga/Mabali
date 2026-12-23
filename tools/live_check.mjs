@@ -15,7 +15,14 @@ await step('site loads', async () => { const r = await get(SITE + '?t=' + Date.n
   ok('site loads (HTTP 200)', r.status === 200, r.ms + ' ms');
   appV = (r.body.match(/const APP_VERSION\s*=\s*['"]([\d.]+)['"]/) || [])[1] || '';
   endpoint = (r.body.match(/monitorEndpoint\s*:\s*"(https:\/\/script\.google\.com\/macros\/s\/[^"]+\/exec)"/) || [])[1] || '';
-  ok('site has an app version', !!appV, appV); ok('site has a monitoring endpoint', !!endpoint, endpoint.slice(0, 60) + '…'); });
+  ok('site has an app version', !!appV, appV); ok('site has a monitoring endpoint', !!endpoint, endpoint.slice(0, 60) + '…');
+  // v1.60.0 (23.12.2026): the page's CSP allows only inline scripts whose sha256 it lists; a mismatch makes browsers block the app (stuck splash)
+  const csp = (r.body.match(/<meta http-equiv="Content-Security-Policy" content="([^"]*)"/i) || [])[1] || '';
+  const allowed = new Set([...csp.matchAll(/'sha256-([^']+)'/g)].map(m => m[1]));
+  const inl = [...r.body.matchAll(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/gi)].filter(m => !/\bsrc\s*=/.test(m[1] || '') && !/application\/(ld\+)?json/i.test(m[1] || ''));
+  const { createHash } = await import('node:crypto');
+  const blocked = csp && allowed.size ? inl.filter(m => !allowed.has(createHash('sha256').update(m[2], 'utf8').digest('base64'))).length : 0;
+  ok('the app script is allowed by the page CSP (browsers will run it)', blocked === 0, blocked ? blocked + ' inline script(s) blocked' : ''); });
 await step('version.json', async () => { const r = await get(SITE + 'version.json?t=' + Date.now(), true);
   ok('version.json matches the app (self-update works)', r.body && r.body.v === appV, `version.json=${r.body && r.body.v} app=${appV}`); });
 await step('places.json', async () => { const r = await get(SITE + 'places.json?t=' + Date.now(), true); const n = Array.isArray(r.body) ? r.body.length : (r.body && r.body.places || []).length;

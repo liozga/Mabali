@@ -1,0 +1,21 @@
+# שומר: הסקריפט הפנימי ב-index.html חייב להיות מותר ב-CSP של הדף, אחרת הדפדפן חוסם אותו והאפליקציה לא עולה.
+name: CSP guard
+on:
+  push:
+    paths: [index.html, survey.html, admin.html, tests/csp_guard.js, .github/workflows/csp.yml]
+  pull_request:
+    paths: [index.html, survey.html, admin.html, tests/csp_guard.js, .github/workflows/csp.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  csp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Inline scripts are allowed by the page's CSP
+        run: node tests/csp_guard.js
